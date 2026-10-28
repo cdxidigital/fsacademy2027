@@ -3,9 +3,9 @@
 import {useEffect,useRef,useState,type FormEvent} from 'react';
 import Link from '@/lib/next-compat';
 import {useSearchParams} from '@/lib/next-compat';
-import {ArrowUpRight,BookOpen,Check,ClipboardCheck,ExternalLink,MessageCircle,ShieldCheck,Trash2} from 'lucide-react';
+import {Accessibility,ArrowUpRight,BookOpen,Check,ClipboardCheck,ExternalLink,Headphones,HeartPulse,LifeBuoy,MessageCircle,PersonStanding,ShieldCheck,Sparkles,Trash2,Users} from 'lucide-react';
 import {useAcademy,PageHeading,ErrorPanel,ButtonLink,Loading} from './ui';
-import {request,type Me,type Source,type ApiError} from '@/lib/academy/types';
+import {request,speakReply,type Me,type Source,type ApiError} from '@/lib/academy/types';
 import {DEFAULT_TUTOR_ROLE,TUTOR_PERSONAS,tutorPersona,type GuideMode,type PracticeChoice,type TutorHistoryTurn,type TutorRole} from '@/lib/academy/tutor-personas';
 
 type LessonLink = {id:string;title:string;url:string};
@@ -24,7 +24,7 @@ type Message = {
   practice?:Practice; feedback?:AssessmentFeedback[];
 };
 type OwnResult = {assessmentId:string};
-const ICONS = {foundations_tutor:BookOpen,practice_coach:MessageCircle,assessment_tutor:ClipboardCheck};
+const ICONS = {foundations_tutor:BookOpen,practice_coach:MessageCircle,bodies_tutor:PersonStanding,desire_tutor:Sparkles,health_tutor:HeartPulse,agreements_tutor:Users,access_tutor:Accessibility,care_tutor:LifeBuoy,assessment_tutor:ClipboardCheck};
 function countValue(value:unknown) {const parsed=Number(value);return Number.isFinite(parsed)?Math.max(0,parsed):0;}
 function internalLink(url:string) {return /^\/(learn|assessment)\/[A-Za-z0-9-]+$/.test(url)||['/progress','/support','/privacy'].includes(url);}
 function ownResults(value:unknown):OwnResult[] {return Array.isArray(value)?value.filter((item):item is OwnResult=>Boolean(item)&&typeof item==='object'&&typeof item.assessmentId==='string'):[];}
@@ -47,16 +47,16 @@ export default function Tutor() {
 
   if(loading) return <Loading label="Opening your tutors…"/>;
   if(loadError||!catalog) return <section className="page-section"><ErrorPanel message={loadError||'The course could not load.'} retry={()=>{void refresh();}}/><ButtonLink href="/library">Back to the course library<ArrowUpRight size={17}/></ButtonLink></section>;
-  if(!me?.profile) return <section className="page-section"><PageHeading kicker="YOUR LEARNING TUTORS" title={<>A little space.<br/><em>For your questions.</em></>} description="Set up your adult learner profile to explore the course with three distinct learning guides."/><ButtonLink href={me?.user?'/onboarding':'/signup?next=/tutor'}>{me?.user?'Set up my learner profile':'Create my learner profile'}<ArrowUpRight size={17}/></ButtonLink></section>;
+  if(!me?.profile) return <section className="page-section"><PageHeading kicker="YOUR LEARNING TUTORS" title={<>A little space.<br/><em>For your questions.</em></>} description="Set up your adult learner profile to study with the faculty."/><ButtonLink href={me?.user?'/onboarding':'/signup?next=/tutor'}>{me?.user?'Set up my learner profile':'Create my learner profile'}<ArrowUpRight size={17}/></ButtonLink></section>;
 
   return <section className="page-section tutor-page">
-    <PageHeading kicker="THREE WAYS TO FIND YOUR NEXT STEP" title={<>A little clarity.<br/><em>In your own way.</em></>} description="An explanation, room to practise, or a clear next step. Choose a tutor for what you need today. Your private life never needs to be part of the question."/>
+    <PageHeading kicker="THE FACULTY" title={<>Ask the<br/><em>right person.</em></>} description="Nine tutors. Each keeps a specialty, a personality and a voice. Pick one. Your private life never needs to be part of the question."/>
     <div className="tutor-personas" role="group" aria-label="Choose your tutor">
-      {TUTOR_PERSONAS.map(persona=>{const Icon=ICONS[persona.id];return <button key={persona.id} type="button" className={`tutor-persona ${role===persona.id?'selected':''}`} aria-pressed={role===persona.id} onClick={()=>setRole(persona.id)}>
-        <span className="tutor-persona-icon"><Icon size={23}/></span><span className="tutor-persona-content"><strong>{persona.title}</strong><span className="tutor-persona-character">{persona.character}</span><span>{persona.description}</span><small>{persona.scope}</small></span><span className="tutor-persona-selected" aria-hidden="true">{role===persona.id&&<Check size={15}/>}</span>
+      {TUTOR_PERSONAS.map(persona=>{const Icon=ICONS[persona.id];return <button key={persona.id} type="button" className={`tutor-persona ${role===persona.id?'selected':''}`} aria-pressed={role===persona.id} onClick={()=>{setRole(persona.id); if(persona.homeLesson) setTopic({query:requestedLesson, lesson:persona.homeLesson});}}>
+        <span className="tutor-persona-icon"><Icon size={23}/></span><span className="tutor-persona-content"><strong>{persona.title}</strong><span className="tutor-persona-role">{persona.shortTitle}</span><span>{persona.specialty}</span><small>{persona.character}</small></span><span className="tutor-persona-selected" aria-hidden="true">{role===persona.id&&<Check size={15}/>}</span>
       </button>;})}
     </div>
-    <p className="tutor-role-note">{me.demo?.active?'Demonstration uses written curriculum guides. No external AI calls or paid replies.':me.tutor?.mode==='ai'?'All three tutors are ready in their own voices, using the written course. Leave the AI box ticked and ask. Two-choice options stay exact, so those buttons always match the lesson.':'These tutors currently use written curriculum guidance. Live AI is not connected.'} Changing tutor, lesson or learner starts a fresh conversation.</p>
+    <p className="tutor-role-note">{me.demo?.active?'Demonstration uses written curriculum guides. No external AI calls or paid replies.':me.tutor?.mode==='ai'?'Each tutor answers in their own voice, from the written course. Leave the AI box ticked and ask. Two-choice options stay exact, so those buttons always match the lesson.':'These tutors currently use written curriculum guidance. Live AI is not connected.'} Changing tutor, lesson or learner starts a fresh conversation.</p>
     <TutorSession key={conversationKey} role={role} lessonId={lessonId} assessmentId={assessmentId} me={me} results={results} onLesson={lesson=>setTopic({query:requestedLesson,lesson})} onAssessment={setSelectedAssessment}/>
   </section>;
 }
@@ -74,10 +74,15 @@ function TutorSession({role,lessonId,assessmentId,me,results,onLesson,onAssessme
   const [usageNotice,setUsageNotice]=useState('');
   const [consentChoice,setConsentChoice]=useState<boolean|null>(null);
   const bottom=useRef<HTMLDivElement>(null);
+  const audio=useRef<HTMLAudioElement|null>(null);
+  const voiceUrl=useRef<string|null>(null);
   const requestController=useRef<AbortController|null>(null);
   const inFlight=useRef(false);
   const mounted=useRef(false);
   const messageId=useRef(0);
+  const [voicesOn,setVoicesOn]=useState(true);
+  const [speakingId,setSpeakingId]=useState<number|null>(null);
+  const [voiceError,setVoiceError]=useState('');
   const demo=me.demo?.active===true||me.billing?.mode==='demo';
   const activeAssessment=typeof me.profile?.activeAssessmentId==='string'?me.profile.activeAssessmentId:null;
   const aiAvailable=!demo&&!activeAssessment&&me.tutor?.mode==='ai';
@@ -95,11 +100,57 @@ function TutorSession({role,lessonId,assessmentId,me,results,onLesson,onAssessme
   const pendingPractice=latestPracticeMessage?.practice?.stage==='question'?latestPracticeMessage.practice:null;
   const ownAssessmentTitle=(id:string)=>catalog?.modules.find(module=>module.assessmentId===id)?.title??(id==='CAP01'?'Capstone':id==='PLAN01'?'Applied planning':id);
 
-  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;requestController.current?.abort();};},[]);
+  useEffect(()=>{
+    mounted.current=true;
+    try{if(sessionStorage.getItem('fsa:voices')==='off')setVoicesOn(false);}catch{}
+    const element=new Audio();
+    audio.current=element;
+    element.onended=()=>{if(mounted.current)setSpeakingId(null);};
+    return()=>{
+      mounted.current=false;
+      requestController.current?.abort();
+      element.pause();
+      if(voiceUrl.current)URL.revokeObjectURL(voiceUrl.current);
+    };
+  },[]);
   useEffect(()=>{
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off';
     bottom.current?.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
   },[messages,busy,error]);
+
+  async function playVoice(id:number,text:string){
+    const element=audio.current;
+    if(!element||!text.trim())return;
+    element.pause();
+    if(voiceUrl.current){URL.revokeObjectURL(voiceUrl.current);voiceUrl.current=null;}
+    setVoiceError('');
+    setSpeakingId(id);
+    try{
+      const blob=await speakReply(role,text);
+      if(!mounted.current)return;
+      const url=URL.createObjectURL(blob);
+      voiceUrl.current=url;
+      element.src=url;
+      await element.play();
+    }catch(failure){
+      if(!mounted.current)return;
+      setSpeakingId(null);
+      setVoiceError((failure as Error).message);
+    }
+  }
+  function stopVoice(){
+    audio.current?.pause();
+    if(audio.current)audio.current.currentTime=0;
+    setSpeakingId(null);
+  }
+  function toggleVoices(){
+    setVoicesOn(current=>{
+      const next=!current;
+      try{sessionStorage.setItem('fsa:voices',next?'on':'off');}catch{}
+      if(!next)stopVoice();
+      return next;
+    });
+  }
 
   async function send(event?:FormEvent,textOverride?:string,modeOverride?:GuideMode,practiceOverride?:PracticeChoice) {
     event?.preventDefault();
@@ -130,6 +181,8 @@ function TutorSession({role,lessonId,assessmentId,me,results,onLesson,onAssessme
         lessonLinks:(data.lessonLinks??[]).filter(link=>typeof link.url==='string'&&internalLink(link.url)),
         notice:data.notice,practice:data.practice,feedback:data.assessment?.feedback,assessmentOverride:data.assessmentOverride,
       }]);
+      const spokenId=messageId.current;
+      if(voicesOn) void playVoice(spokenId,data.answer);
       // A saved reply and a usage refresh are separate outcomes; never invite a
       // duplicate paid question just because refreshing the totals failed.
       if(data.externalProcessing||data.allowanceReached||(aiAvailable&&consent!==storedConsent)) void refresh().catch(()=>{if(mounted.current)setUsageNotice('Your reply is ready. Usage totals could not refresh; reload the page to update the allowance.');});
@@ -150,9 +203,10 @@ function TutorSession({role,lessonId,assessmentId,me,results,onLesson,onAssessme
 
   return <div className={`tutor-layout tutor-role-${role}`}>
     <aside className="tutor-settings panel">
-      <div className="guide-avatar"><Icon size={25}/></div><h2>{persona.title}</h2><p className="tutor-personality">{persona.character}</p>
+      <div className="guide-avatar"><Icon size={25}/></div><h2>{persona.title}</h2><p className="tutor-personality">{persona.shortTitle}</p>
       <span className="mode-badge"><span className="status-dot"/>{demo?'Demo curriculum guide':activeAssessment?'Assessment process only':aiReady?'Ready · course knowledge':'Curriculum guide'}</span>
-      <p>{persona.description}</p>
+      <dl className="tutor-identity"><div><dt>Specialty</dt><dd>{persona.specialty}</dd></div><div><dt>Personality</dt><dd>{persona.personality}</dd></div></dl>
+      <p className="small-text">{persona.voice} A teaching voice, not a clinician.</p>
       {activeAssessment&&<div className="tutor-assessment-notice"><ClipboardCheck size={18}/><p>A marked assessment is open. Every tutor is limited to process guidance until you submit or close it. <Link href={`/assessment/${activeAssessment}`}>Return to assessment.</Link></p></div>}
       {role==='assessment_tutor'?<label className="field">Which submitted assessment?<select value={assessmentId} onChange={event=>onAssessment(event.target.value)}><option value="">Latest attempt / overall progress</option>{results.map(result=><option key={result.assessmentId} value={result.assessmentId}>{ownAssessmentTitle(result.assessmentId)}</option>)}</select></label>:<>
         <label className="field">What are we exploring?<select value={lessonId} onChange={event=>onLesson(event.target.value)}>{catalog?.modules.map(module=><optgroup key={module.id} label={module.title}>{module.lessons.map(lesson=><option value={lesson.id} key={lesson.id}>{lesson.title}</option>)}</optgroup>)}</select></label>
@@ -170,12 +224,13 @@ function TutorSession({role,lessonId,assessmentId,me,results,onLesson,onAssessme
       <Link href="/support" className="text-link">Looking for personal support?<ArrowUpRight size={15}/></Link>
     </aside>
     <div className="chat-panel">
-      <div className="chat-panel-header"><span><Icon size={18}/>{persona.title}</span><small>{demo?'Demonstration · no AI usage':activeAssessment?'Marked assessment in progress':aiReady?`${persona.character} · course knowledge`:'Written curriculum guidance'}</small></div>
+      <div className="chat-panel-header"><span><Icon size={18}/>{persona.title}</span><small>{persona.specialty}</small><button type="button" className="text-link" onClick={toggleVoices} aria-pressed={voicesOn}><Headphones size={14}/>{voicesOn?'Voices on':'Voices off'}</button></div>
       <div className="chat-history" role="log" aria-label={`${persona.title} conversation`} aria-live="polite" aria-relevant="additions text">
         {!messages.length&&<div className="chat-welcome"><div className="guide-avatar"><Icon size={30}/></div><h2>{persona.welcome}</h2><p>{persona.introduction}</p><div className="prompt-grid">{persona.prompts.map(prompt=><button key={prompt.text} type="button" onClick={()=>{void send(undefined,prompt.text,prompt.mode);}} disabled={busy}>{prompt.text}<ArrowUpRight size={14}/></button>)}</div></div>}
         {messages.map(message=>{const ReplyIcon=ICONS[message.tutorRole??role];return <div key={message.id} className={`chat-message ${message.role}`}>
           <div className="chat-speaker">{message.role==='guide'?<><ReplyIcon size={14}/>{message.mode==='support-guide'?'Support information':message.assessmentOverride?'Assessment process':tutorPersona(message.tutorRole??role).title}<span className="tutor-reply-kind">{message.mode==='ai'?'AI reply':'Course guide'}</span></>:'YOU'}</div>
           <div className="chat-message-text">{message.text.split('\n').map((line,index)=><p key={index}>{line||'\u00a0'}</p>)}</div>
+          {message.role==='guide'&&<button type="button" className="text-link" onClick={()=>speakingId===message.id?stopVoice():void playVoice(message.id,message.text)}>{speakingId===message.id?'Stop this voice':'Hear this reply'}</button>}
           {message.practice&&<div className={`tutor-practice ${message.practice.stage==='feedback'?'has-feedback':''}`} role="group" aria-label="Ungraded practice choices">
             {message.practice.options.map((option,index)=><button type="button" key={index} className={message.practice?.stage==='feedback'&&message.practice.selectedIndex===index?'chosen':''} disabled={busy||message.practice?.stage==='feedback'||message.id!==latestPracticeMessage?.id} onClick={()=>{void send(undefined,`I choose ${index===0?'A':'B'}.`,'scenario',{scenarioId:message.practice!.scenarioId,choiceIndex:index});}}><span>{index===0?'A':'B'}</span>{option}{message.practice?.stage==='feedback'&&message.practice.selectedIndex===index&&<Check size={15}/>}</button>)}
             <small>Fictional, optional and ungraded. No assessment or completion record changes.</small>
@@ -188,7 +243,8 @@ function TutorSession({role,lessonId,assessmentId,me,results,onLesson,onAssessme
         {busy&&<div className="guide-thinking" role="status"><span/><span/><span/>{role==='assessment_tutor'?'Checking your saved course records…':role==='practice_coach'?'Finding the practice guidance…':'Finding a clear explanation…'}</div>}
         {error&&<ErrorPanel message={error}/>}
         {errorLink&&<Link className="text-link" href={errorLink.url}>{errorLink.title}<ArrowUpRight size={14}/></Link>}
-        {usageNotice&&<p className="small-text" role="status">{usageNotice}</p>}<div ref={bottom}/>
+        {usageNotice&&<p className="small-text" role="status">{usageNotice}</p>}
+        {voiceError&&<p className="small-text" role="status">{voiceError}</p>}<div ref={bottom}/>
       </div>
       <form className="chat-composer" onSubmit={send}>
         <label className="sr-only" htmlFor="tutor-question">Your educational question</label>

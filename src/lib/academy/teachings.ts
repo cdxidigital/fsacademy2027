@@ -1,12 +1,13 @@
 import type { LessonRecord } from "./content";
+import spokenLines from "@/data/spoken-lines.json";
 
 const themes = {
-  consent: { video: "/media/teachings/consent.mp4", poster: "/images/teachings/consent.webp", image: "/images/academy-hero.webp", caption: "A shape is not a signal. Consent is a choice." },
-  listen: { video: "/media/teachings/listen.mp4", poster: "/images/teachings/listen.webp", image: "/images/boundaries.webp", caption: "Room between two sides. That is where an answer lives." },
-  form: { video: "/media/teachings/form.mp4", poster: "/images/teachings/form.webp", image: "/images/bodies.webp", caption: "Different forms. A diagram is not a standard to match." },
-  fabric: { video: "/media/teachings/fabric.mp4", poster: "/images/teachings/fabric.webp", image: "/images/wellbeing.webp", caption: "A pause, not a target. Desire is not a score." },
-  care: { video: "/media/teachings/care.mp4", poster: "/images/teachings/care.webp", image: "/images/wellbeing.webp", caption: "Care is information and pace, not a performance." },
-  together: { video: "/media/teachings/together.mp4", poster: "/images/teachings/together.webp", image: "/images/connection.webp", caption: "Almost meeting is not a yes. Agreements are spoken." },
+  consent: { video: "/media/teachings/consent.mp4", poster: "/images/teachings/consent.webp", image: "/images/teachings/consent-still.webp", caption: "Eagerness is not a yes. The petal gets to choose." },
+  listen: { video: "/media/teachings/listen.mp4", poster: "/images/teachings/listen.webp", image: "/images/teachings/listen-still.webp", caption: "The pause is the answer arriving." },
+  form: { video: "/media/teachings/form.mp4", poster: "/images/teachings/form.webp", image: "/images/teachings/form-still.webp", caption: "Different shapes. The tape measure left." },
+  fabric: { video: "/media/teachings/fabric.mp4", poster: "/images/teachings/fabric.webp", image: "/images/teachings/fabric-still.webp", caption: "Not a race. A pause counts." },
+  care: { video: "/media/teachings/care.mp4", poster: "/images/teachings/care.webp", image: "/images/teachings/care-still.webp", caption: "The trophy left. The water stayed." },
+  together: { video: "/media/teachings/together.mp4", poster: "/images/teachings/together.webp", image: "/images/teachings/together-still.webp", caption: "Almost touching is not an agreement." },
 } as const;
 
 const moduleTheme: Record<string, keyof typeof themes> = {
@@ -15,38 +16,30 @@ const moduleTheme: Record<string, keyof typeof themes> = {
   E01: "fabric", E02: "form", E03: "together", E04: "listen", E05: "consent", E06: "care",
 };
 
+type SpokenLine = { speaker: string; voice: string; speed: number; text: string };
+const lines = spokenLines as Record<string, SpokenLine>;
+
 export type LessonTeaching = {
   beats: string[];
   spoken: string;
+  speaker: string;
+  audio: string;
   video: string;
   poster: string;
   image: string;
   caption: string;
 };
 
-function sentence(paragraph: string) {
-  const clean = paragraph.replace(/\s*\[[A-Za-z0-9,\s]+\]/g, "").replace(/\s+/g, " ").trim();
-  const first = clean.split(/(?<=[.!?])\s+/)[0] ?? "";
-  if (first.length < 28) return "";
-  if (first.length <= 150) return first;
-  const cut = first.slice(0, 142);
-  const pause = Math.max(cut.lastIndexOf(","), cut.lastIndexOf(";"), cut.lastIndexOf(":"));
-  const base = (pause > 50 ? cut.slice(0, pause) : cut.replace(/\s+\S*$/, "")).replace(/[,:;]$/, "");
-  return `${base}.`;
-}
-
-export function lessonBeats(lesson: Pick<LessonRecord, "content" | "objectives">) {
-  const beats = lesson.content.split(/\n\n+/).map(sentence).filter(Boolean).slice(0, 3);
-  if (beats.length >= 2) return beats;
-  return (lesson.objectives ?? []).slice(0, 3).map((item) => item.replace(/\.$/, "") + ".");
-}
-
 export function lessonTeaching(lesson: Pick<LessonRecord, "id" | "title" | "moduleId" | "content" | "objectives">): LessonTeaching {
   const theme = themes[moduleTheme[lesson.moduleId] ?? "consent"];
-  const beats = lessonBeats(lesson);
+  const line = lines[lesson.id];
+  const spoken = line?.text ?? lesson.title;
+  const beats = spoken.split(/(?<=[.!?])\s+/).map((item) => item.trim()).filter(Boolean);
   return {
     beats,
-    spoken: `${lesson.title}. ${beats.join(" ")}`,
+    spoken,
+    speaker: line?.speaker ?? "Your tutor",
+    audio: `/media/teachings/spoken/${lesson.id}.mp3`,
     video: theme.video,
     poster: theme.poster,
     image: theme.image,

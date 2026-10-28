@@ -71,22 +71,36 @@ const REVEAL_SELECTOR = [
   '.how-step',
   '.tutor-feature > div',
   '.membership-intro > div',
+  '.membership-price',
   '.numbers-band > div',
   '.closing > .eyebrow',
   '.closing > h2',
   '.closing > .button',
   '.library-feature',
   '.course-detail-hero > div',
+  '.detail-art',
   '.dashboard-grid > *',
   '.stat-grid > .stat-card',
   '.dashboard-bottom > *',
   '.badge-card',
   '.certificate-section > div',
   '.assessment-result',
+  '.price-card',
+  '.micro-purchase-card',
+  '.tutor-persona',
+  '.resource-card',
+  '.demo-feature',
+  '.lesson-stage',
+  '.lesson-listen',
+  '.about-image',
+  '.faq',
+  '.campus-reel figure',
+  '.how-step',
+  '.about-stills figure',
 ].join(',');
 
 const PROTECTED_CONTENT = '.reading-surface, .assessment-form, .chat-history, .worksheet-content, form';
-const STAGGER_SELECTOR = '.course-card, .how-step, .stat-card, .numbers-band > div';
+const STAGGER_SELECTOR = '.course-card, .how-step, .stat-card, .numbers-band > div, .price-card, .tutor-persona, .demo-feature, .resource-card, .badge-card, .campus-reel figure, .about-stills figure';
 const COMPLETION_MESSAGE = /\b(?:chapter|lesson)\s+complete(?:d)?\b|\bcertificate\b.*\b(?:issued|earned|ready)\b/i;
 
 /** Presentation only: never gates content, navigation, progress, or payments. */
@@ -116,8 +130,9 @@ export function MotionDirector({ routeKey, ready }: { routeKey: string; ready: b
     previousRoute.current = routeKey;
     // No DOM observers are created before the age gate is ready or while paused.
     if (!active) return;
-    const main = document.getElementById('main');
-    if (!main) return;
+    const found = document.getElementById('main');
+    if (!found) return;
+    const main: HTMLElement = found;
 
     let disposed = false;
     let scanFrame = 0;
@@ -148,7 +163,7 @@ export function MotionDirector({ routeKey, ready }: { routeKey: string; ready: b
       const opacityOnly = element.matches('.course-card, .badge-card');
       animate(element, [
         {
-          opacity: endOpacity * 0.58,
+          opacity: endOpacity * 0.82,
           ...(opacityOnly ? {} : { transform: `translateY(${distance}px) ${baseTransform}`.trim() }),
         },
         {
@@ -172,14 +187,36 @@ export function MotionDirector({ routeKey, ready }: { routeKey: string; ready: b
     function reveal(element: Element) {
       if (revealed.current.has(element) || element.closest(PROTECTED_CONTENT)) return;
       revealed.current.add(element);
-      const siblings = element.parentElement ? Array.from(element.parentElement.children) : [];
-      const index = Math.max(0, siblings.indexOf(element));
-      const delay = element.matches(STAGGER_SELECTOR) ? Math.min(index, 3) * 55 : 0;
-      fadeUp(element, element.matches('.assessment-result') ? 350 : 520, delay);
+      if (element.classList.contains('fsa-reveal')) {
+        window.requestAnimationFrame(() => element.classList.add('fsa-in'));
+      } else {
+        fadeUp(element, element.matches('.assessment-result') ? 350 : 640, 0, 18);
+      }
       if (pendingResults.has(element)) {
         pendingResults.delete(element);
         settleIcon(element.querySelector('.result-icon > svg'));
       }
+    }
+
+    function arm(element: Element) {
+      if (revealed.current.has(element) || observing.has(element) || element.closest(PROTECTED_CONTENT)) return;
+      const top = element.getBoundingClientRect().top;
+      if (top < window.innerHeight) {
+        revealed.current.add(element);
+        return;
+      }
+      element.classList.add('fsa-reveal');
+      if (element.matches(STAGGER_SELECTOR) && element.parentElement) {
+        const index = Array.from(element.parentElement.children).indexOf(element);
+        const step = Math.min(Math.max(index, 0), 3);
+        if (step) element.classList.add(`fsa-d${step}`);
+      }
+      if (!intersection) {
+        reveal(element);
+        return;
+      }
+      observing.add(element);
+      intersection.observe(element);
     }
 
     const intersection = typeof IntersectionObserver === 'function'
@@ -199,15 +236,6 @@ export function MotionDirector({ routeKey, ready }: { routeKey: string; ready: b
         heroSeen.current.add(hero);
         const rect = hero.getBoundingClientRect();
         if (rect.bottom > 0 && rect.top < window.innerHeight) {
-          const image = hero.querySelector('.hero-image');
-          if (image) {
-            const base = window.getComputedStyle(image).transform;
-            const suffix = base === 'none' ? '' : ` ${base}`;
-            animate(image, [
-              { transform: `scale(1.025)${suffix}` },
-              { transform: base === 'none' ? 'scale(1)' : base },
-            ], { duration: 1900 });
-          }
           const stages: [string, number][] = [
             ['.hero-promo', 0],
             ['.hero-kicker', 60],
@@ -244,10 +272,7 @@ export function MotionDirector({ routeKey, ready }: { routeKey: string; ready: b
           revealed.current.add(element);
           continue;
         }
-        if (intersection) {
-          observing.add(element);
-          intersection.observe(element);
-        }
+        arm(element);
       }
     }
 
@@ -273,6 +298,40 @@ export function MotionDirector({ routeKey, ready }: { routeKey: string; ready: b
       })
       : null;
     mutations?.observe(main, { childList: true, subtree: true });
+
+    const parallaxSelector = '.manifesto-art > img, .library-feature > img, .detail-art > img, .demo-visual > img, .auth-art > img, .onboarding-image > img';
+    let parallaxFrame = 0;
+    function paintParallax() {
+      parallaxFrame = 0;
+      if (disposed || document.visibilityState === 'hidden') return;
+      const view = window.innerHeight || 1;
+      const compact = view < 760 || window.innerWidth < 760;
+      const depth = compact ? 0.45 : 1;
+      const drift = Math.max(-36, Math.min(36, window.scrollY * 0.16 * depth));
+      document.documentElement.style.setProperty('--fsa-hero', `${-drift}px`);
+      document.documentElement.style.setProperty('--fsa-campus', `${-drift * 0.55}px`);
+      const petal = main.querySelector('.hero-image');
+      if (petal instanceof HTMLElement) {
+        petal.classList.add('fsa-parallax', 'fsa-parallax-flat');
+        petal.style.setProperty('--fsa-shift', `${drift * 0.4}px`);
+      }
+      for (const node of main.querySelectorAll(parallaxSelector)) {
+        if (!(node instanceof HTMLElement)) continue;
+        const rect = node.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > view + 120) continue;
+        const progress = (rect.top + rect.height / 2 - view / 2) / view;
+        const shift = Math.max(-24, Math.min(24, progress * -18 * depth));
+        node.classList.add('fsa-parallax');
+        node.style.setProperty('--fsa-shift', `${shift}px`);
+      }
+    }
+    function requestParallax() {
+      if (parallaxFrame || disposed) return;
+      parallaxFrame = window.requestAnimationFrame(paintParallax);
+    }
+    paintParallax();
+    window.addEventListener('scroll', requestParallax, { passive: true });
+    window.addEventListener('resize', requestParallax);
 
     const toast = document.querySelector('.academy .toast');
     let previousToast = toast?.textContent?.trim() || '';
@@ -314,10 +373,22 @@ export function MotionDirector({ routeKey, ready }: { routeKey: string; ready: b
       mutations?.disconnect();
       toastMutations?.disconnect();
       window.cancelAnimationFrame(scanFrame);
+      window.cancelAnimationFrame(parallaxFrame);
+      window.removeEventListener('scroll', requestParallax);
+      window.removeEventListener('resize', requestParallax);
+      document.documentElement.style.removeProperty('--fsa-hero');
+      document.documentElement.style.removeProperty('--fsa-campus');
+      main.querySelectorAll('.fsa-parallax').forEach(element => {
+        element.classList.remove('fsa-parallax', 'fsa-parallax-flat');
+        if (element instanceof HTMLElement) element.style.removeProperty('--fsa-shift');
+      });
       document.removeEventListener('focusin', onFocus);
       document.removeEventListener('visibilitychange', cancelWhenHidden);
       for (const animation of animations.keys()) animation.cancel();
       animations.clear();
+      main.querySelectorAll('.fsa-reveal').forEach(element => {
+        element.classList.remove('fsa-reveal', 'fsa-in', 'fsa-d1', 'fsa-d2', 'fsa-d3');
+      });
     };
   }, [active, routeKey]);
 

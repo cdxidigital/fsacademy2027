@@ -1,5 +1,38 @@
 {
-  "ok": false,
   "url": "http://127.0.0.1:8081/",
-  "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8081/\nCall log:\n  - navigating to \"http://127.0.0.1:8081/\", waiting until \"domcontentloaded\"\n"
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "fleshsesh academy — Curiosity. Confidence. Connection.",
+      "hasCanvas": false,
+      "bodyTextLen": 4526,
+      "bodyTextHash": "abc70fff5d7aeab06351d1a5a148738521841087e10ed5c7c138b3abdc9dca21",
+      "bodyTextPrefix": "Skip to content The Academy Our approach Membership Try the demo",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "fleshsesh academy — Curiosity. Confidence. Connection.",
+      "hasCanvas": false,
+      "bodyTextLen": 4330,
+      "bodyTextHash": "ac9e131e7916d34fed6fcea0645f9983c41f16ac6ef71a992546c59cedbf640e",
+      "bodyTextPrefix": "Skip to content Start SEXUALITY · CONSENT · COMMUNICATION · WELL",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
 }

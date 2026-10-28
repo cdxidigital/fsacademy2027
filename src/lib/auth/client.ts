@@ -1,6 +1,7 @@
 import { genericOAuthClient } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 import { runPreSignInSignOut, runSignOut } from "../../../scripts/sign-out-plan.mjs";
+import { previewPathPrefix, withPreviewPrefix } from "@/lib/preview-path-prefix";
 import { GROK_PROVIDERS } from "./providers";
 
 /**
@@ -17,7 +18,15 @@ import { GROK_PROVIDERS } from "./providers";
  * leaves the bearer token in place, and `onRequest` keeps re-attaching it, so
  * the visitor stays signed in.
  */
+function authBaseURL(): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  const prefix = previewPathPrefix(window.location.hostname, window.location.pathname);
+  return prefix ? `${window.location.origin}${prefix}` : undefined;
+}
+
+const baseURL = authBaseURL();
 export const authClient = createAuthClient({
+  ...(baseURL ? { baseURL } : {}),
   plugins: [genericOAuthClient()],
   fetchOptions: {
     onRequest(ctx) {
@@ -73,10 +82,9 @@ function setBearerToken(token: string | null): void {
  * popup there and a normal redirect everywhere else.
  */
 function inLivePreview(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    window.location.hostname.endsWith(".grok-sandbox.com")
-  );
+  if (typeof window === "undefined") return false;
+  if (window.location.hostname.endsWith(".grok-sandbox.com")) return true;
+  return Boolean(previewPathPrefix(window.location.hostname, window.location.pathname));
 }
 
 /** Message the popup posts back to the opener once sign-in completes. */
@@ -134,10 +142,10 @@ export async function signIn(
       /* session store will recover on next useSession fetch */
     }
     if (typeof window !== "undefined") {
-      const dest = new URL(callbackURL, window.location.origin);
-      const here = window.location;
-      if (dest.origin !== here.origin || dest.pathname !== here.pathname || dest.search !== here.search) {
-        window.location.href = callbackURL;
+      const next = withPreviewPrefix(callbackURL);
+      const dest = new URL(next, window.location.href);
+      if (dest.pathname !== window.location.pathname || dest.search !== window.location.search) {
+        window.location.assign(next);
       }
     }
     return;
@@ -163,7 +171,8 @@ export async function signIn(
  */
 function openSignInPopup(providerId: string): Window | null {
   const origin = window.location.origin;
-  const url = `${origin}/auth/popup?providerId=${encodeURIComponent(providerId)}`;
+  const prefix = previewPathPrefix(window.location.hostname, window.location.pathname) ?? "";
+  const url = `${origin}${prefix}/auth/popup?providerId=${encodeURIComponent(providerId)}`;
   // Unique name per attempt so a prior attempt stuck on the SPA is not reused.
   const name = `grok-signin-${Date.now()}`;
   return window.open(url, name, "popup,width=500,height=650");
@@ -230,7 +239,7 @@ export async function signOut(redirectTo = "/"): Promise<void> {
     },
     clearToken: () => setBearerToken(null),
     redirect: () => {
-      window.location.href = redirectTo;
+      window.location.href = withPreviewPrefix(redirectTo);
     },
   });
 }

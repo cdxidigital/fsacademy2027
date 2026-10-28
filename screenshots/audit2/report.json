@@ -1,0 +1,2736 @@
+{
+  "sign": {
+    "status": 200,
+    "token": true
+  },
+  "report": [
+    {
+      "width": 1280,
+      "name": "home",
+      "path": "/",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Film position 347x24"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “10-second silent film”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “0:00”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “0:10”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Read the film description”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “SCROLL TO DISCOVER”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “BETTER CONVERSATIONS · BRIGHTER ”"
+        }
+      ],
+      "h1": "Curiosity. Confidence. Connection.",
+      "textLen": 4173,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "library",
+      "path": "/library",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Follow your curiosity.",
+      "textLen": 4465,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "course",
+      "path": "/courses/C01",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "← All topics 72x20"
+        }
+      ],
+      "h1": "Consent & autonomy",
+      "textLen": 1358,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "elective",
+      "path": "/courses/E01",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "← All topics 72x20"
+        }
+      ],
+      "h1": "Practical intimacy & pleasure",
+      "textLen": 1341,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "about",
+      "path": "/about",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Some things deserve a better conversation.",
+      "textLen": 2046,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "pricing",
+      "path": "/pricing",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "8px “Save 2 months”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “always a place to begin”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “THE EVERYDAY ACADEMY”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “month”"
+        }
+      ],
+      "h1": "More understanding. On your terms.",
+      "textLen": 2956,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "demo",
+      "path": "/demo",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Take the whole experience for a spin.",
+      "textLen": 2151,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "login",
+      "path": "/login",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Curiosity. Confidence. Connection.",
+      "textLen": 1288,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "signup",
+      "path": "/signup",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Curiosity. Confidence. Connection.",
+      "textLen": 1309,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "support",
+      "path": "/support",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "A little support. A next step.",
+      "textLen": 2441,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "privacy",
+      "path": "/privacy",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Privacy. With room for choice.",
+      "textLen": 4252,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "terms",
+      "path": "/terms",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Learning here. On clear terms.",
+      "textLen": 3869,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "dashboard",
+      "path": "/dashboard",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Level”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “A little understanding adds up.”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “lessons a week is your intention”"
+        }
+      ],
+      "h1": "Welcome back, Nia.",
+      "textLen": 1828,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "together",
+      "path": "/together",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Alone, or side by side.",
+      "textLen": 1467,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "orientation",
+      "path": "/learn/orientation",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your learning 75x18"
+        }
+      ],
+      "h1": "Learning on your terms.",
+      "textLen": 3347,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "lesson",
+      "path": "/learn/C01-L01",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your learning 75x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Consent is an active choice”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Capacity, access and freedom fro”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Check in, stop and respond with ”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Chapter knowledge check”"
+        }
+      ],
+      "h1": "Consent is an active choice",
+      "textLen": 2419,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "lesson2",
+      "path": "/learn/C04-L01",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your learning 75x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Desire is not the same as arousa”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Pleasure without a performance t”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Solo wellbeing, privacy and self”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Chapter knowledge check”"
+        }
+      ],
+      "h1": "Desire is not the same as arousal",
+      "textLen": 2525,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "assessment",
+      "path": "/assessment/C01-TEST",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 268,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "progress",
+      "path": "/progress",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Level”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “STILL TO EXPLORE”"
+        }
+      ],
+      "h1": "Look how far curiosity takes you.",
+      "textLen": 3004,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "tutor",
+      "path": "/tutor",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Voices on 85x20"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "8px “Ready · course knowledge”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Specialty”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Personality”"
+        }
+      ],
+      "h1": "Ask the right person.",
+      "textLen": 4810,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "resources",
+      "path": "/resources",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Useful tools. Your own way.",
+      "textLen": 1758,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "account",
+      "path": "/account",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “Your sign-in email is managed by”"
+        }
+      ],
+      "h1": "Your space. Your choices.",
+      "textLen": 1851,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1280,
+      "name": "business",
+      "path": "/business",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit 71x17"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “AUD”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “01 / SET THE SCENE”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Reset”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Recurring; GST included”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Module passes + tutor boosters”"
+        }
+      ],
+      "h1": "A clear path to recurring revenue.",
+      "textLen": 4432,
+      "headerH": 73,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "home",
+      "path": "/",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Film position 239x24"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “10-second silent film”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “0:00”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “0:10”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Read the film description”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “SCROLL TO DISCOVER”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “BETTER CONVERSATIONS · BRIGHTER ”"
+        }
+      ],
+      "h1": "Curiosity. Confidence. Connection.",
+      "textLen": 3351,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "library",
+      "path": "/library",
+      "issues": [],
+      "h1": "",
+      "textLen": 20,
+      "headerH": 0,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "course",
+      "path": "/courses/C01",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 594,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "elective",
+      "path": "/courses/E01",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "← All topics 72x20"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "8px “LESSON”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "8px “15”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "8px “MIN”"
+        }
+      ],
+      "h1": "Practical intimacy & pleasure",
+      "textLen": 1281,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "about",
+      "path": "/about",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Some things deserve a better conversation.",
+      "textLen": 1986,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "pricing",
+      "path": "/pricing",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "8px “Save 2 months”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “always a place to begin”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “THE EVERYDAY ACADEMY”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “month”"
+        }
+      ],
+      "h1": "More understanding. On your terms.",
+      "textLen": 2892,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "demo",
+      "path": "/demo",
+      "issues": [],
+      "h1": "",
+      "textLen": 20,
+      "headerH": 0,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "login",
+      "path": "/login",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Curiosity. Confidence. Connection.",
+      "textLen": 1236,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "signup",
+      "path": "/signup",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Curiosity. Confidence. Connection.",
+      "textLen": 1249,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "support",
+      "path": "/support",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 594,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "privacy",
+      "path": "/privacy",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 594,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "terms",
+      "path": "/terms",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 594,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "missing",
+      "path": "/not-a-real-page",
+      "issues": [],
+      "h1": "",
+      "textLen": 20,
+      "headerH": 0,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "dashboard",
+      "path": "/dashboard",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 679,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "together",
+      "path": "/together",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Alone, or side by side.",
+      "textLen": 1407,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "orientation",
+      "path": "/learn/orientation",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "A little space. Just for you.",
+      "textLen": 286,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "lesson",
+      "path": "/learn/C01-L01",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 148,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "lesson2",
+      "path": "/learn/C04-L01",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 148,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "assessment",
+      "path": "/assessment/C01-TEST",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 158,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "progress",
+      "path": "/progress",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Level”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “STILL TO EXPLORE”"
+        }
+      ],
+      "h1": "Look how far curiosity takes you.",
+      "textLen": 2944,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "tutor",
+      "path": "/tutor",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Ask the right person.",
+      "textLen": 4750,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "resources",
+      "path": "/resources",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 679,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "account",
+      "path": "/account",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 679,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 1024,
+      "name": "business",
+      "path": "/business",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 679,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "home",
+      "path": "/",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Curiosity. Confidence. Connection.",
+      "textLen": 3306,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "library",
+      "path": "/library",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Follow your curiosity.",
+      "textLen": 4360,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "course",
+      "path": "/courses/C01",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "← All topics 72x20"
+        }
+      ],
+      "h1": "Consent & autonomy",
+      "textLen": 1253,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "elective",
+      "path": "/courses/E01",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "← All topics 72x20"
+        }
+      ],
+      "h1": "Practical intimacy & pleasure",
+      "textLen": 1236,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "about",
+      "path": "/about",
+      "issues": [],
+      "h1": "",
+      "textLen": 20,
+      "headerH": 0,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "pricing",
+      "path": "/pricing",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "8px “Save 2 months”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “always a place to begin”"
+        }
+      ],
+      "h1": "More understanding. On your terms.",
+      "textLen": 2847,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "demo",
+      "path": "/demo",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “modules to explore”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “written lessons”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “per demo session”"
+        }
+      ],
+      "h1": "Take the whole experience for a spin.",
+      "textLen": 2046,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "login",
+      "path": "/login",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Curiosity. Confidence. Connection.",
+      "textLen": 1183,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "signup",
+      "path": "/signup",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Curiosity. Confidence. Connection.",
+      "textLen": 1204,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "support",
+      "path": "/support",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "A little support. A next step.",
+      "textLen": 2336,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "privacy",
+      "path": "/privacy",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "Privacy. With room for choice.",
+      "textLen": 4147,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "terms",
+      "path": "/terms",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 549,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "dashboard",
+      "path": "/dashboard",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “XP”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "8px “Level”"
+        }
+      ],
+      "h1": "Welcome back, Nia.",
+      "textLen": 1723,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "together",
+      "path": "/together",
+      "issues": [],
+      "h1": "",
+      "textLen": 20,
+      "headerH": 0,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "orientation",
+      "path": "/learn/orientation",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "A little space. Just for you.",
+      "textLen": 286,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "lesson",
+      "path": "/learn/C01-L01",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 148,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "lesson2",
+      "path": "/learn/C04-L01",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 148,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "assessment",
+      "path": "/assessment/C01-TEST",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 158,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "progress",
+      "path": "/progress",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 634,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "tutor",
+      "path": "/tutor",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 153,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "resources",
+      "path": "/resources",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        }
+      ],
+      "h1": "",
+      "textLen": 634,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "account",
+      "path": "/account",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “Your sign-in email is managed by”"
+        }
+      ],
+      "h1": "Your space. Your choices.",
+      "textLen": 1746,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 820,
+      "name": "business",
+      "path": "/business",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Quick exit: open Google 13x13"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your account 18x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “AUD”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “01 / SET THE SCENE”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Reset”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Recurring; GST included”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Module passes + tutor boosters”"
+        }
+      ],
+      "h1": "A clear path to recurring revenue.",
+      "textLen": 4327,
+      "headerH": 67,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "home",
+      "path": "/",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Film position 156x24"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "8.19px “SEXUALITY · CONSENT · COMMUNICAT”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Start free”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Your learning. Your space.”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “18+”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “10-second silent film”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “0:00”"
+        }
+      ],
+      "h1": "Curiosity. Confidence. Connection.",
+      "textLen": 3976,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "library",
+      "path": "/library",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “THE COURSE LIBRARY”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “YOUR FIRST CHAPTER · FREE”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “All topics”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “Foundations”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “Deep dives”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “Free to explore”"
+        }
+      ],
+      "h1": "Follow your curiosity.",
+      "textLen": 4360,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "course",
+      "path": "/courses/C01",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "← All topics 72x20"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “FOUNDATIONS”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “C01”"
+        }
+      ],
+      "h1": "Consent & autonomy",
+      "textLen": 1253,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "elective",
+      "path": "/courses/E01",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "← All topics 72x20"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “DEEP DIVE”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “E01”"
+        }
+      ],
+      "h1": "Practical intimacy & pleasure",
+      "textLen": 1236,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "about",
+      "path": "/about",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “WHY WE’RE HERE”"
+        }
+      ],
+      "h1": "Some things deserve a better conversation.",
+      "textLen": 1941,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "pricing",
+      "path": "/pricing",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “A LITTLE INVESTMENT IN YOU”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Monthly”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Yearly”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "7px “Save 2 months”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “A GOOD FIRST CHAPTER”"
+        }
+      ],
+      "h1": "More understanding. On your terms.",
+      "textLen": 2851,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "demo",
+      "path": "/demo",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “YOUR ACADEMY PLUS DEMO”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “modules to explore”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “written lessons”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “per demo session”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “ALL THE CURIOSITY. ZERO CHECKOUT”"
+        }
+      ],
+      "h1": "Take the whole experience for a spin.",
+      "textLen": 2046,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "login",
+      "path": "/login",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "7px “FLESHSESH ACADEMY”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “YOUR CHAPTER IS WAITING”"
+        }
+      ],
+      "h1": "Curiosity. Confidence. Connection.",
+      "textLen": 1183,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "signup",
+      "path": "/signup",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "7px “FLESHSESH ACADEMY”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “EVERY JOURNEY STARTS SOMEWHERE”"
+        }
+      ],
+      "h1": "Curiosity. Confidence. Connection.",
+      "textLen": 1204,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "support",
+      "path": "/support",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “YOU CAN PAUSE HERE”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “IMMEDIATE DANGER OR A MEDICAL EM”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “VIOLENCE, PRESSURE OR ABUSE”"
+        }
+      ],
+      "h1": "A little support. A next step.",
+      "textLen": 2336,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "privacy",
+      "path": "/privacy",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “YOUR INFORMATION, EXPLAINED”"
+        }
+      ],
+      "h1": "Privacy. With room for choice.",
+      "textLen": 4147,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "terms",
+      "path": "/terms",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “CLEAR EXPECTATIONS”"
+        }
+      ],
+      "h1": "Learning here. On clear terms.",
+      "textLen": 3764,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "missing",
+      "path": "/not-a-real-page",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “FLESHSESH ACADEMY”"
+        }
+      ],
+      "h1": "That page isn’t on the campus.",
+      "textLen": 147,
+      "headerH": 0,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "dashboard",
+      "path": "/dashboard",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “YOUR LEARNING SPACE”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “XP”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "8px “Level”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “A GOOD PLACE TO BEGIN”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “15”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “minute lesson”"
+        }
+      ],
+      "h1": "Welcome back, Nia.",
+      "textLen": 1724,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "together",
+      "path": "/together",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “THE SAME LESSONS”"
+        }
+      ],
+      "h1": "Alone, or side by side.",
+      "textLen": 1362,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "orientation",
+      "path": "/learn/orientation",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Your learning 75x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “BEFORE YOUR FIRST CHAPTER”"
+        }
+      ],
+      "h1": "Learning on your terms.",
+      "textLen": 3287,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "lesson",
+      "path": "/learn/C01-L01",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Your learning 75x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “C01”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “THE FOUNDATION”"
+        }
+      ],
+      "h1": "Consent is an active choice",
+      "textLen": 2359,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "lesson2",
+      "path": "/learn/C04-L01",
+      "issues": [
+        {
+          "kind": "tiny-hit",
+          "detail": "Your learning 75x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “C04”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “MAKE SPACE FOR YOU”"
+        }
+      ],
+      "h1": "Desire is not the same as arousal",
+      "textLen": 2465,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "progress",
+      "path": "/progress",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “YOUR PROGRESS, FOR YOUR EYES”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “XP”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "8px “Level”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “STILL TO EXPLORE”"
+        }
+      ],
+      "h1": "Look how far curiosity takes you.",
+      "textLen": 2563,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "tutor",
+      "path": "/tutor",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Calm, curious, plain-spoken”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Warm, practical, unhurried”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Grounded, exact, unassuming”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Warm, unhurried, unimpressed by ”"
+        }
+      ],
+      "h1": "Ask the right person.",
+      "textLen": 4722,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "resources",
+      "path": "/resources",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “A LITTLE CLARITY, TO KEEP”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Worksheets”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Glossary”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Trusted sources”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “W01”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “· OPTIONAL EXERCISE”"
+        }
+      ],
+      "h1": "Useful tools. Your own way.",
+      "textLen": 1653,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "account",
+      "path": "/account",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “YOUR ACCOUNT”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.56px “LEARNER PROFILE”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “Your sign-in email is managed by”"
+        }
+      ],
+      "h1": "Your space. Your choices.",
+      "textLen": 1746,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 390,
+      "name": "business",
+      "path": "/business",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10px “AUD”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “01 / SET THE SCENE”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Reset”"
+        }
+      ],
+      "h1": "A clear path to recurring revenue.",
+      "textLen": 4327,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "home",
+      "path": "/",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Film position 166x24"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "8px “SEXUALITY · CONSENT · COMMUNICAT”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Start free”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Your learning. Your space.”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “18+”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “10-second silent film”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “0:00”"
+        }
+      ],
+      "h1": "Curiosity. Confidence. Connection.",
+      "textLen": 3226,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "library",
+      "path": "/library",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “THE COURSE LIBRARY”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “YOUR FIRST CHAPTER · FREE”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “All topics”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “Foundations”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “Deep dives”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “Free to explore”"
+        }
+      ],
+      "h1": "Follow your curiosity.",
+      "textLen": 994,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "course",
+      "path": "/courses/C01",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "← All topics 72x20"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “FOUNDATIONS”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “C01”"
+        }
+      ],
+      "h1": "Consent & autonomy",
+      "textLen": 1253,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "elective",
+      "path": "/courses/E01",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        }
+      ],
+      "h1": "",
+      "textLen": 549,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "about",
+      "path": "/about",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “WHY WE’RE HERE”"
+        }
+      ],
+      "h1": "Some things deserve a better conversation.",
+      "textLen": 1928,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "pricing",
+      "path": "/pricing",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “A LITTLE INVESTMENT IN YOU”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Monthly”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “Yearly”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "7px “Save 2 months”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “A GOOD FIRST CHAPTER”"
+        }
+      ],
+      "h1": "More understanding. On your terms.",
+      "textLen": 2847,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "demo",
+      "path": "/demo",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “YOUR ACADEMY PLUS DEMO”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “modules to explore”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “written lessons”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “per demo session”"
+        }
+      ],
+      "h1": "Take the whole experience for a spin.",
+      "textLen": 2046,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "login",
+      "path": "/login",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "7px “FLESHSESH ACADEMY”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “YOUR CHAPTER IS WAITING”"
+        }
+      ],
+      "h1": "Curiosity. Confidence. Connection.",
+      "textLen": 1183,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "signup",
+      "path": "/signup",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "7px “FLESHSESH ACADEMY”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “EVERY JOURNEY STARTS SOMEWHERE”"
+        }
+      ],
+      "h1": "Curiosity. Confidence. Connection.",
+      "textLen": 1212,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "support",
+      "path": "/support",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        }
+      ],
+      "h1": "",
+      "textLen": 549,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "privacy",
+      "path": "/privacy",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        }
+      ],
+      "h1": "",
+      "textLen": 549,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "terms",
+      "path": "/terms",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “CLEAR EXPECTATIONS”"
+        }
+      ],
+      "h1": "Learning here. On clear terms.",
+      "textLen": 3764,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "missing",
+      "path": "/not-a-real-page",
+      "issues": [
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “FLESHSESH ACADEMY”"
+        }
+      ],
+      "h1": "That page isn’t on the campus.",
+      "textLen": 147,
+      "headerH": 0,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "dashboard",
+      "path": "/dashboard",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “YOUR LEARNING SPACE”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “XP”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "8px “Level”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “A GOOD PLACE TO BEGIN”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “15”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “minute lesson”"
+        }
+      ],
+      "h1": "Welcome back, Nia.",
+      "textLen": 1724,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "together",
+      "path": "/together",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        }
+      ],
+      "h1": "",
+      "textLen": 606,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "orientation",
+      "path": "/learn/orientation",
+      "issues": [],
+      "h1": "",
+      "textLen": 20,
+      "headerH": 0,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "lesson",
+      "path": "/learn/C01-L01",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        }
+      ],
+      "h1": "",
+      "textLen": 148,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "lesson2",
+      "path": "/learn/C04-L01",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        },
+        {
+          "kind": "tiny-hit",
+          "detail": "Your learning 75x18"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “C04”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “MAKE SPACE FOR YOU”"
+        }
+      ],
+      "h1": "Desire is not the same as arousal",
+      "textLen": 2338,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "assessment",
+      "path": "/assessment/C01-TEST",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        }
+      ],
+      "h1": "",
+      "textLen": 158,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "progress",
+      "path": "/progress",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “YOUR PROGRESS, FOR YOUR EYES”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10px “XP”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "8px “Level”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “STILL TO EXPLORE”"
+        }
+      ],
+      "h1": "Look how far curiosity takes you.",
+      "textLen": 2563,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "tutor",
+      "path": "/tutor",
+      "issues": [],
+      "h1": "",
+      "textLen": 20,
+      "headerH": 0,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "resources",
+      "path": "/resources",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        }
+      ],
+      "h1": "",
+      "textLen": 634,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "account",
+      "path": "/account",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “YOUR ACCOUNT”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "10.44px “LEARNER PROFILE”"
+        },
+        {
+          "kind": "tiny-type",
+          "detail": "9px “Your sign-in email is managed by”"
+        }
+      ],
+      "h1": "Your space. Your choices.",
+      "textLen": 1746,
+      "headerH": 65,
+      "console": []
+    },
+    {
+      "width": 360,
+      "name": "business",
+      "path": "/business",
+      "issues": [
+        {
+          "kind": "header-overlap",
+          "detail": "A.brand brand-image brand- x A.quick-exit"
+        },
+        {
+          "kind": "header-overlap",
+          "detail": "IMG. x A.quick-exit"
+        }
+      ],
+      "h1": "",
+      "textLen": 634,
+      "headerH": 65,
+      "console": []
+    }
+  ]
+}

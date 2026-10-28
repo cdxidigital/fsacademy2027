@@ -82,6 +82,36 @@ var createLucideIcon = (iconName, iconNode) => {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Accessibility = createLucideIcon("accessibility", [
+	["circle", {
+		cx: "16",
+		cy: "4",
+		r: "1",
+		key: "1grugj"
+	}],
+	["path", {
+		d: "m18 19 1-7-6 1",
+		key: "r0i19z"
+	}],
+	["path", {
+		d: "m5 8 3-3 5.5 3-2.36 3.5",
+		key: "9ptxx2"
+	}],
+	["path", {
+		d: "M4.24 14.5a5 5 0 0 0 6.88 6",
+		key: "10kmtu"
+	}],
+	["path", {
+		d: "M13.76 17.5a5 5 0 0 0-6.88-6",
+		key: "2qq6rc"
+	}]
+]);
+/**
+* @license lucide-react v0.510.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var ArrowRight = createLucideIcon("arrow-right", [["path", {
 	d: "M5 12h14",
 	key: "1ays0h"
@@ -398,6 +428,19 @@ var HeartHandshake = createLucideIcon("heart-handshake", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var HeartPulse = createLucideIcon("heart-pulse", [["path", {
+	d: "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z",
+	key: "c3ymky"
+}], ["path", {
+	d: "M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27",
+	key: "1uw2ng"
+}]]);
+/**
+* @license lucide-react v0.510.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Heart = createLucideIcon("heart", [["path", {
 	d: "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z",
 	key: "c3ymky"
@@ -628,6 +671,32 @@ var Pause = createLucideIcon("pause", [["rect", {
 	rx: "1",
 	key: "1okwgv"
 }]]);
+/**
+* @license lucide-react v0.510.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var PersonStanding = createLucideIcon("person-standing", [
+	["circle", {
+		cx: "12",
+		cy: "5",
+		r: "1",
+		key: "gxeob9"
+	}],
+	["path", {
+		d: "m9 20 3-6 3 6",
+		key: "se2kox"
+	}],
+	["path", {
+		d: "m6 8 6 2 6-2",
+		key: "4o3us4"
+	}],
+	["path", {
+		d: "M12 10v4",
+		key: "1kjpxc"
+	}]
+]);
 /**
 * @license lucide-react v0.510.0 - ISC
 *
@@ -865,6 +934,32 @@ var UserRound = createLucideIcon("user-round", [["circle", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Users = createLucideIcon("users", [
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["path", {
+		d: "M16 3.128a4 4 0 0 1 0 7.744",
+		key: "16gr8j"
+	}],
+	["path", {
+		d: "M22 21v-2a4 4 0 0 0-3-3.87",
+		key: "kshegd"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}]
+]);
+/**
+* @license lucide-react v0.510.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Volume2 = createLucideIcon("volume-2", [
 	["path", {
 		d: "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
@@ -919,4 +1014,4 @@ var X = createLucideIcon("x", [["path", {
 	key: "d8bk6v"
 }]]);
 //#endregion
-export { Flag as A, ChevronDown as B, LoaderCircle as C, HeartHandshake as D, Heart as E, Compass as F, ArrowRight as G, Captions as H, Clock as I, ClipboardCheck as L, ExternalLink as M, Download as N, Headphones as O, CreditCard as P, CircleCheckBig as R, Lock as S, LayoutDashboard as T, BookOpen as U, Check as V, ArrowUpRight as W, Minimize as _, Trophy as a, Maximize as b, Target as c, Settings as d, Search as f, Pause as g, Phone as h, UserRound as i, FileText as j, GraduationCap as k, Sparkles as l, Play as m, VolumeX as n, TriangleAlert as o, RotateCcw as p, Volume2 as r, Trash2 as s, X as t, ShieldCheck as u, MessageCircle as v, LifeBuoy as w, LogOut as x, Menu as y, ChevronRight as z };
+export { HeartHandshake as A, ClipboardCheck as B, LogOut as C, LayoutDashboard as D, LifeBuoy as E, ExternalLink as F, Captions as G, ChevronRight as H, Download as I, ArrowRight as J, BookOpen as K, CreditCard as L, GraduationCap as M, Flag as N, Heart as O, FileText as P, Compass as R, Maximize as S, LoaderCircle as T, ChevronDown as U, CircleCheckBig as V, Check as W, Accessibility as Y, PersonStanding as _, UserRound as a, MessageCircle as b, Trash2 as c, ShieldCheck as d, Settings as f, Phone as g, Play as h, Users as i, Headphones as j, HeartPulse as k, Target as l, RotateCcw as m, VolumeX as n, Trophy as o, Search as p, ArrowUpRight as q, Volume2 as r, TriangleAlert as s, X as t, Sparkles as u, Pause as v, Lock as w, Menu as x, Minimize as y, Clock as z };

@@ -18,6 +18,8 @@ import {
   type QuestionRecord,
 } from "./content";
 import { lessonTeaching } from "./teachings";
+import { asCompany, seatsFor, type Company } from "./company";
+import { isTutorRole, TUTOR_PERSONAS, tutorPersona, type TutorRole } from "./tutor-personas";
 
 export const POLICY_VERSION = "2026-10-17-v1";
 const DEMO_COOKIE = "fsa_demo";
@@ -41,6 +43,7 @@ type Profile = {
   externalAiConsentAt: string | null;
   activeAssessmentId: string | null;
   tutorCredits: number;
+  company: Company;
   createdAt: string;
   updatedAt: string;
 };
@@ -195,10 +198,107 @@ async function getProfile(sql: Sql, userId: string): Promise<Profile | null> {
     `select user_id as "userId", display_name as "displayName", weekly_goal as "weeklyGoal", accepted_version as "acceptedVersion",
       adult_confirmed_at as "adultConfirmedAt", education_acknowledged_at as "educationAcknowledgedAt",
       orientation_completed_at as "orientationCompletedAt", external_ai_consent_at as "externalAiConsentAt",
-      active_assessment_id as "activeAssessmentId", tutor_credits as "tutorCredits", created_at as "createdAt", updated_at as "updatedAt"
+      active_assessment_id as "activeAssessmentId", tutor_credits as "tutorCredits", company,
+      created_at as "createdAt", updated_at as "updatedAt"
      from profiles where user_id = $1`,
     [userId],
   );
+}
+
+const CIRCLE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function freshCircleCode() {
+  const bytes = crypto.getRandomValues(new Uint8Array(6));
+  return Array.from(bytes, (byte) => CIRCLE_ALPHABET[byte % CIRCLE_ALPHABET.length]).join("");
+}
+
+async function circleView(sql: Sql, userId: string) {
+  const row = await one<{ code: string; company: Company; lessonId: string; hostUserId: string }>(
+    sql,
+    `select c.code, c.company, c.lesson_id as "lessonId", c.host_user_id as "hostUserId"
+     from circle_members m join circles c on c.code = m.code
+     where m.user_id = $1
+     order by m.joined_at
+     limit 1`,
+    [userId],
+  );
+  if (!row) return null;
+  const members = await sql.query<{ userId: string; displayName: string }>(
+    `select m.user_id as "userId", p.display_name as "displayName"
+     from circle_members m join profiles p on p.user_id = m.user_id
+     where m.code = $1 order by m.joined_at`,
+    [row.code],
+  );
+  const lesson = lessons.find((item) => item.id === row.lessonId);
+  return {
+    code: row.code,
+    company: row.company,
+    lessonId: row.lessonId,
+    lessonTitle: lesson?.title ?? "Shared lesson",
+    host: row.hostUserId === userId,
+    seats: seatsFor(row.company),
+    members: members.map((member) => ({ displayName: member.displayName, you: member.userId === userId })),
+  };
+}
+
+async function leaveCircle(sql: Sql, userId: string) {
+  const membership = await one<{ code: string; hostUserId: string }>(
+    sql,
+    `select c.code, c.host_user_id as "hostUserId" from circle_members m join circles c on c.code = m.code where m.user_id = $1`,
+    [userId],
+  );
+  if (!membership) return;
+  await sql.query("delete from circle_members where code = $1 and user_id = $2", [membership.code, userId]);
+  const rest = await sql.query<{ userId: string }>("select user_id as \"userId\" from circle_members where code = $1 order by joined_at", [membership.code]);
+  if (!rest.length) await sql.query("delete from circles where code = $1", [membership.code]);
+  else if (membership.hostUserId === userId) {
+    await sql.query("update circles set host_user_id = $1, updated_at = $2 where code = $3", [rest[0].userId, nowIso(), membership.code]);
+  }
+}
+
+/** Solo leaves a circle. A host can resize it. A guest cannot change everyone else's setting. */
+async function alignCircle(sql: Sql, userId: string, company: Company) {
+  const membership = await one<{ code: string; company: Company; hostUserId: string; seatsTaken: number }>(
+    sql,
+    `select c.code, c.company, c.host_user_id as "hostUserId",
+            (select count(*)::int from circle_members where code = c.code) as "seatsTaken"
+     from circle_members m join circles c on c.code = m.code
+     where m.user_id = $1
+     order by m.joined_at
+     limit 1`,
+    [userId],
+  );
+  if (!membership) return;
+  if (company === "solo") {
+    await leaveCircle(sql, userId);
+    return;
+  }
+  if (membership.company === company) return;
+  if (membership.hostUserId !== userId) {
+    throw new ApiError(409, "Leave this circle before changing how you learn. The shared lesson stays with the people still in it.", "circle_host");
+  }
+  if (Number(membership.seatsTaken) > seatsFor(company)) {
+    throw new ApiError(409, "Someone would be left out. A couple is two adults. Leave the circle, or keep it as a small group.", "circle_full");
+  }
+  const stamp = nowIso();
+  await sql.query("update circles set company = $1, updated_at = $2 where code = $3", [company, stamp, membership.code]);
+  await sql.query(
+    `update profiles set company = $1, updated_at = $2
+     where user_id in (select user_id from circle_members where code = $3)`,
+    [company, stamp, membership.code],
+  );
+}
+
+async function openingLesson(sql: Sql, userId: string, requested: unknown) {
+  const id = typeof requested === "string" ? requested.trim() : "";
+  if (id) return getLesson(id);
+  const done = await sql.query<{ lessonId: string }>("select lesson_id as \"lessonId\" from lesson_progress where user_id = $1", [userId]);
+  const finished = new Set(done.map((row) => row.lessonId));
+  return lessons.find((lesson) => !finished.has(lesson.id)) ?? getLesson("C01-L01");
+}
+
+function isUniqueViolation(error: unknown) {
+  return Boolean(error && typeof error === "object" && "code" in error && (error as { code?: unknown }).code === "23505");
 }
 
 async function requireProfile(sql: Sql, userId: string) {
@@ -323,6 +423,7 @@ async function snapshot(sql: Sql, userId: string) {
       accreditation: demo ? "Demonstration only — no certificate is issued" : "Non-accredited certificate of completion",
       ...(demo ? { demoOnly: true, sampleUrl: "/api/demo/certificate" } : {}),
     },
+    circle: await circleView(sql, userId),
   };
 }
 
@@ -456,13 +557,66 @@ async function askGrok(system: string, user: string, history: { role: "user" | "
   return text.replace(/\*\*(.*?)\*\*/g, "$1").replace(/^\s*#{1,3}\s+/gm, "");
 }
 
-const TUTOR_VOICES = {
-  foundations_tutor: "You are the Foundations Tutor at fleshsesh academy. Voice: calm, clear and curious. Teach one idea at a time in plain, warm language. You are a teacher, not a corporate helpdesk, a clinician or an erotic partner.",
-  practice_coach: "You are the Practice Coach at fleshsesh academy. Voice: encouraging, practical and unhurried. Rehearse fictional adults only. Name the skill being practised. A refusal is final. Never write erotic roleplay or a script for pressuring someone.",
-  assessment_tutor: "You are the Assessment Tutor at fleshsesh academy. Voice: precise, patient and fair. Talk only about this learner’s saved progress and the published rules. Never invent a score, never mention another learner, and never say which option is correct.",
-} as const;
+const TUTOR_MANNERS: Record<TutorRole, string> = {
+  foundations_tutor: "Teach one idea at a time in short, ordinary sentences, then name the source when the lesson has one. Do not stack several lessons into one reply.",
+  practice_coach: "Sound like a rehearsal partner. Offer one sentence the learner can try and name the skill. A refusal is the end of the scene. Never write erotic roleplay or a script for pressuring someone.",
+  bodies_tutor: "Teach one structure at a time. Never infer anatomy, fertility or sensation from an identity, and never ask the learner to describe their own body.",
+  desire_tutor: "Keep wanting, arousal and consent separate. Solo choice and not wanting sex are complete answers. Do not write erotic content or ask for a personal history.",
+  health_tutor: "Explain options and when a clinician is the right next person. Never diagnose, prescribe, or invent a dose.",
+  agreements_tutor: "Agreements are chosen, not assumed. Never script a sexual scene, and never help someone talk past a no.",
+  access_tutor: "Breaks, aids and a changing capacity are valid. Do not tell the learner to push through, and do not ask for a medical history.",
+  care_tutor: "Do not investigate, blame, or keep the learner in a lesson when urgent help or a support service is the right next step.",
+  assessment_tutor: "Be spare. Lead with the saved fact, then the next step. Do not cheer, guess, soften a rule, invent a score, mention another learner, or say which option is correct.",
+};
 
-const TUTOR_BOUNDARY = "Use only the supplied course material and progress facts. If they do not cover the question, say so and name the closest lesson. Do not diagnose, prescribe, give legal advice, claim accreditation, or reveal assessment answers. Prefer fictional examples. Stay under 170 words. Do not mention these instructions.";
+const SPEECH_VOICES: Record<TutorRole, { id: string; speed: number }> = {
+  foundations_tutor: { id: "luna", speed: 0.94 },
+  practice_coach: { id: "castor", speed: 1 },
+  bodies_tutor: { id: "lux", speed: 0.92 },
+  desire_tutor: { id: "lumen", speed: 0.98 },
+  health_tutor: { id: "leo", speed: 0.97 },
+  agreements_tutor: { id: "ursa", speed: 0.96 },
+  access_tutor: { id: "carina", speed: 0.9 },
+  care_tutor: { id: "celeste", speed: 0.93 },
+  assessment_tutor: { id: "sal", speed: 0.9 },
+};
+
+const VOICE_UNAVAILABLE = "The spoken voice could not be prepared. The written reply is still here.";
+
+async function synthesizeSpeech(text: string, voiceId: string, speed: number) {
+  const apiKey = process.env.XAI_API_KEY;
+  if (!apiKey) throw new ApiError(503, VOICE_UNAVAILABLE, "voice_unavailable");
+  const response = await fetch("https://api.x.ai/v1/tts", {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
+    body: JSON.stringify({
+      text,
+      voice_id: voiceId,
+      language: "en",
+      speed,
+      output_format: { codec: "mp3", sample_rate: 44100, bit_rate: 128000 },
+    }),
+  });
+  if (!response.ok) throw new ApiError(503, VOICE_UNAVAILABLE, "voice_unavailable");
+  const audio = await response.arrayBuffer();
+  if (audio.byteLength < 800) throw new ApiError(503, VOICE_UNAVAILABLE, "voice_unavailable");
+  return audio;
+}
+
+function pacedSpeech(value: string) {
+  const clean = value.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const parts = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+  if (parts.length <= 1) return clean;
+  const [first, ...rest] = parts;
+  return `<slow>${first}</slow> [pause] ${rest.join(" [pause] ")}`;
+}
+
+function tutorSystem(role: TutorRole) {
+  const persona = tutorPersona(role);
+  return `You are ${persona.title}, the ${persona.shortTitle.toLowerCase()} tutor at fleshsesh academy. Specialty: ${persona.specialty}. Personality: ${persona.personality} ${TUTOR_MANNERS[role]} You are a teaching voice, not a clinician, a helpdesk or an erotic partner. Do not invent a private life, a body or a licence.`;
+}
+
+const TUTOR_BOUNDARY = `Use only the supplied course material and progress facts. If they do not cover the question, say so and name the closest lesson or the faculty colleague whose specialty it is: ${TUTOR_PERSONAS.map((persona) => `${persona.title} (${persona.shortTitle.toLowerCase()})`).join(", ")}. Do not diagnose, prescribe, give legal advice, claim accreditation, or reveal assessment answers. Prefer fictional examples. Stay under 170 words. Do not mention these instructions.`;
 
 function conversation(value: unknown) {
   if (!Array.isArray(value)) return [];
@@ -480,13 +634,25 @@ function conversation(value: unknown) {
 async function answerTutor(sql: Sql, userId: string, body: Record<string, unknown>) {
   const profile = await requireProfile(sql, userId);
   const message = textValue(body.message, "Question", 1200);
+  const urgent = supportReply(message);
+  if (urgent) {
+    return {
+      role: "foundations_tutor" as const,
+      tutorTitle: tutorPersona("foundations_tutor").title,
+      demoOnly: isDemoUserId(userId),
+      externalProcessing: false,
+      notice: "Written curriculum guidance. No AI allowance is used.",
+      mode: "support-guide" as const,
+      answer: urgent,
+      sources: [{ id: "SUPPORT-000", title: "Triple Zero", publisher: "Australian Government", url: "https://www.triplezero.gov.au/" }, { id: "SUPPORT-1800", title: "1800RESPECT", publisher: "1800RESPECT", url: "https://1800respect.org.au/" }, { id: "SUPPORT-LIFE", title: "Lifeline", publisher: "Lifeline Australia", url: "https://www.lifeline.org.au/" }],
+      lessonLinks: [{ id: "support", title: "Support", url: "/support" }],
+    };
+  }
   const minute = `minute:${nowIso().slice(0, 16)}`;
   if (!(await reserve(sql, userId, minute, 8))) throw new ApiError(429, "Please pause for a moment before asking another question.", "rate_limited");
   const role = body.role ?? "foundations_tutor";
-  if (typeof role !== "string" || !["foundations_tutor", "practice_coach", "assessment_tutor"].includes(role)) {
-    throw new ApiError(400, "Choose one of the three Academy tutors.", "invalid_role");
-  }
-  const tutorRole = role as keyof typeof TUTOR_VOICES;
+  if (!isTutorRole(role)) throw new ApiError(400, "Choose one of the Academy tutors.", "invalid_role");
+  const tutorRole: TutorRole = role;
   const mode = typeof body.mode === "string" && ["explain", "scenario", "recap"].includes(body.mode) ? body.mode : "explain";
   const lessonId = body.lessonId == null ? undefined : textValue(body.lessonId, "Lesson", 40);
   const demo = isDemoUserId(userId);
@@ -494,7 +660,7 @@ async function answerTutor(sql: Sql, userId: string, body: Record<string, unknow
     await sql.query("update profiles set external_ai_consent_at = $1, updated_at = $2 where user_id = $3", [body.consentToAI ? nowIso() : null, nowIso(), userId]);
   }
   const history = conversation(body.history);
-  const titles = { foundations_tutor: "Foundations Tutor", practice_coach: "Practice Coach", assessment_tutor: "Assessment Tutor" } as const;
+  const titles = Object.fromEntries(TUTOR_PERSONAS.map((persona) => [persona.id, persona.title])) as Record<TutorRole, string>;
   const shared = { role: tutorRole, tutorTitle: titles[tutorRole], demoOnly: demo, externalProcessing: false, notice: "Written curriculum guidance. No AI allowance is used." };
   const wantsAi = !demo && (body.consentToAI === true || (body.consentToAI === undefined && Boolean(profile.externalAiConsentAt))) && aiConnected();
 
@@ -506,7 +672,7 @@ async function answerTutor(sql: Sql, userId: string, body: Record<string, unknow
     if (!(await reserve(sql, userId, bucket, limit))) {
       return { answer: fallback, mode: "lesson-guide" as const, allowanceReached: true, notice: "Your included AI replies are used for this month. This answer stays with the written course." };
     }
-    const text = await askGrok(`${TUTOR_VOICES[tutorRole]}\n${TUTOR_BOUNDARY}`, `${grounding}\n\nLearner:\n${message}`, history);
+    const text = await askGrok(`${tutorSystem(tutorRole)}\n${TUTOR_BOUNDARY}`, `${grounding}\n\nLearner:\n${message}`, history);
     if (!text) {
       await sql.query("update tutor_usage set count = greatest(count - 1, 0) where user_id = $1 and bucket = $2", [userId, bucket]);
       return { answer: fallback, mode: "lesson-guide" as const, notice: "The written course is here. The live tutor could not reply just now." };
@@ -514,10 +680,6 @@ async function answerTutor(sql: Sql, userId: string, body: Record<string, unknow
     return { answer: text, mode: "ai" as const, externalProcessing: true, notice: "Answered in this tutor’s voice, using the written course. Your question was sent to the Academy AI service." };
   }
 
-  const urgent = supportReply(message);
-  if (urgent) {
-    return { ...shared, mode: "support-guide", answer: urgent, sources: [{ id: "SUPPORT-000", title: "Triple Zero", publisher: "Australian Government", url: "https://www.triplezero.gov.au/" }, { id: "SUPPORT-1800", title: "1800RESPECT", publisher: "1800RESPECT", url: "https://1800respect.org.au/" }, { id: "SUPPORT-LIFE", title: "Lifeline", publisher: "Lifeline Australia", url: "https://www.lifeline.org.au/" }], lessonLinks: [{ id: "support", title: "Support", url: "/support" }] };
-  }
   if (profile.activeAssessmentId && tutorRole !== "assessment_tutor") {
     const assessment = getAssessment(profile.activeAssessmentId);
     return { ...shared, mode: "assessment-guide", assessmentOverride: true, answer: `“${assessment.title}” is open. It has ${assessment.questionIds.length} questions and needs ${assessment.passingScore} correct. During a marked assessment, tutors can explain the process but cannot teach the answers. Submit or close it to return to teaching.`, sources: [], lessonLinks: [{ id: assessment.id, title: assessment.title, url: `/assessment/${assessment.id}` }] };
@@ -531,7 +693,7 @@ async function answerTutor(sql: Sql, userId: string, body: Record<string, unknow
     const nextLesson = ready.missingLessonIds[0] ? getLesson(ready.missingLessonIds[0]) : null;
     const corePassed = rules.coreAssessmentIds.filter((id) => progress.passedAssessmentIds.includes(id)).length;
     const written = `${demo ? "These are demonstration records. No real certificate is issued.\n\n" : ""}${progress.coreCompleted}/36 core lessons and ${corePassed}/12 core module checks are saved.\n\n${nextLesson ? `Next written step: “${nextLesson.title}”.` : ready.eligible ? "Your saved records meet the written completion requirements. A certificate can be requested from Progress, except in the demo." : "Keep going at your pace. Electives do not replace the core requirements."}\n\nA module check needs 5 of 6. The capstone needs 10 of 12 with every critical item correct in the same attempt. Planning needs 6 of 6. Retries do not cost XP.`;
-    const spoken = await inVoice(written, `Saved facts, which you must not change:\n${written}\nSpeak as the Assessment Tutor. Tell the learner their next step in your own words. Do not add requirements that are not in these facts.`);
+    const spoken = await inVoice(written, `Saved facts, which you must not change:\n${written}\nSpeak as ${titles.assessment_tutor}. Tell the learner their next step in your own words. Do not add requirements that are not in these facts.`);
     return {
       ...shared,
       ...spoken,
@@ -553,7 +715,7 @@ async function answerTutor(sql: Sql, userId: string, body: Record<string, unknow
       : `${correct ? "That choice matches the lesson’s aim." : "You can try the other approach. There is no penalty."}\n\n${scenario.feedback}\n\nThis practice is not submitted as an assessment.`;
     const spoken = choice === null
       ? { answer, mode: "lesson-guide" as const, notice: shared.notice }
-      : await inVoice(answer, `Official practice result, which you must not contradict:\nChoice matched the lesson aim: ${correct ? "yes" : "no"}.\nCourse feedback:\n${scenario.feedback}\n\nSpeak as the Practice Coach. Encourage the learner and name the skill. Do not reveal a lettered answer key or rewrite the choices.`);
+      : await inVoice(answer, `Official practice result, which you must not contradict:\nChoice matched the lesson aim: ${correct ? "yes" : "no"}.\nCourse feedback:\n${scenario.feedback}\n\nSpeak as ${titles.practice_coach}. Encourage the learner and name the skill. Do not reveal a lettered answer key or rewrite the choices.`);
     return { ...shared, ...spoken, sources: sourcesFor(scenario.sourceIds ?? []), lessonLinks: [{ id: scenario.lessonId, title: getLesson(scenario.lessonId).title, url: `/learn/${scenario.lessonId}` }], practice: { scenarioId: scenario.id, lessonId: scenario.lessonId, prompt: scenario.prompt, options: scenario.options, stage: choice === null ? "question" : "feedback", ...(choice === null ? {} : { selectedIndex: choice, correct }), countsForCertificate: false } };
   }
 
@@ -561,7 +723,7 @@ async function answerTutor(sql: Sql, userId: string, body: Record<string, unknow
   const focus = lessonId ? lessons.find((item) => item.id === lessonId) : undefined;
   const spoken = await inVoice(
     guide.answer,
-    `Lesson: ${focus?.title ?? guide.lessonLinks[0]?.title ?? "general"}\nObjectives:\n${(focus?.objectives ?? []).map((item) => `• ${item}`).join("\n")}\nExcerpt:\n${(mode === "recap" ? (focus?.objectives ?? []).join(" ") : focus?.content ?? guide.answer).slice(0, 1800)}\nMode: ${mode}. Speak as ${tutorRole === "practice_coach" ? "the Practice Coach" : "the Foundations Tutor"}.`,
+    `Lesson: ${focus?.title ?? guide.lessonLinks[0]?.title ?? "general"}\nObjectives:\n${(focus?.objectives ?? []).map((item) => `• ${item}`).join("\n")}\nExcerpt:\n${(mode === "recap" ? (focus?.objectives ?? []).join(" ") : focus?.content ?? guide.answer).slice(0, 1800)}\nMode: ${mode}. Speak as ${titles[tutorRole]}.`,
   );
   return { ...shared, ...spoken, sources: guide.sources, lessonLinks: guide.lessonLinks };
 }
@@ -576,7 +738,10 @@ async function createDemo(sql: Sql, ownerUserId: string, request: Request) {
     [ownerUserId],
   );
   await sql.query("delete from demo_sessions where owner_user_id = $1", [ownerUserId]);
-  for (const row of existing) await sql.query("delete from profiles where user_id = $1", [row.demoUserId]);
+  for (const row of existing) {
+    await leaveCircle(sql, row.demoUserId);
+    await sql.query("delete from profiles where user_id = $1", [row.demoUserId]);
+  }
   await sql.query(
     `insert into profiles (user_id, display_name, weekly_goal, accepted_version, adult_confirmed_at, education_acknowledged_at, orientation_completed_at, created_at, updated_at)
      values ($1, 'Alex · demo learner', 3, $2, $3, $3, $3, $3, $3)`,
@@ -694,20 +859,93 @@ export async function handleAcademyRequest(request: Request): Promise<Response> 
       if (/[\u0000-\u001f\u007f]/.test(displayName)) throw new ApiError(400, "Use a display name without control characters.", "invalid_input");
       const weeklyGoal = Number(body.weeklyGoal ?? old?.weeklyGoal ?? 3);
       if (![2, 3, 5].includes(weeklyGoal)) throw new ApiError(400, "Choose a weekly goal of 2, 3 or 5 lessons.", "invalid_input");
+      const company = asCompany(body.company ?? old?.company);
       if ((!old || old.acceptedVersion !== POLICY_VERSION) && (body.adultConfirmed !== true || body.educationAcknowledged !== true)) {
         throw new ApiError(400, "Confirm that you are 18 or older and understand this is non-accredited adult education.", "agreement_required");
       }
       if (body.adultConfirmed === false || body.educationAcknowledged === false) throw new ApiError(400, "The Academy requires the adult learner agreement.", "agreement_required");
       const stamp = nowIso();
+      if (old) await alignCircle(sql, user.userId, company);
       const aiConsent = isDemoUserId(user.userId) ? null : body.externalAiConsent === true ? stamp : body.externalAiConsent === false ? null : old?.externalAiConsentAt ?? null;
       await sql.query(
-        `insert into profiles (user_id, display_name, weekly_goal, accepted_version, adult_confirmed_at, education_acknowledged_at, external_ai_consent_at, created_at, updated_at)
-         values ($1,$2,$3,$4,$5,$6,$7,$8,$8)
-         on conflict (user_id) do update set display_name = excluded.display_name, weekly_goal = excluded.weekly_goal, accepted_version = excluded.accepted_version,
+        `insert into profiles (user_id, display_name, weekly_goal, company, accepted_version, adult_confirmed_at, education_acknowledged_at, external_ai_consent_at, created_at, updated_at)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$9)
+         on conflict (user_id) do update set display_name = excluded.display_name, weekly_goal = excluded.weekly_goal, company = excluded.company, accepted_version = excluded.accepted_version,
            external_ai_consent_at = excluded.external_ai_consent_at, updated_at = excluded.updated_at`,
-        [user.userId, displayName, weeklyGoal, POLICY_VERSION, old?.adultConfirmedAt ?? stamp, old?.educationAcknowledgedAt ?? stamp, aiConsent, old?.createdAt ?? stamp],
+        [user.userId, displayName, weeklyGoal, company, POLICY_VERSION, old?.adultConfirmedAt ?? stamp, old?.educationAcknowledgedAt ?? stamp, aiConsent, old?.createdAt ?? stamp],
       );
       return json({ user, ...(await snapshot(sql, user.userId)), policyVersion: POLICY_VERSION });
+    }
+
+    if (path === "/api/circle" && method === "POST") {
+      const body = await readJson(request, 2000);
+      const user = await requireLearner(request);
+      const sql = await db();
+      const profile = await requireProfile(sql, user.userId);
+      const action = String(body.action || "");
+      if (action === "leave") {
+        await leaveCircle(sql, user.userId);
+        return json(await snapshot(sql, user.userId));
+      }
+      if (action === "focus") {
+        const lesson = getLesson(String(body.lessonId || ""));
+        const current = await circleView(sql, user.userId);
+        if (!current) throw new ApiError(404, "Open a circle before choosing a shared lesson.", "not_found");
+        await sql.query("update circles set lesson_id = $1, updated_at = $2 where code = $3", [lesson.id, nowIso(), current.code]);
+        return json({ circle: await circleView(sql, user.userId) });
+      }
+      if (action === "create") {
+        const company = asCompany(body.company ?? profile.company);
+        if (company === "solo") throw new ApiError(400, "A circle is for two adults or a small group. Stay solo if you are learning on your own.", "invalid_input");
+        await leaveCircle(sql, user.userId);
+        let code = "";
+        for (let attempt = 0; attempt < 6; attempt += 1) {
+          const next = freshCircleCode();
+          const taken = await one(sql, "select code from circles where code = $1", [next]);
+          if (!taken) {
+            code = next;
+            break;
+          }
+        }
+        if (!code) throw new ApiError(409, "A circle could not be opened just now. Try once more.", "circle_busy");
+        const lesson = await openingLesson(sql, user.userId, body.lessonId);
+        const stamp = nowIso();
+        await sql.query(
+          "insert into circles (code, host_user_id, company, lesson_id, created_at, updated_at) values ($1,$2,$3,$4,$5,$5)",
+          [code, user.userId, company, lesson.id, stamp],
+        );
+        try {
+          await sql.query("insert into circle_members (code, user_id, joined_at) values ($1,$2,$3)", [code, user.userId, stamp]);
+        } catch (error) {
+          await sql.query("delete from circles where code = $1", [code]);
+          if (isUniqueViolation(error)) throw new ApiError(409, "Leave your current circle before opening another.", "circle_full");
+          throw error;
+        }
+        await sql.query("update profiles set company = $1, updated_at = $2 where user_id = $3", [company, stamp, user.userId]);
+        return json({ circle: await circleView(sql, user.userId) });
+      }
+      if (action === "join") {
+        const code = String(body.code || "").trim().toUpperCase();
+        if (!/^[A-Z2-9]{6}$/.test(code)) throw new ApiError(400, "Enter the six-character circle code.", "invalid_input");
+        const circle = await one<{ company: Company; lessonId: string }>(sql, "select company, lesson_id as \"lessonId\" from circles where code = $1", [code]);
+        if (!circle) throw new ApiError(404, "That circle code was not found.", "not_found");
+        const members = await sql.query<{ user_id: string }>("select user_id from circle_members where code = $1", [code]);
+        if (members.some((member) => member.user_id === user.userId)) return json({ circle: await circleView(sql, user.userId) });
+        if (members.length >= seatsFor(circle.company)) {
+          throw new ApiError(409, circle.company === "couple" ? "This couple circle already has two people." : "This group is full.", "circle_full");
+        }
+        await leaveCircle(sql, user.userId);
+        const stamp = nowIso();
+        try {
+          await sql.query("insert into circle_members (code, user_id, joined_at) values ($1,$2,$3)", [code, user.userId, stamp]);
+        } catch (error) {
+          if (isUniqueViolation(error)) throw new ApiError(409, "That seat was just taken, or you are already in a circle.", "circle_full");
+          throw error;
+        }
+        await sql.query("update profiles set company = $1, updated_at = $2 where user_id = $3", [circle.company, stamp, user.userId]);
+        return json({ circle: await circleView(sql, user.userId) });
+      }
+      throw new ApiError(400, "Choose create, join, focus or leave.", "invalid_input");
     }
 
     if (path === "/api/orientation" && method === "POST") {
@@ -853,6 +1091,25 @@ export async function handleAcademyRequest(request: Request): Promise<Response> 
       return json(await answerTutor(sql, user.userId, body));
     }
 
+    if (path === "/api/voice" && method === "POST") {
+      const body = await readJson(request, 8000);
+      const user = await requireLearner(request);
+      const sql = await db();
+      await requireProfile(sql, user.userId);
+      const minute = `voice:${nowIso().slice(0, 16)}`;
+      if (!(await reserve(sql, user.userId, minute, 8))) throw new ApiError(429, "Please pause a moment before playing another reply.", "rate_limited");
+      const role = body.role;
+      if (!isTutorRole(role)) throw new ApiError(400, "Choose one of the Academy tutors.", "invalid_role");
+      const raw = typeof body.text === "string" ? body.text.slice(0, 2200) : "";
+      const spoken = pacedSpeech(textValue(raw, "Reply", 2200));
+      if (!spoken) throw new ApiError(400, "There is nothing to speak.", "invalid_input");
+      const voice = SPEECH_VOICES[role];
+      const audio = await synthesizeSpeech(spoken, voice.id, voice.speed);
+      return new Response(audio, {
+        headers: { "content-type": "audio/mpeg", "cache-control": "private, no-store", "x-content-type-options": "nosniff" },
+      });
+    }
+
     if (path === "/api/certificate" && method === "POST") {
       await readJson(request, 1000);
       const user = await requireLearner(request);
@@ -910,7 +1167,11 @@ export async function handleAcademyRequest(request: Request): Promise<Response> 
       if (body.confirmation !== "DELETE MY ACCOUNT") throw new ApiError(400, "Type DELETE MY ACCOUNT to delete your learning record and certificates.", "confirmation_required");
       const sql = await db();
       const demos = await sql.query<{ demoUserId: string }>("select demo_user_id as \"demoUserId\" from demo_sessions where owner_user_id = $1", [user.userId]);
-      for (const row of demos) await sql.query("delete from profiles where user_id = $1", [row.demoUserId]);
+      for (const row of demos) {
+        await leaveCircle(sql, row.demoUserId);
+        await sql.query("delete from profiles where user_id = $1", [row.demoUserId]);
+      }
+      await leaveCircle(sql, user.userId);
       await sql.query("delete from profiles where user_id = $1", [user.userId]);
       return json({ deleted: true, message: "Your Academy learning record has been deleted. Your secure sign-in account is unchanged, so you can return later with an empty profile." });
     }

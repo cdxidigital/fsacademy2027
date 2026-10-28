@@ -244,8 +244,7 @@ body { font-size: 17px; line-height: 1.53; font-optical-sizing: auto; }
   .statement-bar { gap: 15px; font-size: 11px; }
 }
 @media (max-width: 600px) {
-  .academy { padding-bottom: 76px; }
-  .site-header { height: 158px; }
+  .site-header { height: auto; }
   .mobile-nav { top: 158px; max-height: calc(100svh - 158px); }
   .header-inner { padding: 0 20px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 112px 46px; justify-items: center; gap: 0; }
   .brand.brand-image { width: 128px; padding: 6px 0; }
@@ -298,7 +297,7 @@ body { font-size: 17px; line-height: 1.53; font-optical-sizing: auto; }
   .modal .button { font-size: 13px; }
   .academy .modal > p { font-size: 14px; line-height: 23px; }
   .academy .modal > .microcopy { font-size: 11px; line-height: 18px; }
-  .academy .toast { left: 66px; right: 15px; width: auto; max-width: none; transform: translateY(120px); font-size: 12px; }
+  .academy .toast { left: 16px; right: 15px; width: auto; max-width: none; transform: translateY(120px); font-size: 12px; }
   .academy .toast.show { transform: translateY(0); }
 }
 @media (max-width: 360px) {
@@ -317,6 +316,7 @@ body { font-size: 17px; line-height: 1.53; font-optical-sizing: auto; }
 
 /* Learner actions stay readable while saving and at narrow viewports. */
 .assessment-start h2, .assessment-instructions h2 { font-size: clamp(22px, 3vw, 30px); line-height: 1.25; margin: 16px 0; }
+
 .assessment-instructions { margin-bottom: 24px; }
 .assessment-instructions p, .assessment-start p { margin: 14px 0; }
 .assessment-result:focus { outline: 2px solid var(--blush); outline-offset: 5px; }
@@ -436,4 +436,47 @@ body { font-size: 17px; line-height: 1.53; font-optical-sizing: auto; }
 @media (max-width: 800px) {
   .academy:not(.route-home) { background-attachment: scroll; }
   .hero { background-position: 70% 60%; }
+}
+
+/* Fluid frame. Last, so it wins over the fixed breakpoint sizes. */
+.academy { overflow-x: clip; }
+.site-header, .header-inner { height: auto; }
+.header-inner { min-height: 72px; }
+.mobile-nav { top: 100%; max-height: min(70svh, 520px); }
+.hero {
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  padding: clamp(9.5rem, 18vh, 12rem) clamp(1.25rem, 5vw, 7.3%) clamp(3.5rem, 8vh, 6.75rem);
+}
+.hero h1 { font-size: clamp(2.7rem, 4.2vw + 1.35rem, 6rem); }
+.hero-content { padding: 0; max-width: 40rem; }
+.hero-content > p { font-size: clamp(1rem, .4vw + .95rem, 1.125rem); line-height: 1.6; max-width: min(28rem, 100%); }
+.page-heading h1, .learner-app .page-heading h1,
+.section-heading h2, .manifesto-copy h2, .library-feature h2, .tutor-feature h2, .membership-intro h2, .closing h2,
+.auth-card h1, .onboarding-form h1, .auth-art h2, .onboarding-image h2, .modal h2 {
+  font-size: clamp(2rem, 2.2vw + 1.25rem, 3.5rem);
+  line-height: 1.08;
+  overflow-wrap: break-word;
+}
+.reading-surface h1 { font-size: clamp(1.85rem, 2vw + 1rem, 3rem); overflow-wrap: break-word; }
+.content-section, .page-section { padding: clamp(2.5rem, 6vh, 5.25rem) var(--pad); }
+.course-art, .featured .course-art, .course-skeleton { height: auto; aspect-ratio: 4 / 5; }
+.course-image-title > h3 { font-size: clamp(1.15rem, 1.2vw + .8rem, 2rem); }
+.course-pill, .course-image-title > span, .reading-topline .eyebrow, .academy .eyebrow { font-size: clamp(10px, .4vw + 9px, 12px); }
+.auth-layout, .onboarding-layout { min-height: 0; }
+.auth-card, .onboarding-form { padding: clamp(1.75rem, 4vw, 4rem) clamp(1.25rem, 4vw, 4.5rem); width: 100%; }
+.auth-art, .onboarding-image { min-height: clamp(220px, 36vh, 520px); }
+.auth-brand-lockup, .age-brand img { width: min(260px, 72vw); max-width: 100%; }
+.numbers-band strong { font-size: clamp(2.2rem, 3vw + 1rem, 3.25rem); }
+.lesson-film { aspect-ratio: 16 / 9; width: 100%; height: auto; }
+.reading-surface { padding: clamp(1.25rem, 3vw, 2.75rem); }
+.library-feature > div { padding: clamp(1.25rem, 3vw, 2.75rem); }
+.tutor-feature, .manifesto { margin-inline: var(--pad); }
+.price-card .price { font-size: clamp(2rem, 2vw + 1.2rem, 2.75rem); }
+.lesson-still img { max-height: none; height: 100%; }
+@media (max-width: 600px) {
+  .header-inner { grid-template-rows: auto auto; row-gap: 8px; padding-block: 10px; }
+  .hero-actions, .hero-actions > .button { width: min(100%, 22rem); }
+  .site-header .brand.brand-glossy, .brand.brand-glossy { width: min(200px, 58vw); }
 }

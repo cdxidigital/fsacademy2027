@@ -22,6 +22,8 @@
 .secure-account .notice.error {
   display: block;
 }
+.auth-card .account-switch { margin-top: 12px; }
+.signed-in-summary { overflow-wrap: anywhere; }
 
 .nav-menu { position: relative; }
 .nav-menu > button {
@@ -58,4 +60,215 @@
   font-size: 13px;
 }
 .nav-dropdown a:hover { background: #ffffff12; color: #BDA4EF; }
+
+.together-strip, .together-card { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 22px; padding: 18px; border: 1px solid #ffffff22; border-radius: 14px; background: #24162Ccc; }
+.together-card { flex-direction: column; }
+.together-strip p, .together-card p, .together-card li { color: #e7dbe3; }
+.together-card ul { margin: 0; padding-left: 18px; }
+.together-card li { margin: 6px 0; }
+.together-page .save-note { margin: 12px 0 0; color: #d7c6d0; font-size: 14px; }
+.together-actions .field input { letter-spacing: 0.14em; text-transform: uppercase; }
+.company-choice small, .field small { color: #d7c6d0; }
+.company-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; }
+.company-grid button, .company-choice label { text-align: left; }
+.company-grid button { display: flex; flex-direction: column; gap: 8px; min-height: 120px; padding: 16px; border-radius: 14px; border: 1px solid #ffffff24; background: #1A0F1F; color: #F8F7F7; }
+.company-grid button.selected, .company-choice label.selected { border-color: #BDA4EF; background: #5A3D8624; }
+.company-grid button span { color: #d7c6d0; font-size: 14px; line-height: 1.45; }
+.reading-surface .together-card { background: #F6F3FA; border-color: #5A3D8630; color: #1A0F1F; }
+.reading-surface .together-card :is(h3, p, li) { color: #1A0F1F; }
+
+.how-step-still { width: 100%; aspect-ratio: 16 / 9; min-height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 16px; }
+.campus-reel { max-width: var(--content, 1440px); margin: 0 auto; padding: 1rem var(--pad, 42px) 4rem; }
+.campus-reel-head h2 { font-size: clamp(2rem, 2.2vw + 1.25rem, 3.5rem); line-height: 1.08; margin-top: 8px; }
+.campus-reel-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 32px; }
+.campus-reel-track figure, .about-stills figure { position: relative; margin: 0; overflow: hidden; border-radius: 16px; background: #1A0F1F; border: 1px solid #ffffff24; box-shadow: 0 22px 50px rgba(0, 0, 0, .38); }
+.campus-reel-track img, .about-stills img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.campus-reel-track figcaption, .about-stills figcaption { position: static; display: block; padding: 14px 16px 16px; color: #F8F7F7; font-size: 16px; line-height: 1.35; text-shadow: none; background: #24162C; }
+.about-stills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 8px 0 36px; }
+.lesson-stage { grid-template-columns: 1fr 1fr; gap: 16px; }
+.lesson-still img { width: 100%; height: auto; aspect-ratio: 16 / 9; min-height: 220px; object-fit: cover; }
+.lesson-still figcaption { font-size: 15px; line-height: 1.4; padding: 12px 14px; }
+.closing { position: relative; overflow: hidden; }
+.closing::after { content: ''; position: absolute; right: -4%; bottom: -18%; width: min(460px, 72vw); aspect-ratio: 545 / 386; background: url(/brand/petals.png) center / contain no-repeat; opacity: .42; pointer-events: none; }
+.closing > * { position: relative; z-index: 1; }
+.membership-intro { position: relative; }
+.membership-intro::before { content: ''; position: absolute; left: -80px; top: -40px; width: 220px; height: 160px; background: url(/brand/petals.png) center / contain no-repeat; opacity: .28; pointer-events: none; }
+
+/* Phone and small-tablet layout. Later than the desktop frames. */
+@media (max-width: 1100px) {
+  .main-nav { display: none; }
+  .mobile-menu { display: inline-flex; }
+  .site-header, .header-inner { height: auto; }
+  .header-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 64px;
+    padding: 8px 16px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  .header-actions { margin-left: auto; gap: 8px; min-width: 0; }
+  .header-actions .quick-exit span { display: none; }
+  .site-header .brand.brand-glossy, .brand.brand-glossy { width: min(168px, 46vw); }
+  .mobile-nav { top: 100%; left: 0; right: 0; }
+}
+@media (max-width: 760px) {
+  .academy { padding-bottom: 0; }
+  .site-header.over-hero { position: relative; inset: auto; background: #120812; }
+  .header-actions > .button { min-height: 40px; padding: 8px 12px; font-size: 13px; }
+  .header-actions .quick-exit,
+  .header-actions .login-link,
+  .header-account,
+  .mobile-menu { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  .mobile-nav { padding: 6px 16px 18px; max-height: min(74svh, 560px); }
+  .mobile-nav > a { display: flex; align-items: center; min-height: 48px; font-size: 16px; }
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+    padding: 1.6rem 1.1rem 2.4rem;
+  }
+  .hero-image, .hero-scroll, .hero-campus-label, .hero-aside { display: none; }
+  .hero h1 { font-size: clamp(2.35rem, 11vw, 3.15rem); }
+  .hero-content, .hero > .hero-promo { max-width: none; width: 100%; }
+  .hero-actions { flex-direction: column; align-items: stretch; width: 100%; }
+  .hero-actions > .button, .hero-secondary, .hero-demo-link { display: inline-flex; width: 100%; justify-content: center; }
+  .statement-bar { padding: 14px 16px; gap: 10px 16px; }
+  .learner-nav > div {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 18px;
+    padding: 0 16px 0 16px;
+    padding-right: 40px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 20px), transparent);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 20px), transparent);
+  }
+  .learner-account { margin-left: 0; }
+  .content-section, .page-section { padding: 1.6rem 1rem 2.4rem; }
+  .page-section { min-height: 0; }
+  .page-heading { align-items: flex-start; gap: 12px; margin-bottom: 1.35rem; }
+  .dashboard-grid, .dashboard-bottom, .reading-layout, .tutor-layout, .library-feature,
+  .manifesto, .membership-intro, .tutor-feature, .course-detail-hero, .two-column,
+  .certificate-section, .account-grid, .pricing-grid, .footer-main, .how-grid,
+  .resource-grid, .support-grid, .micro-purchases, .onboarding-layout, .auth-layout,
+  .demo-intro-grid, .demo-feature-grid, .lesson-stage, .numbers-band, .stat-grid,
+  .badge-grid, .goal-options, .prompt-grid, .course-grid, .course-grid.featured {
+    grid-template-columns: 1fr;
+  }
+  .goal-options { display: grid; }
+  .goal-options label strong { font-size: 15px; }
+  .goal-options label span { font-size: 13px; }
+  .auth-art, .onboarding-image, .demo-visual, .demo-visual-content { min-height: 200px; }
+  .site-footer { padding: 2rem 1rem calc(1.25rem + env(safe-area-inset-bottom)); }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .footer-signoff { text-align: left; }
+  .demo-banner-inner, .demo-banner-actions { flex-direction: column; align-items: stretch; width: 100%; }
+  .modal { max-width: calc(100vw - 24px); max-height: 86svh; overflow: auto; }
+  .business-planner { overflow-x: auto; }
+  .chat-composer textarea, .field > input, .field > select, .field > textarea { width: 100%; max-width: 100%; }
+  .reading-controls button { min-width: 44px; min-height: 44px; }
+  .about-stills, .campus-reel-track, .lesson-stage, .company-grid { grid-template-columns: 1fr; }
+  .together-strip { flex-direction: column; }
+  .campus-reel { padding-inline: 1rem; }
+  .membership-intro::before { display: none; }
+  .header-inner { display: flex; }
+  .header-actions {
+    width: auto;
+    max-width: none;
+    justify-content: flex-end;
+    margin-left: auto;
+    gap: 4px;
+  }
+  .header-actions > .button { white-space: nowrap; }
+  .header-account { display: none; }
+  .site-header .brand.brand-glossy, .brand.brand-glossy { width: min(124px, 36vw); }
+  .mobile-nav { top: 100%; max-height: min(74svh, 560px); }
+}
+.header-cta-short { display: none; }
+@media (max-width: 480px) {
+  .header-cta-long { display: none; }
+  .header-cta-short { display: inline; }
+  .header-inner { gap: 6px; padding-left: 12px; padding-right: 10px; }
+  .header-actions { gap: 2px; }
+  .header-actions .login-link { display: none; }
+  .header-actions > .button { padding: 8px 10px; font-size: 13px; gap: 4px; }
+  .site-header .brand.brand-glossy, .brand.brand-glossy { width: min(100px, 28vw); }
+}
+
+/* Header controls stay easy to hit. Later rules were shrinking these to the icon. */
+.main-nav > a,
+.nav-menu > button,
+.header-actions .quick-exit,
+.header-actions .login-link,
+.header-account {
+  min-height: 40px;
+}
+.header-actions .quick-exit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  padding-inline: 8px;
+}
+.header-account {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+}
+.pricing-switch button > span { font-size: 12px; font-weight: 650; }
+.auth-art > div > .eyebrow,
+.onboarding-image > div > .eyebrow { font-size: 12px; letter-spacing: .14em; }
+.field > small { font-size: 12px; line-height: 1.45; font-weight: 450; }
+.footer-bottom,
+.footer-bottom > p { font-size: 12px; line-height: 1.5; }
+.footer-signoff { font-size: 11px; letter-spacing: .08em; }
+.xp-pill > span { font-size: 12px; }
+.mode-badge { font-size: 11px; padding: 5px 8px; }
+.tutor-privacy > p,
+.tutor-settings > .text-link,
+.tutor-settings .check-field { font-size: 13px; line-height: 1.5; }
+@media (max-width: 760px) {
+  .header-account { display: none; }
+}
+
+/* Labels people have to read or tap. Earlier breakpoints had shrunk these to 6–10px. */
+.academy .lesson-row small,
+.academy .chapter-nav > a > span,
+.academy .path-row small,
+.academy .lesson-sources small,
+.academy .lesson-sources > a > span,
+.academy .course-detail-meta,
+.academy .course-meta,
+.academy .badge-card > span,
+.academy .price > small,
+.academy .price-card .billing-note,
+.academy .price-card > p,
+.academy .price-card .check-list li,
+.academy .filter-tabs button,
+.academy .tabs button,
+.academy .pricing-switch button,
+.academy .support-grid .resource-card > .text-link,
+.academy .urgent-support > .text-link,
+.academy .resource-actions .text-link,
+.academy .source-grid .text-link,
+.academy .tutor-persona-content small {
+  font-size: 13px;
+  line-height: 1.45;
+}
+.academy .lesson-row small,
+.academy .path-row small,
+.academy .badge-card > span {
+  letter-spacing: .06em;
+}
+.academy .filter-tabs button,
+.academy .tabs button,
+.academy .pricing-switch button {
+  min-height: 40px;
+}
+
 

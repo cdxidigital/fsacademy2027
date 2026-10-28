@@ -129,3 +129,21 @@
   .business-planner .bp-stat > span:last-child { font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) { .business-planner .bp-stacked-bar > span { transition: none; } }
+
+.business-planner .bp-presets { flex-wrap: wrap; }
+.business-planner .bp-presets button { flex: 1 1 auto; white-space: nowrap; font-size: 13px; min-height: 40px; }
+.business-planner .bp-panel-heading .eyebrow,
+.business-planner .bp-stat > .bp-stat-label,
+.business-planner .bp-stat > span:last-child,
+.business-planner .bp-total-receipts small,
+.business-planner .bp-ledger-row dt,
+.business-planner .bp-ledger-row span,
+.business-planner .bp-chart-legend > span,
+.business-planner .bp-source-links a,
+.business-planner .bp-table-label,
+.business-planner .bp-small-tag,
+.business-planner .bp-assumptions-panel .eyebrow {
+  font-size: 12px;
+  line-height: 1.45;
+}
+

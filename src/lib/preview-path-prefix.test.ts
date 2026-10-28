@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { prefixRewrite, previewPathPrefix } from "./preview-path-prefix.ts";
+import { prefixPublicPath, prefixRewrite, previewPathPrefix } from "./preview-path-prefix.ts";
 
 const PORT = "/hds-up68yqz8egcm-6014-7b575";
 
@@ -34,5 +34,14 @@ describe("prefixRewrite", () => {
   it("adds the prefix on output", () => {
     assert.equal(run(rewrite.output, "/a?b=1"), `https://preview.grokgsac.com${PORT}/a?b=1`);
     assert.equal(run(rewrite.output, "/"), `https://preview.grokgsac.com${PORT}/`);
+  });
+});
+
+describe("prefixPublicPath", () => {
+  it("keeps full-page auth jumps under the preview prefix", () => {
+    assert.equal(prefixPublicPath("preview.grokgsac.com", `${PORT}/login`, "/login"), `${PORT}/login`);
+    assert.equal(prefixPublicPath("preview.grokgsac.com", `${PORT}/signup`, "/login?next=/onboarding"), `${PORT}/login?next=/onboarding`);
+    assert.equal(prefixPublicPath("localhost", "/login", "/login"), "/login");
+    assert.equal(prefixPublicPath("preview.grokgsac.com", `${PORT}/`, `${PORT}/account`), `${PORT}/account`);
   });
 });

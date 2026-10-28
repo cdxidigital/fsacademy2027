@@ -34,6 +34,7 @@ import { bearer, genericOAuth } from "better-auth/plugins";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 import { getCookie } from "@tanstack/react-start/server";
 import { randomBytes } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { Pool } from "pg";
 import { ensureDbReady, getPglite } from "../db";
 import { emailAndPasswordEnabled } from "./email-password";
@@ -60,8 +61,29 @@ const globalAuthRef = globalThis as typeof globalThis & {
   __grokAuthPreviewSecret__?: string;
 };
 function previewAuthSecret(): string {
-  globalAuthRef.__grokAuthPreviewSecret__ ??= randomBytes(32).toString("hex");
-  return globalAuthRef.__grokAuthPreviewSecret__;
+  if (globalAuthRef.__grokAuthPreviewSecret__) return globalAuthRef.__grokAuthPreviewSecret__;
+  // Same disk as PGLite. A new random secret on every process start invalidates
+  // every saved session, so accounts look like they vanished after a restart.
+  const dir = "/workspace/.data";
+  const file = `${dir}/auth-secret`;
+  try {
+    const existing = readFileSync(file, "utf8").trim();
+    if (existing.length >= 32) {
+      globalAuthRef.__grokAuthPreviewSecret__ = existing;
+      return existing;
+    }
+  } catch {
+    /* first boot, or no disk */
+  }
+  const secret = randomBytes(32).toString("hex");
+  try {
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(file, secret, { mode: 0o600 });
+  } catch {
+    /* memory-only secret */
+  }
+  globalAuthRef.__grokAuthPreviewSecret__ = secret;
+  return secret;
 }
 
 /** Read an env var, treating empty/whitespace as unset. */
@@ -94,14 +116,24 @@ export const authConfigured =
 const explicitBaseURL = env("BETTER_AUTH_URL");
 // Explicit `string[]` (not a readonly tuple) — Better Auth's DynamicBaseURLConfig
 // requires a mutable `allowedHosts: string[]`.
-const previewAllowedHosts: string[] = [...PREVIEW_ALLOWED_HOSTS];
+const previewAllowedHosts: string[] = [
+  ...PREVIEW_ALLOWED_HOSTS,
+  // Path-based live preview (the public host is shared; the app lives under /hds-…).
+  "preview.grokgsac.com",
+  "preview.grok.mil",
+  "preview.grok.genai.mil",
+];
 // Local `npm run dev` (port 8080 contract). Browsers may send Origin as any of
-// these for the same server — trusting only `localhost` rejects `127.0.0.1` and
-// breaks email/password with "Invalid origin".
+// these for the same server — trusting only `localhost:8080` rejects
+// `127.0.0.1` and any other loopback port, and email/password then fails with
+// "Invalid origin".
 const LOCAL_DEV_ORIGINS: string[] = [
   "http://localhost:8080",
   "http://127.0.0.1:8080",
   "http://[::1]:8080",
+  "http://localhost:*",
+  "http://127.0.0.1:*",
+  "http://[::1]:*",
 ];
 const baseURL = explicitBaseURL ?? {
   // Include loopback hosts so dynamic baseURL resolves for local email/password

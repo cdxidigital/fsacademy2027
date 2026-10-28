@@ -7,18 +7,10 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "fleshsesh academy — Curiosity. Confidence. Connection." },
       { name: "description", content: "Inclusive, expert-led education for a more curious, confident and connected you. Sexuality, consent, communication and wellbeing." },
       { name: "theme-color", content: "#1A0F1F" },
-      { property: "og:title", content: "fleshsesh academy — Curiosity. Confidence. Connection." },
-      { property: "og:description", content: "A modern night campus for adult learning. Sexuality, consent, communication and wellbeing." },
-      { property: "og:image", content: "/og.jpg" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "fleshsesh academy — Curiosity. Confidence. Connection." },
-      { name: "twitter:description", content: "A modern night campus for adult learning. Sexuality, consent, communication and wellbeing." },
-      { name: "twitter:image", content: "/og.jpg" },
     ],
     links: [
       { rel: "icon", type: "image/png", href: "/favicon-32.png" },

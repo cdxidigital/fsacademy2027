@@ -3,6 +3,7 @@ import { useRouter } from "@tanstack/react-router";
 import { ArrowRight, LogOut, ShieldCheck } from "lucide-react";
 import { GROK_PROVIDERS, authClient, signIn, signOut } from "@/lib/auth/client";
 import { hasGateSessionMarker } from "@/lib/auth/gate-session-marker";
+import { withPreviewPrefix } from "@/lib/preview-path-prefix";
 import { useSyncExternalStore } from "react";
 
 const BLOCKED = new Set(["password", "password1", "password123", "12345678", "123456789", "qwerty123", "fleshsesh", "academy123", "letmein1"]);
@@ -67,17 +68,21 @@ export function SecureAccountForm({ mode }: { mode: "login" | "signup" }) {
     setBusy(true);
     setError("");
     const fetchOptions = { onSuccess(ctx: { response: Response }) { rememberBearer(ctx.response); } };
-    const result = mode === "signup"
-      ? await authClient.signUp.email({ email: trimmed, password, name: name.trim(), callbackURL: next, fetchOptions })
-      : await authClient.signIn.email({ email: trimmed, password, callbackURL: next, fetchOptions });
-    if (result.error) {
+    try {
+      const result = mode === "signup"
+        ? await authClient.signUp.email({ email: trimmed, password, name: name.trim(), callbackURL: next, fetchOptions })
+        : await authClient.signIn.email({ email: trimmed, password, callbackURL: next, fetchOptions });
+      if (result.error) {
+        setError(result.error.message || (mode === "signup" ? "That account could not be created." : "Those sign-in details were not accepted."));
+        return;
+      }
+      await authClient.getSession();
+      await router.navigate({ href: next });
+    } catch {
+      setError(mode === "signup" ? "The account could not be created. Please try again." : "Sign-in didn’t finish. Please try again.");
+    } finally {
       setBusy(false);
-      setError(result.error.message || (mode === "signup" ? "That account could not be created." : "Those sign-in details were not accepted."));
-      return;
     }
-    await authClient.getSession();
-    await router.navigate({ href: next });
-    setBusy(false);
   }
 
   return (
@@ -113,7 +118,7 @@ export function SecureAccountForm({ mode }: { mode: "login" | "signup" }) {
       <p className="small-text">Or continue with a provider. The Academy never sees that provider’s password.</p>
       <div className="secure-providers">
         {GROK_PROVIDERS.map((provider) => (
-          <button key={provider.providerId} type="button" className="button outline full" disabled={busy} onClick={() => { void signIn(provider.providerId, { callbackURL: next }); }}>
+          <button key={provider.providerId} type="button" className="button outline full" disabled={busy} onClick={() => { setError(""); void signIn(provider.providerId, { callbackURL: next }).catch(() => setError("That sign-in didn’t finish. Allow pop-ups, then try again.")); }}>
             Continue with {provider.label}
           </button>
         ))}
@@ -141,7 +146,7 @@ export function AcademySignOut() {
           setBusy(true);
           setError("");
           void signOut()
-            .then(() => { window.location.assign("/"); })
+            .then(() => { window.location.assign(withPreviewPrefix("/")); })
             .catch(() => { setBusy(false); setError("Sign-out didn’t finish. Please try again."); });
         }}
       >

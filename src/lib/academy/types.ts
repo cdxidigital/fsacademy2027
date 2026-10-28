@@ -1,4 +1,4 @@
-export type LessonSummary = { id:string; title:string; durationMinutes:number; moduleId:string; assessmentId?:string; order?:number };
+export type LessonSummary = { id:string; title:string; durationMinutes:number; moduleId:string; assessmentId?:string; order?:number; objectives?:string[] };
 export type Module = { id:string; title:string; kind:'core'|'elective'; summary:string; durationMinutes:number; lessons:LessonSummary[]; assessmentId:string; lessonCount:number; questionCount?:number; passingScore?:number; prerequisites?:string[] };
 export type Source = {id:string; title:string; url:string; publisher?:string};
 export type Worksheet = {id:string; title:string; instructions:string; prompts:string[]};
@@ -36,6 +36,20 @@ export async function request<T=Record<string,unknown>>(path:string,init?:Reques
  return data as T;
 }
 export const post=<T=Record<string,unknown>>(path:string,body:unknown)=>request<T>(path,{method:'POST',body:JSON.stringify(body)});
+export async function speakReply(role:string,text:string,signal?:AbortSignal){
+ const headers=new Headers({'Content-Type':'application/json'});
+ if(expectedLearner)headers.set('X-Academy-Learner',expectedLearner);
+ if(typeof window!=='undefined'){
+  try{const token=window.sessionStorage.getItem('grok-auth.bearer-token');if(token)headers.set('Authorization',`Bearer ${token}`);}catch{}
+ }
+ const response=await fetch(academyUrl('/api/voice'),{method:'POST',credentials:'same-origin',headers,body:JSON.stringify({role,text:text.slice(0,2200)}),signal});
+ if(!response.ok){
+  const raw:unknown=await response.json().catch(()=>null);
+  const data=raw&&typeof raw==='object'?raw as Record<string,unknown>:null;
+  throw new Error(typeof data?.error==='string'?data.error:'The spoken voice could not be prepared. The written reply is still here.');
+ }
+ return response.blob();
+}
 export async function openPrivateHtml(path:string,filename:string){
  const headers=new Headers();
  if(typeof window!=='undefined'){

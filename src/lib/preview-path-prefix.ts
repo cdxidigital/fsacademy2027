@@ -34,6 +34,19 @@ export function prefixRewrite(prefix: string): LocationRewrite {
   };
 }
 
+export function prefixPublicPath(hostname: string, pathname: string, path: string): string {
+  if (!path.startsWith("/") || path.startsWith("//")) return path;
+  const prefix = previewPathPrefix(hostname, pathname);
+  if (!prefix || path === prefix || path.startsWith(`${prefix}/`)) return path;
+  return `${prefix}${path}`;
+}
+
+/** Browser-only. Keeps full-page jumps inside a path-based preview (`/hds-…`). */
+export function withPreviewPrefix(path: string): string {
+  if (typeof window === "undefined") return path;
+  return prefixPublicPath(window.location.hostname, window.location.pathname, path);
+}
+
 export function previewPathRewrite(): LocationRewrite | undefined {
   if (typeof window === "undefined") return undefined;
   const prefix = previewPathPrefix(window.location.hostname, window.location.pathname);

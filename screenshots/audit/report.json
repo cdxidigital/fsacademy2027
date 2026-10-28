@@ -1,0 +1,1743 @@
+[
+  {
+    "name": "d-home",
+    "url": "http://127.0.0.1:8080/",
+    "file": "/workspace/screenshots/audit/d-home.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 5833,
+    "offenders": [
+      {
+        "key": "IMG.hero-image fsa-parallax fsa-parallax-flat",
+        "left": 746,
+        "right": 1306,
+        "top": 105,
+        "w": 560
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.login-link 38x20"
+    ],
+    "h1": "Curiosity. Confidence. Connection.",
+    "textLen": 4162
+  },
+  {
+    "name": "d-library",
+    "url": "http://127.0.0.1:8080/library",
+    "file": "/workspace/screenshots/audit/d-library.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 3742,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON.active 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.login-link 38x20"
+    ],
+    "h1": "Follow your curiosity.",
+    "textLen": 4471
+  },
+  {
+    "name": "d-course",
+    "url": "http://127.0.0.1:8080/courses/C01",
+    "file": "/workspace/screenshots/audit/d-course.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 1665,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON.active 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.login-link 38x20"
+    ],
+    "h1": "Consent & autonomy",
+    "textLen": 1364
+  },
+  {
+    "name": "d-course-elective",
+    "url": "http://127.0.0.1:8080/courses/E01",
+    "file": "/workspace/screenshots/audit/d-course-elective.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 1575,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON.active 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.login-link 38x20"
+    ],
+    "h1": "Practical intimacy & pleasure",
+    "textLen": 1347
+  },
+  {
+    "name": "d-about",
+    "url": "http://127.0.0.1:8080/about",
+    "file": "/workspace/screenshots/audit/d-about.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 2624,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A.active 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.login-link 38x20"
+    ],
+    "h1": "Some things deserve a better conversation.",
+    "textLen": 2052
+  },
+  {
+    "name": "d-pricing",
+    "url": "http://127.0.0.1:8080/pricing",
+    "file": "/workspace/screenshots/audit/d-pricing.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 2731,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A.active 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.login-link 38x20"
+    ],
+    "h1": "More understanding. On your terms.",
+    "textLen": 2958
+  },
+  {
+    "name": "d-demo",
+    "url": "http://127.0.0.1:8080/demo",
+    "file": "/workspace/screenshots/audit/d-demo.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 1811,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A.active 82x20",
+      "A.quick-exit 71x17",
+      "A.login-link 38x20"
+    ],
+    "h1": "Take the whole experience for a spin.",
+    "textLen": 2130
+  },
+  {
+    "name": "d-login",
+    "url": "http://127.0.0.1:8080/login",
+    "file": "/workspace/screenshots/audit/d-login.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 1799,
+    "offenders": [
+      {
+        "key": "IMG.fsa-parallax",
+        "left": -38,
+        "right": 678,
+        "top": -15,
+        "w": 717
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.login-link 38x20"
+    ],
+    "h1": "Curiosity. Confidence. Connection.",
+    "textLen": 1396
+  },
+  {
+    "name": "d-signup",
+    "url": "http://127.0.0.1:8080/signup",
+    "file": "/workspace/screenshots/audit/d-signup.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 1998,
+    "offenders": [
+      {
+        "key": "IMG.fsa-parallax",
+        "left": -38,
+        "right": 678,
+        "top": -29,
+        "w": 717
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.login-link 38x20"
+    ],
+    "h1": "Curiosity. Confidence. Connection.",
+    "textLen": 1516
+  },
+  {
+    "name": "d-support",
+    "url": "http://127.0.0.1:8080/support",
+    "file": "/workspace/screenshots/audit/d-support.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 2232,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.login-link 38x20"
+    ],
+    "h1": "A little support. A next step.",
+    "textLen": 2447
+  },
+  {
+    "name": "d-privacy",
+    "url": "http://127.0.0.1:8080/privacy",
+    "file": "/workspace/screenshots/audit/d-privacy.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 2825,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.login-link 38x20"
+    ],
+    "h1": "Privacy. With room for choice.",
+    "textLen": 4258
+  },
+  {
+    "name": "d-terms",
+    "url": "http://127.0.0.1:8080/terms",
+    "file": "/workspace/screenshots/audit/d-terms.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 2590,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.login-link 38x20"
+    ],
+    "h1": "Learning here. On clear terms.",
+    "textLen": 3875
+  },
+  {
+    "name": "d-missing",
+    "url": "http://127.0.0.1:8080/not-a-real-page",
+    "file": "/workspace/screenshots/audit/d-missing.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 800,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [],
+    "h1": "That page isn’t on the campus.",
+    "textLen": 147
+  },
+  {
+    "name": "d-age-gate",
+    "url": "http://127.0.0.1:8080/",
+    "file": "/workspace/screenshots/audit/d-age-gate.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 5833,
+    "offenders": [
+      {
+        "key": "IMG.hero-image fsa-parallax fsa-parallax-flat",
+        "left": 746,
+        "right": 1306,
+        "top": 105,
+        "w": 560
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.login-link 38x20"
+    ],
+    "h1": "Curiosity. Confidence. Connection.",
+    "textLen": 4172
+  },
+  {
+    "name": "d-nav-menu",
+    "url": "http://127.0.0.1:8080/",
+    "file": "/workspace/screenshots/audit/d-nav-menu.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 5833,
+    "offenders": [
+      {
+        "key": "IMG.hero-image fsa-parallax fsa-parallax-flat",
+        "left": 746,
+        "right": 1306,
+        "top": 105,
+        "w": 560
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.login-link 38x20"
+    ],
+    "h1": "Curiosity. Confidence. Connection.",
+    "textLen": 4261
+  },
+  {
+    "name": "d-pre-onboarding",
+    "url": "http://127.0.0.1:8080/onboarding",
+    "file": "/workspace/screenshots/audit/d-pre-onboarding.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 1015,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.header-account 18x18"
+    ],
+    "h1": "Come as you are. Learn as you like.",
+    "textLen": 821
+  },
+  {
+    "name": "d-pre-dashboard-empty",
+    "url": "http://127.0.0.1:8080/dashboard",
+    "file": "/workspace/screenshots/audit/d-pre-dashboard-empty.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 1132,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.header-account 18x18"
+    ],
+    "h1": "A little space. Just for you.",
+    "textLen": 872
+  },
+  {
+    "name": "d-in-dashboard",
+    "url": "http://127.0.0.1:8080/dashboard",
+    "file": "/workspace/screenshots/audit/d-in-dashboard.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 2093,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.header-account 18x18"
+    ],
+    "h1": "Welcome back, Nia.",
+    "textLen": 1828
+  },
+  {
+    "name": "d-in-together",
+    "url": "http://127.0.0.1:8080/together",
+    "file": "/workspace/screenshots/audit/d-in-together.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 1475,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.header-account 18x18"
+    ],
+    "h1": "Alone, or side by side.",
+    "textLen": 1467
+  },
+  {
+    "name": "d-in-orientation",
+    "url": "http://127.0.0.1:8080/learn/orientation",
+    "file": "/workspace/screenshots/audit/d-in-orientation.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 1938,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.header-account 18x18"
+    ],
+    "h1": "Learning on your terms.",
+    "textLen": 3347
+  },
+  {
+    "name": "d-in-lesson",
+    "url": "http://127.0.0.1:8080/learn/C01-L01",
+    "file": "/workspace/screenshots/audit/d-in-lesson.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 2536,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.header-account 18x18"
+    ],
+    "h1": "Consent is an active choice",
+    "textLen": 2420
+  },
+  {
+    "name": "d-in-lesson-desire",
+    "url": "http://127.0.0.1:8080/learn/C04-L01",
+    "file": "/workspace/screenshots/audit/d-in-lesson-desire.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 2674,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.header-account 18x18"
+    ],
+    "h1": "Desire is not the same as arousal",
+    "textLen": 2526
+  },
+  {
+    "name": "d-in-assessment",
+    "url": "http://127.0.0.1:8080/assessment/C01-TEST",
+    "file": "/workspace/screenshots/audit/d-in-assessment.png",
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()"
+    ],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 800,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.header-account 18x18"
+    ],
+    "h1": "",
+    "textLen": 280
+  },
+  {
+    "name": "d-in-progress",
+    "url": "http://127.0.0.1:8080/progress",
+    "file": "/workspace/screenshots/audit/d-in-progress.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 3491,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.header-account 18x18"
+    ],
+    "h1": "Look how far curiosity takes you.",
+    "textLen": 3004
+  },
+  {
+    "name": "d-in-tutor",
+    "url": "http://127.0.0.1:8080/tutor",
+    "file": "/workspace/screenshots/audit/d-in-tutor.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 2293,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON.text-link 85x20"
+    ],
+    "h1": "Ask the right person.",
+    "textLen": 4811
+  },
+  {
+    "name": "d-in-resources",
+    "url": "http://127.0.0.1:8080/resources",
+    "file": "/workspace/screenshots/audit/d-in-resources.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 1963,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.header-account 18x18"
+    ],
+    "h1": "Useful tools. Your own way.",
+    "textLen": 1758
+  },
+  {
+    "name": "d-in-account",
+    "url": "http://127.0.0.1:8080/account",
+    "file": "/workspace/screenshots/audit/d-in-account.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 1746,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.header-account 18x18"
+    ],
+    "h1": "Your space. Your choices.",
+    "textLen": 1851
+  },
+  {
+    "name": "d-in-business",
+    "url": "http://127.0.0.1:8080/business",
+    "file": "/workspace/screenshots/audit/d-in-business.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "pageHeight": 3145,
+    "offenders": [],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON. 98x18",
+      "A. 85x20",
+      "A. 78x20",
+      "A. 82x20",
+      "A.quick-exit 71x17",
+      "A.header-account 18x18"
+    ],
+    "h1": "A clear path to recurring revenue.",
+    "textLen": 4432
+  },
+  {
+    "name": "m-home",
+    "url": "http://127.0.0.1:8080/",
+    "file": "/workspace/screenshots/audit/m-home.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 11469,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "A.hero-secondary 355x20",
+      "INPUT.promo-seek 156x24"
+    ],
+    "h1": "Curiosity. Confidence. Connection.",
+    "textLen": 3963
+  },
+  {
+    "name": "m-library",
+    "url": "http://127.0.0.1:8080/library",
+    "file": "/workspace/screenshots/audit/m-library.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 11572,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON.active 61x30",
+      "BUTTON. 73x30",
+      "BUTTON. 71x30",
+      "BUTTON. 85x30",
+      "INPUT. 305x29"
+    ],
+    "h1": "Follow your curiosity.",
+    "textLen": 4347
+  },
+  {
+    "name": "m-course",
+    "url": "http://127.0.0.1:8080/courses/C01",
+    "file": "/workspace/screenshots/audit/m-course.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 2387,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "A.text-link back-link 72x20"
+    ],
+    "h1": "Consent & autonomy",
+    "textLen": 1240
+  },
+  {
+    "name": "m-about",
+    "url": "http://127.0.0.1:8080/about",
+    "file": "/workspace/screenshots/audit/m-about.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 3257,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [],
+    "h1": "Some things deserve a better conversation.",
+    "textLen": 1928
+  },
+  {
+    "name": "m-pricing",
+    "url": "http://127.0.0.1:8080/pricing",
+    "file": "/workspace/screenshots/audit/m-pricing.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 4485,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [],
+    "h1": "More understanding. On your terms.",
+    "textLen": 2838
+  },
+  {
+    "name": "m-demo",
+    "url": "http://127.0.0.1:8080/demo",
+    "file": "/workspace/screenshots/audit/m-demo.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 3314,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [],
+    "h1": "Take the whole experience for a spin.",
+    "textLen": 2033
+  },
+  {
+    "name": "m-login",
+    "url": "http://127.0.0.1:8080/login",
+    "file": "/workspace/screenshots/audit/m-login.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 1915,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      },
+      {
+        "key": "DIV.auth-brand-lockup",
+        "left": -3,
+        "right": 257,
+        "top": 315,
+        "w": 260
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [],
+    "h1": "Curiosity. Confidence. Connection.",
+    "textLen": 1170
+  },
+  {
+    "name": "m-signup",
+    "url": "http://127.0.0.1:8080/signup",
+    "file": "/workspace/screenshots/audit/m-signup.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 1915,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      },
+      {
+        "key": "DIV.auth-brand-lockup",
+        "left": -3,
+        "right": 257,
+        "top": 315,
+        "w": 260
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [],
+    "h1": "Curiosity. Confidence. Connection.",
+    "textLen": 1191
+  },
+  {
+    "name": "m-support",
+    "url": "http://127.0.0.1:8080/support",
+    "file": "/workspace/screenshots/audit/m-support.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 3410,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "A.text-link 306x20"
+    ],
+    "h1": "A little support. A next step.",
+    "textLen": 2323
+  },
+  {
+    "name": "m-lesson",
+    "url": "http://127.0.0.1:8080/learn/C01-L01",
+    "file": "/workspace/screenshots/audit/m-lesson.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 3804,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      },
+      {
+        "key": "A.",
+        "left": 364,
+        "right": 439,
+        "top": 70,
+        "w": 75
+      },
+      {
+        "key": "path.[object SVGAnimatedString]",
+        "left": 460,
+        "right": 470,
+        "top": 83,
+        "w": 10
+      },
+      {
+        "key": "A.learner-account ",
+        "left": 684,
+        "right": 752,
+        "top": 70,
+        "w": 68
+      },
+      {
+        "key": "SPAN.",
+        "left": 705,
+        "right": 752,
+        "top": 80,
+        "w": 47
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "A. 75x18",
+      "A. 131x18"
+    ],
+    "h1": "Consent is an active choice",
+    "textLen": 2346
+  },
+  {
+    "name": "m-dashboard",
+    "url": "http://127.0.0.1:8080/dashboard",
+    "file": "/workspace/screenshots/audit/m-dashboard.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 4725,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      },
+      {
+        "key": "A.",
+        "left": 364,
+        "right": 439,
+        "top": 70,
+        "w": 75
+      },
+      {
+        "key": "path.[object SVGAnimatedString]",
+        "left": 460,
+        "right": 470,
+        "top": 83,
+        "w": 10
+      },
+      {
+        "key": "A.learner-account ",
+        "left": 684,
+        "right": 752,
+        "top": 70,
+        "w": 68
+      },
+      {
+        "key": "SPAN.",
+        "left": 705,
+        "right": 752,
+        "top": 80,
+        "w": 47
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [],
+    "h1": "Welcome back, Nia.",
+    "textLen": 1711
+  },
+  {
+    "name": "m-together",
+    "url": "http://127.0.0.1:8080/together",
+    "file": "/workspace/screenshots/audit/m-together.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 2026,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      },
+      {
+        "key": "A.",
+        "left": 364,
+        "right": 439,
+        "top": 70,
+        "w": 75
+      },
+      {
+        "key": "path.[object SVGAnimatedString]",
+        "left": 460,
+        "right": 470,
+        "top": 83,
+        "w": 10
+      },
+      {
+        "key": "A.learner-account ",
+        "left": 684,
+        "right": 752,
+        "top": 70,
+        "w": 68
+      },
+      {
+        "key": "SPAN.",
+        "left": 705,
+        "right": 752,
+        "top": 80,
+        "w": 47
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [],
+    "h1": "Alone, or side by side.",
+    "textLen": 1349
+  },
+  {
+    "name": "m-tutor",
+    "url": "http://127.0.0.1:8080/tutor",
+    "file": "/workspace/screenshots/audit/m-tutor.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 3657,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": -2629,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": -2617,
+        "w": 21
+      },
+      {
+        "key": "A.active",
+        "left": 364,
+        "right": 439,
+        "top": -2571,
+        "w": 75
+      },
+      {
+        "key": "A.",
+        "left": 457,
+        "right": 549,
+        "top": -2571,
+        "w": 92
+      },
+      {
+        "key": "path.[object SVGAnimatedString]",
+        "left": 460,
+        "right": 470,
+        "top": -2558,
+        "w": 10
+      },
+      {
+        "key": "A.learner-account ",
+        "left": 684,
+        "right": 752,
+        "top": -2571,
+        "w": 68
+      },
+      {
+        "key": "SPAN.",
+        "left": 705,
+        "right": 752,
+        "top": -2561,
+        "w": 47
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "BUTTON.text-link 306x20",
+      "A.text-link 306x20",
+      "BUTTON.text-link 85x20"
+    ],
+    "h1": "Ask the right person.",
+    "textLen": 4709
+  },
+  {
+    "name": "m-resources",
+    "url": "http://127.0.0.1:8080/resources",
+    "file": "/workspace/screenshots/audit/m-resources.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 3113,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      },
+      {
+        "key": "A.",
+        "left": 364,
+        "right": 439,
+        "top": 70,
+        "w": 75
+      },
+      {
+        "key": "path.[object SVGAnimatedString]",
+        "left": 460,
+        "right": 470,
+        "top": 83,
+        "w": 10
+      },
+      {
+        "key": "A.active",
+        "left": 567,
+        "right": 666,
+        "top": 70,
+        "w": 99
+      },
+      {
+        "key": "A.learner-account ",
+        "left": 684,
+        "right": 752,
+        "top": 70,
+        "w": 68
+      },
+      {
+        "key": "SPAN.",
+        "left": 705,
+        "right": 752,
+        "top": 80,
+        "w": 47
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "INPUT. 304x29"
+    ],
+    "h1": "Useful tools. Your own way.",
+    "textLen": 1640
+  },
+  {
+    "name": "m-account",
+    "url": "http://127.0.0.1:8080/account",
+    "file": "/workspace/screenshots/audit/m-account.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 2418,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      },
+      {
+        "key": "A.",
+        "left": 364,
+        "right": 439,
+        "top": 70,
+        "w": 75
+      },
+      {
+        "key": "path.[object SVGAnimatedString]",
+        "left": 460,
+        "right": 470,
+        "top": 83,
+        "w": 10
+      },
+      {
+        "key": "A.learner-account active",
+        "left": 684,
+        "right": 752,
+        "top": 70,
+        "w": 68
+      },
+      {
+        "key": "SPAN.",
+        "left": 705,
+        "right": 752,
+        "top": 80,
+        "w": 47
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [],
+    "h1": "Your space. Your choices.",
+    "textLen": 1733
+  },
+  {
+    "name": "m-progress",
+    "url": "http://127.0.0.1:8080/progress",
+    "file": "/workspace/screenshots/audit/m-progress.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 5328,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      },
+      {
+        "key": "A.",
+        "left": 364,
+        "right": 439,
+        "top": 70,
+        "w": 75
+      },
+      {
+        "key": "A.active",
+        "left": 457,
+        "right": 549,
+        "top": 70,
+        "w": 92
+      },
+      {
+        "key": "path.[object SVGAnimatedString]",
+        "left": 460,
+        "right": 470,
+        "top": 83,
+        "w": 10
+      },
+      {
+        "key": "A.learner-account ",
+        "left": 684,
+        "right": 752,
+        "top": 70,
+        "w": 68
+      },
+      {
+        "key": "SPAN.",
+        "left": 705,
+        "right": 752,
+        "top": 80,
+        "w": 47
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [],
+    "h1": "Look how far curiosity takes you.",
+    "textLen": 2550
+  },
+  {
+    "name": "m-assessment",
+    "url": "http://127.0.0.1:8080/assessment/C01-TEST",
+    "file": "/workspace/screenshots/audit/m-assessment.png",
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()"
+    ],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 844,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      },
+      {
+        "key": "A.",
+        "left": 364,
+        "right": 439,
+        "top": 70,
+        "w": 75
+      },
+      {
+        "key": "path.[object SVGAnimatedString]",
+        "left": 460,
+        "right": 470,
+        "top": 83,
+        "w": 10
+      },
+      {
+        "key": "A.learner-account ",
+        "left": 684,
+        "right": 752,
+        "top": 70,
+        "w": 68
+      },
+      {
+        "key": "SPAN.",
+        "left": 705,
+        "right": 752,
+        "top": 80,
+        "w": 47
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [],
+    "h1": "",
+    "textLen": 207
+  },
+  {
+    "name": "m-business",
+    "url": "http://127.0.0.1:8080/business",
+    "file": "/workspace/screenshots/audit/m-business.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 4689,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      },
+      {
+        "key": "A.",
+        "left": 364,
+        "right": 439,
+        "top": 70,
+        "w": 75
+      },
+      {
+        "key": "path.[object SVGAnimatedString]",
+        "left": 460,
+        "right": 470,
+        "top": 83,
+        "w": 10
+      },
+      {
+        "key": "A.learner-account ",
+        "left": 684,
+        "right": 752,
+        "top": 70,
+        "w": 68
+      },
+      {
+        "key": "SPAN.",
+        "left": 705,
+        "right": 752,
+        "top": 80,
+        "w": 47
+      },
+      {
+        "key": "TABLE.bp-pricing-table",
+        "left": 36,
+        "right": 576,
+        "top": 3237,
+        "w": 540
+      },
+      {
+        "key": "THEAD.",
+        "left": 36,
+        "right": 576,
+        "top": 3237,
+        "w": 540
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [],
+    "h1": "A clear path to recurring revenue.",
+    "textLen": 4314
+  },
+  {
+    "name": "m-orientation",
+    "url": "http://127.0.0.1:8080/learn/orientation",
+    "file": "/workspace/screenshots/audit/m-orientation.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 3324,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      },
+      {
+        "key": "A.",
+        "left": 364,
+        "right": 439,
+        "top": 70,
+        "w": 75
+      },
+      {
+        "key": "path.[object SVGAnimatedString]",
+        "left": 460,
+        "right": 470,
+        "top": 83,
+        "w": 10
+      },
+      {
+        "key": "A.learner-account ",
+        "left": 684,
+        "right": 752,
+        "top": 70,
+        "w": 68
+      },
+      {
+        "key": "SPAN.",
+        "left": 705,
+        "right": 752,
+        "top": 80,
+        "w": 47
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "A. 75x18"
+    ],
+    "h1": "Learning on your terms.",
+    "textLen": 3274
+  },
+  {
+    "name": "m-privacy",
+    "url": "http://127.0.0.1:8080/privacy",
+    "file": "/workspace/screenshots/audit/m-privacy.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 4466,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [],
+    "h1": "Privacy. With room for choice.",
+    "textLen": 4134
+  },
+  {
+    "name": "m-menu",
+    "url": "http://127.0.0.1:8080/",
+    "file": "/workspace/screenshots/audit/m-menu.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "pageHeight": 11469,
+    "offenders": [
+      {
+        "key": "BUTTON.icon-button mobile-menu",
+        "left": 365,
+        "right": 409,
+        "top": 12,
+        "w": 44
+      },
+      {
+        "key": "svg.[object SVGAnimatedString]",
+        "left": 377,
+        "right": 398,
+        "top": 24,
+        "w": 21
+      },
+      {
+        "key": "path.[object SVGAnimatedString]",
+        "left": 382,
+        "right": 392,
+        "top": 29,
+        "w": 11
+      }
+    ],
+    "brokenImages": [],
+    "bad": [],
+    "headerOverlap": false,
+    "tinyTargets": [
+      "A.hero-secondary 355x20",
+      "INPUT.promo-seek 156x24"
+    ],
+    "h1": "Curiosity. Confidence. Connection.",
+    "textLen": 4049
+  }
+]

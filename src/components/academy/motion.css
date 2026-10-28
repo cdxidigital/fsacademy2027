@@ -4,28 +4,35 @@
 }
 
 .motion-toggle {
-  position: fixed;
-  z-index: 45;
-  left: max(18px, env(safe-area-inset-left));
-  bottom: calc(18px + env(safe-area-inset-bottom));
+  position: relative;
+  z-index: 2;
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
   min-height: 40px;
-  max-width: calc(100vw - 36px);
-  padding: 9px 13px;
+  padding: 0;
   border: 1px solid #F4938359;
   border-radius: 100px;
   background: #1A0F1Fed;
   color: var(--paper, #F8F7F7);
-  box-shadow: 0 4px 18px #0003;
   font: inherit;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: .025em;
   cursor: pointer;
+}
+
+.motion-toggle > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .motion-toggle > svg {
@@ -47,11 +54,6 @@
   cursor: default;
   opacity: 1;
   color: #d0c9c2;
-}
-
-/* Desktop messages remain clear of the lower-left control. */
-:root:has(.academy .toast.show) .motion-toggle {
-  bottom: calc(90px + env(safe-area-inset-bottom));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -98,6 +100,50 @@
 
   :root[data-motion="on"] .progress-track > span {
     transition: width 480ms var(--fsa-motion-ease);
+  }
+
+  :root[data-motion="on"] .fsa-reveal {
+    opacity: 0;
+    transition:
+      opacity 720ms var(--fsa-motion-ease),
+      transform 780ms var(--fsa-motion-ease);
+  }
+
+  :root[data-motion="on"] .fsa-reveal.fsa-in {
+    opacity: 1;
+  }
+
+  :root[data-motion="on"] .fsa-reveal:not(.course-card):not(.badge-card) {
+    transform: translate3d(0, 28px, 0);
+  }
+
+  :root[data-motion="on"] .fsa-reveal.fsa-in:not(.course-card):not(.badge-card) {
+    transform: none;
+  }
+
+  :root[data-motion="on"] .fsa-d1 { transition-delay: 80ms; }
+  :root[data-motion="on"] .fsa-d2 { transition-delay: 160ms; }
+  :root[data-motion="on"] .fsa-d3 { transition-delay: 240ms; }
+
+  :root[data-motion="on"] .academy:not(.route-home) {
+    background-attachment: scroll;
+    background-position: center calc(42% + var(--fsa-campus, 0px));
+  }
+
+  :root[data-motion="on"] .hero {
+    background-position: center calc(62% + var(--fsa-hero, 0px));
+  }
+
+  :root[data-motion="on"] .fsa-parallax {
+    transform: translate3d(0, var(--fsa-shift, 0px), 0) scale(1.12);
+  }
+
+  :root[data-motion="on"] :is(.detail-art, .manifesto-art, .library-feature, .demo-visual, .auth-art, .onboarding-image) {
+    overflow: hidden;
+  }
+
+  :root[data-motion="on"] .fsa-parallax-flat {
+    transform: translate3d(0, var(--fsa-shift, 0px), 0);
   }
 }
 
@@ -153,30 +199,12 @@
   }
 }
 
-@media (max-width: 600px) {
-  .motion-toggle {
-    left: max(14px, env(safe-area-inset-left));
-    bottom: calc(14px + env(safe-area-inset-bottom));
-    width: 44px;
-    min-width: 44px;
-    max-width: 44px;
-    height: 44px;
-    min-height: 44px;
-    padding: 0;
-    gap: 0;
-  }
-
-  .motion-toggle > span {
-    display: none;
-  }
-
-  .motion-toggle > svg {
-    width: 15px;
-    height: 15px;
-  }
-
-  :root:has(.academy .toast.show) .motion-toggle {
-    bottom: calc(14px + env(safe-area-inset-bottom));
+@media (max-width: 760px) {
+  .header-actions .motion-toggle {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
   }
 }
 
