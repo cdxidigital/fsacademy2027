@@ -759,4 +759,95 @@
   }
 }
 
+/* One map. The same four places, with the same words, on a phone and a laptop. */
+.academy .site-header { z-index: 50; }
+.academy .main-nav { display: flex; flex-wrap: nowrap; align-items: center; }
+.academy .main-nav > a { min-height: 44px; padding: 0 14px; font-size: 15px; }
+.academy .mobile-menu,
+.academy .more-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+}
+.academy .more-label { font-size: 15px; line-height: 1; }
+.academy .header-actions .quick-exit { display: inline-flex; }
+.academy .dock { display: none; }
+.academy .you-are-here {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px var(--pad, 42px) 0;
+  color: #cbb8c4;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.academy .you-are-here strong { color: #F8F7F7; font-weight: 650; }
+
+@media (max-width: 860px) {
+  .academy .main-nav { display: none; }
+  .academy .more-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .academy .more-button { width: 44px; min-width: 44px; padding: 0; }
+  .academy .header-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 64px;
+    padding: 8px 12px;
+    grid-template-rows: none;
+  }
+  .academy .header-actions {
+    display: flex;
+    width: auto;
+    max-width: none;
+    margin-left: auto;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .academy .header-actions .login-link,
+  .academy .header-actions > .button { display: none; }
+  .academy .dock {
+    display: grid;
+    position: fixed;
+    z-index: 40;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid #ffffff1c;
+    background: #140a16;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .academy .dock a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 58px;
+    padding: 8px 2px 7px;
+    color: #d9c8d4;
+    font-size: 13px;
+    line-height: 1.15;
+  }
+  .academy .dock a span { font-size: 13px; line-height: 1.15; white-space: nowrap; }
+  .academy .dock a.active { color: #F8F7F7; background: #BDA4EF1f; }
+  .academy { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .academy .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .academy .you-are-here { padding: 12px 16px 0; }
+}
+
+@media print {
+  .academy .dock, .academy .you-are-here { display: none !important; }
+}
+
+
 
