@@ -1,1 +1,0 @@
-import{t as e}from"./shell-CW1wptsy.js";var t=e;export{t as component};

@@ -30,7 +30,7 @@ export function AcademyShell() {
   if (isPending || ALIASES.has(head)) {
     return (
       <div className="academy">
-        <Loading label="Opening the Academy…" />
+        <Loading scene label="Opening the Academy…" />
       </div>
     );
   }

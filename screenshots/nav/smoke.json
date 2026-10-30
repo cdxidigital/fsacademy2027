@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "fleshsesh academy — Curiosity. Confidence. Connection.",
+      "hasCanvas": false,
+      "bodyTextLen": 38,
+      "bodyTextHash": "f731e49eacb3c1d41ad8576d49e508f419ccc043635d972b251ff36da4697690",
+      "bodyTextPrefix": "FLESHSESH ACADEMY Opening the Academy…",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/nav/smoke.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "fleshsesh academy — Curiosity. Confidence. Connection.",
+      "hasCanvas": false,
+      "bodyTextLen": 38,
+      "bodyTextHash": "f731e49eacb3c1d41ad8576d49e508f419ccc043635d972b251ff36da4697690",
+      "bodyTextPrefix": "FLESHSESH ACADEMY Opening the Academy…",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/nav/smoke-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/nav/smoke.json"
+}

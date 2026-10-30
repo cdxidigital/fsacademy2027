@@ -11,6 +11,18 @@ const PREFERENCE_EVENT = 'fsa:motion-preference';
 const REDUCED_QUERY = '(prefers-reduced-motion: reduce)';
 const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
+/** Soft light behind the page. Decorative only; never blocks clicks or reading. */
+export function LiveSky({ variant = 'page' }: { variant?: 'page' | 'hero' }) {
+  return (
+    <div className={`live-sky live-sky-${variant}`} aria-hidden="true">
+      <span className="live-orb live-orb-lilac" />
+      <span className="live-orb live-orb-coral" />
+      <span className="live-orb live-orb-plum" />
+      {variant === 'page' && <span className="live-petals" />}
+    </div>
+  );
+}
+
 // If storage is unavailable, the choice still works for this browser session.
 let memoryPreference: MotionPreference | null = null;
 

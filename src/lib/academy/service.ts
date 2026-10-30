@@ -84,14 +84,35 @@ function isDemoUserId(userId: string) {
   return userId.startsWith("demo:");
 }
 
-function sameOrigin(request: Request) {
-  const origin = request.headers.get("origin");
-  if (!origin || origin === "null") return false;
+function forwardedOrigin(request: Request) {
+  const host = (request.headers.get("x-forwarded-host") || request.headers.get("host") || "").split(",")[0]?.trim();
+  if (!host || /[\s/]/.test(host)) return null;
+  const proto = (request.headers.get("x-forwarded-proto") || new URL(request.url).protocol.replace(":", "")).split(",")[0]?.trim().toLowerCase();
+  if (proto !== "http" && proto !== "https") return null;
   try {
-    return new URL(origin).origin === new URL(request.url).origin;
+    return new URL(`${proto}://${host}`).origin;
+  } catch {
+    return null;
+  }
+}
+
+function sameOrigin(request: Request) {
+  const site = request.headers.get("sec-fetch-site");
+  // Fetch metadata is set by the browser and cannot be spoofed by a page.
+  // same-site is not enough: a sibling subdomain must not ride a Lax cookie.
+  if (site === "cross-site") return false;
+  if (site === "same-origin" || site === "none") return true;
+  const origin = request.headers.get("origin");
+  if (!origin || origin === "null") return site == null;
+  let claimed: string;
+  try {
+    claimed = new URL(origin).origin;
   } catch {
     return false;
   }
+  if (claimed === new URL(request.url).origin) return true;
+  const pub = forwardedOrigin(request);
+  return pub != null && claimed === pub;
 }
 
 async function readJson(request: Request, maxBytes = 16000) {

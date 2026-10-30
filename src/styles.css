@@ -22,6 +22,38 @@
 .secure-account .notice.error {
   display: block;
 }
+.secure-account .notice.error a {
+  color: #BDA4EF;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.secure-account .field input { font-size: 16px; min-height: 48px; }
+.password-field { position: relative; display: block; }
+.password-field input {
+  background: #1A0F1F;
+  border: 1px solid #ffffff1d;
+  border-radius: 6px;
+  padding: 12px 84px 12px 14px;
+  font-size: 16px;
+  color: #e9d6e2;
+  min-height: 48px;
+  width: 100%;
+}
+.password-toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  min-width: 44px;
+  padding: 0 8px;
+  color: #BDA4EF;
+  font-size: 13px;
+  font-weight: 550;
+}
 .auth-card .account-switch { margin-top: 12px; }
 .signed-in-summary { overflow-wrap: anywhere; }
 
@@ -269,6 +301,462 @@
 .academy .tabs button,
 .academy .pricing-switch button {
   min-height: 40px;
+}
+
+/* Cinematic frame: loading, phone landing, and the welcome courtyard.
+   Later than the breakpoint sheets so these sizes win. */
+.loading-film,
+.loading-veil,
+.loading-card { position: relative; }
+.loading-film {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.loading-film > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+}
+.loading-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(18, 8, 18, .2) 0%, rgba(18, 8, 18, .55) 42%, rgba(18, 8, 18, .9) 100%);
+}
+.loading-card {
+  z-index: 1;
+  max-width: 28rem;
+}
+.loading-card .eyebrow { color: #F49383; letter-spacing: .16em; }
+.loading-card p {
+  margin-top: .45rem;
+  color: #F8F7F7;
+  font-weight: 450;
+  letter-spacing: -.03em;
+  line-height: 1.08;
+}
+.loading-mark {
+  display: block;
+  width: min(220px, 62vw);
+  height: auto;
+  margin-bottom: 1.1rem;
+}
+.loading-line {
+  display: block;
+  width: min(168px, 42vw);
+  height: 2px;
+  margin-top: 1.1rem;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #BDA4EF, #F49383);
+}
+.academy .loading.loading-scene,
+.academy .loading.loading-frame {
+  position: relative;
+  display: grid;
+  align-items: end;
+  justify-items: start;
+  overflow: hidden;
+  isolation: isolate;
+  color: #F8F7F7;
+}
+.academy .loading.loading-scene {
+  min-height: 100svh;
+  padding: max(2.5rem, env(safe-area-inset-top)) 1.25rem max(2.75rem, env(safe-area-inset-bottom));
+}
+.academy:has(.loading-scene) { min-height: 100svh; }
+.academy .loading.loading-scene .loading-card p {
+  font-size: clamp(2rem, 5vw, 3.35rem);
+}
+.academy .loading.loading-frame {
+  min-height: 280px;
+  margin: 1.25rem auto;
+  width: min(720px, 100%);
+  border-radius: 18px;
+  padding: 1.35rem 1.25rem;
+  border: 1px solid #ffffff1a;
+}
+.academy .loading.loading-frame .loading-card p {
+  font-size: clamp(1.35rem, 2vw + .8rem, 1.85rem);
+}
+.title-beats {
+  list-style: none;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.title-beats li {
+  padding-left: 12px;
+  border-left: 2px solid #F49383;
+  color: #F8F7F7;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+@media (max-width: 860px) {
+  .academy .hero {
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    padding: 1.15rem 1.1rem 1.5rem;
+    gap: 1rem;
+    align-items: start;
+  }
+  .academy .hero-image {
+    display: block;
+    position: absolute;
+    top: .15rem;
+    right: -2%;
+    bottom: auto;
+    left: auto;
+    width: min(128px, 34vw);
+    height: auto;
+    opacity: .62;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .academy .hero-kicker {
+    max-width: 70%;
+    font-size: 11px;
+    letter-spacing: .12em;
+    margin-bottom: 14px;
+  }
+  .academy .hero h1 {
+    font-size: clamp(2.2rem, 10.2vw, 3.1rem);
+    line-height: .98;
+    padding-right: 4.6rem;
+  }
+  .academy .hero-content > p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-top: 14px;
+    max-width: 36rem;
+  }
+  .academy .hero-actions { margin-top: 16px; gap: 10px; }
+  .academy .hero-trust { font-size: 13px; gap: 12px; }
+  .academy .hero > .hero-promo { width: 100%; max-width: none; }
+  .academy .statement-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 16px;
+    padding: 14px 16px;
+    font-size: 14px;
+    scrollbar-width: none;
+  }
+  .academy .statement-bar > span,
+  .academy .statement-bar > span:last-child,
+  .academy .statement-bar > span:nth-last-child(2) {
+    display: inline-flex;
+    flex: 0 0 auto;
+  }
+  .academy .onboarding-layout,
+  .academy .auth-layout {
+    position: relative;
+    display: block;
+    min-height: 0;
+    isolation: isolate;
+  }
+  .academy .onboarding-image,
+  .academy .auth-art {
+    position: absolute;
+    inset: 0;
+    min-height: 100%;
+    height: auto;
+    z-index: 0;
+  }
+  .academy .onboarding-image > div,
+  .academy .auth-art > div { display: none; }
+  .academy .onboarding-form,
+  .academy .auth-card {
+    position: relative;
+    z-index: 2;
+    width: auto;
+    max-width: none;
+    margin: 132px 12px 20px;
+    padding: 1.35rem 1.1rem 1.4rem;
+    border-radius: 18px;
+    background: #1A0F1Fcc;
+    border: 1px solid #ffffff1f;
+    box-shadow: 0 24px 60px rgba(8, 4, 12, .45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .academy .onboarding-form .field > input,
+  .academy .auth-card .field > input,
+  .academy .onboarding-form .field > select {
+    font-size: 16px;
+    min-height: 48px;
+  }
+  .academy .onboarding-form .check-field,
+  .academy .auth-card .check-field {
+    min-height: 44px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .academy .onboarding-form .check-field > input,
+  .academy .auth-card .check-field > input {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .academy .goal-options > div {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .academy .goal-options > div > label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    flex: 0 0 min(78%, 240px);
+    min-height: 88px;
+    scroll-snap-align: start;
+    padding: 14px 16px;
+  }
+  .academy .goal-options label strong { font-size: 16px; line-height: 1.3; }
+  .academy .goal-options label span { display: block; margin-top: 4px; font-size: 14px; }
+  .academy .campus-reel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    scrollbar-width: none;
+  }
+  .academy .campus-reel-track figure {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+  .academy .numbers-band { grid-template-columns: 1fr 1fr; }
+  .academy .numbers-band span,
+  .academy .closing > .eyebrow,
+  .academy .closing > p { font-size: 14px; line-height: 1.45; }
+  .academy .how-step p { font-size: 15px; line-height: 1.5; max-width: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion="on"] .loading-line {
+    animation: fsa-load-line 1.6s ease-in-out infinite alternate;
+  }
+  :root[data-motion="on"] .loading-film > img {
+    animation: fsa-still-drift 28s ease-in-out infinite alternate;
+  }
+}
+@keyframes fsa-load-line {
+  from { transform: scaleX(.28); opacity: .55; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+/* Wayfinding. One bar, one next step, and room to read it.
+   These rules follow the cinematic frame so they win on purpose. */
+.live-sky-page .live-orb { opacity: .42; }
+.live-sky-page .live-petals { opacity: .18; }
+
+.academy .main-nav { gap: 8px; margin-left: 12px; }
+.academy .main-nav > a {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: #F8F7F7;
+}
+.academy .main-nav > a.active,
+.academy .main-nav > a:hover { background: #BDA4EF18; color: #F8F7F7; }
+
+.mobile-nav-label {
+  display: block;
+  margin: 14px 4px 2px;
+  color: #F49383;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.mobile-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 4px;
+  border-bottom: 1px solid #ffffff12;
+  font-size: 17px;
+  color: #F8F7F7;
+}
+
+.academy .learner-nav a {
+  gap: 8px;
+  font-size: 14px;
+  color: #d9c8d4;
+}
+.academy .learner-nav a span { font-size: 14px; line-height: 1.2; }
+.academy .learner-nav a.active { color: #F8F7F7; }
+
+@media (max-width: 860px) {
+  .academy .hero-image,
+  .academy .hero-scroll,
+  .academy .hero-campus-label,
+  .academy .hero-demo-link,
+  .academy .hero-trust { display: none; }
+  .academy .hero {
+    padding: 1.35rem 1.25rem 1.5rem;
+    gap: 1.25rem;
+  }
+  .academy .hero h1 {
+    padding-right: 0;
+    font-size: clamp(2.35rem, 10vw, 3.2rem);
+    max-width: 11ch;
+  }
+  .academy .hero-kicker { max-width: none; margin-bottom: 18px; }
+  .academy .hero-content > p { margin-top: 16px; max-width: 34rem; }
+  .academy .hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    width: auto;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .academy .hero-actions > .button,
+  .academy .hero-secondary,
+  .academy .hero-demo-link {
+    width: auto;
+  }
+  .academy .hero > .hero-promo { margin-top: 4px; }
+
+  .academy .onboarding-layout,
+  .academy .auth-layout {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    isolation: auto;
+    background: #120812;
+  }
+  .academy .onboarding-image,
+  .academy .auth-art {
+    position: relative;
+    inset: auto;
+    flex: 0 0 auto;
+    width: 100%;
+    height: 168px;
+    min-height: 168px;
+    max-height: 168px;
+  }
+  .academy .onboarding-form,
+  .academy .auth-card {
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    background: #1A0F1F;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding: 1.75rem 1.25rem 2.25rem;
+  }
+  .academy .onboarding-form h1,
+  .academy .auth-card h1 { font-size: clamp(1.85rem, 7vw, 2.25rem); }
+  .academy .onboarding-form > p,
+  .academy .auth-card > p { margin: 12px 0 8px; font-size: 16px; line-height: 1.5; }
+  .academy .onboarding-form .field,
+  .academy .auth-card .field { margin: 18px 0; }
+  .academy .goal-options { margin: 18px 0; }
+  .academy .goal-options > div {
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow: visible;
+    gap: 8px;
+  }
+  .academy .goal-options > div > label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex: none;
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 14px;
+    scroll-snap-align: none;
+  }
+  .academy .goal-options label strong { font-size: 16px; }
+  .academy .goal-options label span { margin-top: 0; font-size: 14px; text-align: right; }
+  .academy .how-step {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 4px;
+    align-items: center;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .academy .how-step > * { grid-column: 2; grid-row: auto; }
+  .academy .how-step-still {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 88px;
+    height: 88px;
+    min-height: 0;
+    aspect-ratio: 1;
+    margin: 0;
+  }
+  .academy .step-top { margin: 0; }
+  .academy .how-grid { gap: 22px; }
+  .academy .course-art,
+  .academy .featured .course-art,
+  .academy .course-skeleton { aspect-ratio: 16 / 10; }
+  .academy .content-section,
+  .academy .page-section { padding-top: 2.25rem; padding-bottom: 2.25rem; }
+}
+
+@media (max-width: 760px) {
+  .academy.learner-app .header-actions > .button { display: none; }
+  .academy.learner-app .learner-nav {
+    position: fixed;
+    z-index: 40;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-top: 1px solid #ffffff1c;
+    border-bottom: 0;
+    background: #140a16;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .academy.learner-app .learner-nav > div {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    max-width: none;
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .academy.learner-app .learner-nav a {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    min-height: 58px;
+    padding: 8px 2px 7px;
+    border: 0;
+    font-size: 12px;
+  }
+  .academy.learner-app .learner-nav a.active {
+    color: #F8F7F7;
+    background: #BDA4EF1f;
+    border: 0;
+  }
+  .academy.learner-app {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
 }
 
 

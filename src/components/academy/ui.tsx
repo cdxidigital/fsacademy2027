@@ -1,7 +1,7 @@
 'use client';
 import Link from '@/lib/next-compat';
 import {createContext,useContext,useEffect,useRef,type ReactNode} from 'react';
-import {ArrowUpRight,ArrowRight,BookOpen,Check,Clock,Lock,X,LoaderCircle,ChevronRight} from 'lucide-react';
+import {ArrowUpRight,ArrowRight,BookOpen,Check,Clock,Lock,X,ChevronRight} from 'lucide-react';
 import {moduleArt} from '@/lib/academy/display';
 import type {Catalog,Me,Module} from '@/lib/academy/types';
 export type AcademyContextValue={catalog:Catalog|null;me:Me|null;identity:{name:string;email:string}|null;loading:boolean;loadError:string;refresh:()=>Promise<void>;toast:(message:string)=>void;checkout:(product:string,label:string,amount:number)=>void};
@@ -9,7 +9,17 @@ export const AcademyContext=createContext<AcademyContextValue|null>(null);
 export function useAcademy(){const context=useContext(AcademyContext);if(!context)throw new Error('Missing academy context');return context;}
 export function Brand({compact=false,glossy=false}:{compact?:boolean;glossy?:boolean}){return <Link href="/" className={`brand brand-image ${glossy?'brand-glossy':'brand-flat'} ${compact?'compact':''}`} aria-label="fleshsesh academy home"><img src={glossy?'/brand/glossy-master.png':'/brand/flat-wordmark-light.png'} alt="fleshsesh academy" width={819} height={245}/></Link>}
 export function ButtonLink({href,children,variant='primary',className=''}:{href:string;children:ReactNode;variant?:string;className?:string}){return <Link href={href} className={`button ${variant} ${className}`}>{children}</Link>}
-export function Loading({label='Finding your next chapter…'}:{label?:string}){return <div className="loading" role="status"><LoaderCircle size={25} className="spin"/><p>{label}</p></div>}
+export function Loading({label='Finding your next chapter…', scene=false}:{label?:string; scene?:boolean}){
+ return <div className={`loading ${scene?'loading-scene':'loading-frame'}`} role="status" aria-live="polite">
+  <div className="loading-film" aria-hidden="true"><img src="/images/night-campus.webp" alt=""/><span className="loading-veil"/></div>
+  <div className="loading-card">
+   {scene?<img className="loading-mark" src="/brand/wordmark-lockup-light.png" alt="" width={819} height={319}/>:null}
+   <span className="eyebrow">{scene?'FLESHSESH ACADEMY':'ONE MOMENT'}</span>
+   <p>{label}</p>
+   <span className="loading-line" aria-hidden="true"/>
+  </div>
+ </div>;
+}
 export function ErrorPanel({message,retry}:{message:string;retry?:()=>void}){return <div className="notice error" role="alert"><strong>{retry?"Let’s try that again.":"Before you continue"}</strong><p>{message}</p>{retry&&<button className="button small outline" onClick={retry}>Try again</button>}</div>}
 export function Modal({title,children,onClose,closeable=true}:{title:string;children:ReactNode;onClose:()=>void;closeable?:boolean}){
  const ref=useRef<HTMLDivElement>(null);

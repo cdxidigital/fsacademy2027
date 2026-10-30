@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "fleshsesh academy — Curiosity. Confidence. Connection.",
+      "hasCanvas": false,
+      "bodyTextLen": 38,
+      "bodyTextHash": "f731e49eacb3c1d41ad8576d49e508f419ccc043635d972b251ff36da4697690",
+      "bodyTextPrefix": "FLESHSESH ACADEMY Opening the Academy…",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/cinematic/built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "fleshsesh academy — Curiosity. Confidence. Connection.",
+      "hasCanvas": false,
+      "bodyTextLen": 38,
+      "bodyTextHash": "f731e49eacb3c1d41ad8576d49e508f419ccc043635d972b251ff36da4697690",
+      "bodyTextPrefix": "FLESHSESH ACADEMY Opening the Academy…",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/cinematic/built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/cinematic/built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

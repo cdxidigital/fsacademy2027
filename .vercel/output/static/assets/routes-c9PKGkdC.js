@@ -1,0 +1,1 @@
+import{t as e}from"./shell-CcZ5s7zF.js";var t=e;export{t as component};

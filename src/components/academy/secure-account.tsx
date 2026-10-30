@@ -1,83 +1,155 @@
-import { useState, type FormEvent } from "react";
-import { useRouter } from "@tanstack/react-router";
-import { ArrowRight, LogOut, ShieldCheck } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { ArrowRight, Eye, EyeOff, LogOut, ShieldCheck } from "lucide-react";
+import Link from "@/lib/next-compat";
 import { GROK_PROVIDERS, authClient, signIn, signOut } from "@/lib/auth/client";
 import { hasGateSessionMarker } from "@/lib/auth/gate-session-marker";
+import { post, request } from "@/lib/academy/types";
 import { withPreviewPrefix } from "@/lib/preview-path-prefix";
 import { useSyncExternalStore } from "react";
 
 const BLOCKED = new Set(["password", "password1", "password123", "12345678", "123456789", "qwerty123", "fleshsesh", "academy123", "letmein1"]);
 
-function destination(mode: "login" | "signup") {
-  const fallback = mode === "login" ? "/dashboard" : "/onboarding";
-  if (typeof window === "undefined") return fallback;
+function safeNext() {
+  if (typeof window === "undefined") return null;
   const next = new URLSearchParams(window.location.search).get("next");
-  if (!next || !next.startsWith("/") || next.startsWith("//") || next.includes("\\") || next.includes("://")) return fallback;
-  if (next.startsWith("/api") || next.startsWith("/login") || next.startsWith("/signup") || next.startsWith("/sign-")) return fallback;
+  if (!next || !next.startsWith("/") || next.startsWith("//") || next.includes("\\") || next.includes("://")) return null;
+  if (next.startsWith("/api") || next.startsWith("/login") || next.startsWith("/signup") || next.startsWith("/sign-")) return null;
   return next;
 }
 
-function rememberBearer(response: Response) {
-  const token = response.headers.get("set-auth-token");
-  if (!token) return;
+function isOnboarding(path: string) {
+  return path === "/onboarding" || path.startsWith("/onboarding?") || path.startsWith("/onboarding/");
+}
+
+function learnerName(email: string) {
+  const local = email.split("@")[0] ?? "";
+  const words = local
+    .replace(/\d+/g, " ")
+    .split(/[^A-Za-z\u00C0-\u024F]+/)
+    .filter(Boolean)
+    .slice(0, 3)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase());
+  const name = words.join(" ").slice(0, 80).trim();
+  return name || "Learner";
+}
+
+function storeSessionToken(token: string | null) {
   try {
-    sessionStorage.setItem("grok-auth.bearer-token", token);
+    if (token) sessionStorage.setItem("grok-auth.bearer-token", token);
+    else sessionStorage.removeItem("grok-auth.bearer-token");
   } catch {
     /* private mode */
   }
 }
 
-function passwordProblem(password: string, email: string) {
-  if (password.length < 10 || password.length > 128) return "Use a password between 10 and 128 characters.";
-  if (!/[a-z]/i.test(password) || !/\d/.test(password)) return "Include at least one letter and one number.";
+function signupPasswordProblem(password: string, email: string) {
+  if (password.length < 8 || password.length > 128) return "Use at least 8 characters.";
   if (password.toLowerCase() === email.toLowerCase() || BLOCKED.has(password.toLowerCase())) return "Choose a password that isn’t easy to guess.";
   return "";
 }
 
+function authFailure(mode: "login" | "signup", error: { message?: string | null; code?: string | null }) {
+  const code = String(error.code || "");
+  const message = String(error.message || "");
+  if (code.includes("USER_ALREADY_EXISTS") || /already exists/i.test(message)) {
+    return { message: "You already have an account.", duplicate: true };
+  }
+  if (code === "INVALID_EMAIL_OR_PASSWORD" || /invalid email or password/i.test(message)) {
+    return { message: "That email or password didn’t match.", duplicate: false };
+  }
+  return {
+    message: message || (mode === "signup" ? "That account could not be created. Please try again." : "Sign-in didn’t finish. Please try again."),
+    duplicate: false,
+  };
+}
+
+function openPath(href: string) {
+  window.location.assign(withPreviewPrefix(href));
+}
+
 export function SecureAccountForm({ mode }: { mode: "login" | "signup" }) {
-  const router = useRouter();
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [duplicate, setDuplicate] = useState(false);
   const [busy, setBusy] = useState(false);
-  const next = destination(mode);
+
+  useEffect(() => {
+    const preset = new URLSearchParams(window.location.search).get("email");
+    if (preset?.trim()) setEmail(preset.trim());
+  }, []);
+
+  const providerNext = (() => {
+    const next = safeNext();
+    if (mode === "signup") return next && !isOnboarding(next) ? next : "/onboarding";
+    return next && !isOnboarding(next) ? next : "/dashboard";
+  })();
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (busy) return;
     const trimmed = email.trim().toLowerCase();
+    setDuplicate(false);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
       setError("Enter a valid email address.");
       return;
     }
-    const weak = passwordProblem(password, trimmed);
-    if (weak) {
-      setError(weak);
-      return;
-    }
-    if (mode === "signup" && password !== confirm) {
-      setError("Those passwords don’t match.");
-      return;
-    }
-    if (mode === "signup" && (name.trim().length < 1 || name.trim().length > 80)) {
-      setError("Add a name or nickname for your account.");
+    if (mode === "signup") {
+      const weak = signupPasswordProblem(password, trimmed);
+      if (weak) {
+        setError(weak);
+        return;
+      }
+    } else if (!password) {
+      setError("Enter your password.");
       return;
     }
     setBusy(true);
     setError("");
-    const fetchOptions = { onSuccess(ctx: { response: Response }) { rememberBearer(ctx.response); } };
+    let signedToken: string | null = null;
+    const fetchOptions = {
+      onSuccess(ctx: { response: Response }) {
+        signedToken = ctx.response.headers.get("set-auth-token");
+      },
+    };
     try {
       const result = mode === "signup"
-        ? await authClient.signUp.email({ email: trimmed, password, name: name.trim(), callbackURL: next, fetchOptions })
-        : await authClient.signIn.email({ email: trimmed, password, callbackURL: next, fetchOptions });
+        ? await authClient.signUp.email({ email: trimmed, password, name: learnerName(trimmed), callbackURL: "/learn/orientation", fetchOptions })
+        : await authClient.signIn.email({ email: trimmed, password, callbackURL: providerNext, fetchOptions });
       if (result.error) {
-        setError(result.error.message || (mode === "signup" ? "That account could not be created." : "Those sign-in details were not accepted."));
+        const failure = authFailure(mode, result.error);
+        setDuplicate(failure.duplicate);
+        setError(failure.message);
         return;
       }
-      await authClient.getSession();
-      await router.navigate({ href: next });
+      const bodyToken = (result.data as { token?: string | null } | null)?.token;
+      const sessionToken = signedToken || (bodyToken && !bodyToken.includes(" ") ? bodyToken : null);
+      storeSessionToken(sessionToken);
+      try { await authClient.getSession(); } catch { /* the next page reads the session */ }
+      if (mode === "signup") {
+        const displayName = learnerName(trimmed);
+        let profileReady = false;
+        try {
+          await post("/api/profile", { displayName, adultConfirmed: true, educationAcknowledged: true, weeklyGoal: 3, company: "solo" });
+          profileReady = true;
+        } catch {
+          profileReady = false;
+        }
+        if (profileReady) {
+          try { sessionStorage.setItem("fsa:adult:v1", "yes"); } catch { /* optional */ }
+        }
+        const next = safeNext();
+        openPath(!profileReady ? "/onboarding" : !next || isOnboarding(next) ? "/learn/orientation" : next);
+        return;
+      }
+      let profileReady = false;
+      try {
+        const me = await request<{ profile: unknown }>("/api/me");
+        profileReady = Boolean(me?.profile);
+      } catch { /* onboarding sends an existing profile home */ }
+      const next = safeNext();
+      openPath(next && !isOnboarding(next) ? next : profileReady ? "/dashboard" : "/onboarding");
     } catch {
       setError(mode === "signup" ? "The account could not be created. Please try again." : "Sign-in didn’t finish. Please try again.");
     } finally {
@@ -87,38 +159,50 @@ export function SecureAccountForm({ mode }: { mode: "login" | "signup" }) {
 
   return (
     <form onSubmit={submit} className="secure-account">
-      {mode === "signup" && (
-        <label className="field">
-          Name or nickname
-          <input value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" maxLength={80} required />
-        </label>
+      <div className="field">
+        <label htmlFor="academy-email">Email</label>
+        <input id="academy-email" value={email} onChange={(event) => setEmail(event.target.value)} type="email" autoComplete="email" inputMode="email" required />
+      </div>
+      <div className="field">
+        <label htmlFor="academy-password">Password</label>
+        <span className="password-field">
+          <input
+            id="academy-password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            type={showPassword ? "text" : "password"}
+            autoComplete={mode === "signup" ? "new-password" : "current-password"}
+            aria-describedby="password-hint"
+            required
+          />
+          <button type="button" className="password-toggle" aria-pressed={showPassword} onClick={() => setShowPassword((shown) => !shown)}>
+            {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+            {showPassword ? "Hide" : "Show"}
+          </button>
+        </span>
+        <small id="password-hint">{mode === "signup" ? "At least 8 characters. Your name can wait until Account." : "The password for this Academy account."}</small>
+      </div>
+      {error && (
+        <p className="notice error" role="alert">
+          {error}
+          {duplicate && (
+            <>
+              {" "}
+              <Link href={`/login?email=${encodeURIComponent(email.trim().toLowerCase())}`}>Sign in instead</Link>
+            </>
+          )}
+        </p>
       )}
-      <label className="field">
-        Email
-        <input value={email} onChange={(event) => setEmail(event.target.value)} type="email" autoComplete="email" inputMode="email" required />
-      </label>
-      <label className="field">
-        Password
-        <input value={password} onChange={(event) => setPassword(event.target.value)} type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={10} required />
-        <small>{mode === "signup" ? "At least 10 characters, with a letter and a number. It is hashed and never saved with your lessons." : "Use the password for this Academy account."}</small>
-      </label>
-      {mode === "signup" && (
-        <label className="field">
-          Confirm password
-          <input value={confirm} onChange={(event) => setConfirm(event.target.value)} type="password" autoComplete="new-password" minLength={10} required />
-        </label>
-      )}
-      {error && <p className="notice error" role="alert">{error}</p>}
       <button className="button primary full" type="submit" disabled={busy}>
         <ShieldCheck size={18} />
-        {busy ? "Checking your account…" : mode === "login" ? "Sign in securely" : "Create my secure account"}
+        {busy ? (mode === "signup" ? "Creating your account…" : "Signing you in…") : mode === "login" ? "Sign in" : "Create my free account"}
         <ArrowRight size={17} />
       </button>
       <div className="auth-divider" />
-      <p className="small-text">Or continue with a provider. The Academy never sees that provider’s password.</p>
+      <p className="small-text">Or continue with Google or X. The Academy never sees that password.</p>
       <div className="secure-providers">
         {GROK_PROVIDERS.map((provider) => (
-          <button key={provider.providerId} type="button" className="button outline full" disabled={busy} onClick={() => { setError(""); void signIn(provider.providerId, { callbackURL: next }).catch(() => setError("That sign-in didn’t finish. Allow pop-ups, then try again.")); }}>
+          <button key={provider.providerId} type="button" className="button outline full" disabled={busy} onClick={() => { setError(""); setDuplicate(false); void signIn(provider.providerId, { callbackURL: providerNext }).catch(() => setError("That sign-in didn’t finish. Allow pop-ups, then try again.")); }}>
             Continue with {provider.label}
           </button>
         ))}

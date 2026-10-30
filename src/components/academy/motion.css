@@ -1,4 +1,10 @@
 /* Progressive enhancement: nothing starts hidden or waits on animation. */
+@property --live-drift {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
 :root {
   --fsa-motion-ease: cubic-bezier(.22, 1, .36, 1);
 }
@@ -127,11 +133,13 @@
 
   :root[data-motion="on"] .academy:not(.route-home) {
     background-attachment: scroll;
-    background-position: center calc(42% + var(--fsa-campus, 0px));
+    background-position: center calc(42% + var(--fsa-campus, 0px) + var(--live-drift));
+    animation: fsa-campus-breathe 28s ease-in-out infinite alternate;
   }
 
   :root[data-motion="on"] .hero {
-    background-position: center calc(62% + var(--fsa-hero, 0px));
+    background-position: center calc(62% + var(--fsa-hero, 0px) + var(--live-drift));
+    animation: fsa-campus-breathe 22s ease-in-out infinite alternate;
   }
 
   :root[data-motion="on"] .fsa-parallax {
@@ -184,6 +192,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html,
+  .academy,
   .academy *,
   .academy *::before,
   .academy *::after {
@@ -209,11 +218,107 @@
 }
 
 @media print {
-  .motion-toggle { display: none !important; }
+  .motion-toggle, .live-sky { display: none !important; }
+  .academy,
   .academy *,
   .academy *::before,
   .academy *::after {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Living night: light and petals drift behind the words. */
+.live-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.live-sky-hero {
+  position: absolute;
+  z-index: 1;
+}
+.hero-vignette { z-index: 0; }
+.live-orb,
+.live-petals {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+.live-orb-lilac {
+  top: -8%;
+  right: 6%;
+  left: auto;
+  width: min(62vw, 780px);
+  height: min(62vw, 780px);
+  background: radial-gradient(circle, rgba(189, 164, 239, .55) 0%, rgba(189, 164, 239, .16) 38%, transparent 70%);
+}
+.live-orb-coral {
+  right: -6%;
+  bottom: -8%;
+  width: min(54vw, 680px);
+  height: min(54vw, 680px);
+  background: radial-gradient(circle, rgba(244, 147, 131, .5) 0%, rgba(244, 147, 131, .12) 42%, transparent 70%);
+}
+.live-orb-plum {
+  top: 38%;
+  left: 42%;
+  width: min(36vw, 460px);
+  height: min(36vw, 460px);
+  background: radial-gradient(circle, rgba(90, 61, 134, .45) 0%, transparent 68%);
+}
+.live-petals {
+  top: 8%;
+  right: -6%;
+  width: min(46vw, 520px);
+  aspect-ratio: 545 / 386;
+  height: auto;
+  border-radius: 0;
+  background: url(/brand/petals.png) center / contain no-repeat;
+  opacity: .38;
+}
+.live-sky-hero .live-orb { opacity: 1; }
+.live-sky-page .live-orb-lilac { left: -8%; right: auto; top: -12%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion="on"] .live-orb-lilac { animation: fsa-orb-a 26s ease-in-out infinite alternate; }
+  :root[data-motion="on"] .live-orb-coral { animation: fsa-orb-b 32s ease-in-out infinite alternate; }
+  :root[data-motion="on"] .live-orb-plum { animation: fsa-orb-c 22s ease-in-out infinite alternate; }
+  :root[data-motion="on"] .live-petals { animation: fsa-petal-float 30s ease-in-out infinite alternate; }
+  :root[data-motion="on"] .hero-image { animation: fsa-petal-shift 20s ease-in-out infinite alternate; }
+  :root[data-motion="on"] :is(.auth-art, .onboarding-image, .manifesto-art, .detail-art, .library-feature, .demo-visual) > img,
+  :root[data-motion="on"] img.about-image {
+    animation: fsa-still-drift 28s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes fsa-campus-breathe {
+  from { --live-drift: -16px; }
+  to { --live-drift: 22px; }
+}
+@keyframes fsa-orb-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(8vw, 6vh, 0) scale(1.12); }
+}
+@keyframes fsa-orb-b {
+  from { transform: translate3d(0, 0, 0) scale(1.05); }
+  to { transform: translate3d(-7vw, -8vh, 0) scale(.92); }
+}
+@keyframes fsa-orb-c {
+  from { transform: translate3d(0, 0, 0); opacity: .55; }
+  to { transform: translate3d(-4vw, 5vh, 0); opacity: .9; }
+}
+@keyframes fsa-petal-float {
+  from { transform: translate3d(0, 0, 0) rotate(-6deg); }
+  to { transform: translate3d(-24px, 28px, 0) rotate(8deg); }
+}
+@keyframes fsa-petal-shift {
+  from { object-position: 72% 42%; }
+  to { object-position: 56% 54%; }
+}
+@keyframes fsa-still-drift {
+  from { object-position: 48% 46%; }
+  to { object-position: 62% 56%; }
 }

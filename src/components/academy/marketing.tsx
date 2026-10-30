@@ -5,6 +5,7 @@ import {ArrowRight,ArrowUpRight,BookOpen,Check,Heart,MessageCircle,Sparkles,Shie
 import {useAcademy,ButtonLink,ModuleCard,SectionHeading,PageHeading,Loading,ErrorPanel,FeatureCheck} from './ui';
 import {moduleArt} from '@/lib/academy/display';
 import {HeroPromoVideo} from './promo-video';
+import {LiveSky} from './motion';
 
 const lessonStills = [
   { src: '/images/teachings/consent.webp', caption: 'Eagerness is not a yes.' },
@@ -22,6 +23,7 @@ const howSteps = [
 ];
 export function Landing({ready=false,retryCatalog}:{ready?:boolean;retryCatalog?:()=>void}){const{catalog,identity,me,loadError}=useAcademy();const learnerHref=identity?(me?.profile?'/dashboard':'/onboarding'):'/signup';return <>
  <section className="hero" aria-label="Welcome to fleshsesh academy">
+  <LiveSky variant="hero"/>
   <img className="hero-image" src="/brand/petals.png" alt="" width={545} height={386} fetchPriority="high"/>
   <div className="hero-vignette" aria-hidden="true"/>
   <div className="hero-content">
