@@ -1,0 +1,159 @@
+[
+  {
+    "name": "home-390",
+    "errors": [],
+    "overflow": 0,
+    "dock": "grid",
+    "main": "none",
+    "dockLabels": [
+      "Home",
+      "Lessons",
+      "Questions",
+      "Prices"
+    ],
+    "navLabels": [
+      "Home",
+      "Lessons",
+      "Questions",
+      "Prices"
+    ],
+    "dockActive": [
+      "Home"
+    ],
+    "navActive": [
+      "Home"
+    ],
+    "here": "",
+    "headerButtons": [],
+    "more": "flex"
+  },
+  {
+    "name": "menu-390",
+    "menu": [
+      "Log in",
+      "Start free",
+      "About",
+      "Try a lesson",
+      "Support",
+      "Privacy"
+    ]
+  },
+  {
+    "name": "home-1280",
+    "errors": [],
+    "overflow": 0,
+    "dock": "none",
+    "main": "flex",
+    "dockLabels": [
+      "Home",
+      "Lessons",
+      "Questions",
+      "Prices"
+    ],
+    "navLabels": [
+      "Home",
+      "Lessons",
+      "Questions",
+      "Prices"
+    ],
+    "dockActive": [
+      "Home"
+    ],
+    "navActive": [
+      "Home"
+    ],
+    "here": "",
+    "headerButtons": [
+      "Log in",
+      "Start freeStart"
+    ],
+    "more": "flex"
+  },
+  {
+    "name": "library-390",
+    "errors": [],
+    "overflow": 0,
+    "dock": "grid",
+    "main": "none",
+    "dockLabels": [
+      "Home",
+      "Lessons",
+      "Questions",
+      "Prices"
+    ],
+    "navLabels": [
+      "Home",
+      "Lessons",
+      "Questions",
+      "Prices"
+    ],
+    "dockActive": [
+      "Lessons"
+    ],
+    "navActive": [
+      "Lessons"
+    ],
+    "here": "You are hereLessons",
+    "headerButtons": [],
+    "more": "flex"
+  },
+  {
+    "name": "library-1280",
+    "errors": [],
+    "overflow": 0,
+    "dock": "none",
+    "main": "flex",
+    "dockLabels": [
+      "Home",
+      "Lessons",
+      "Questions",
+      "Prices"
+    ],
+    "navLabels": [
+      "Home",
+      "Lessons",
+      "Questions",
+      "Prices"
+    ],
+    "dockActive": [
+      "Lessons"
+    ],
+    "navActive": [
+      "Lessons"
+    ],
+    "here": "You are hereLessons",
+    "headerButtons": [
+      "Log in",
+      "Start freeStart"
+    ],
+    "more": "flex"
+  },
+  {
+    "name": "dash-390",
+    "errors": [],
+    "overflow": 0,
+    "dock": "grid",
+    "main": "none",
+    "dockLabels": [
+      "My learning",
+      "Lessons",
+      "Questions",
+      "Account"
+    ],
+    "navLabels": [
+      "My learning",
+      "Lessons",
+      "Questions",
+      "Account"
+    ],
+    "dockActive": [
+      "My learning"
+    ],
+    "navActive": [
+      "My learning"
+    ],
+    "here": "You are hereMy learning",
+    "headerButtons": [],
+    "more": "flex"
+  }
+]
