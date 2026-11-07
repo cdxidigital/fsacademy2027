@@ -50,7 +50,7 @@ export default function Tutor() {
   if(!me?.profile) return <section className="page-section"><PageHeading kicker="YOUR LEARNING TUTORS" title={<>A little space.<br/><em>For your questions.</em></>} description="Set up your adult learner profile to study with the faculty."/><ButtonLink href={me?.user?'/onboarding':'/signup?next=/tutor'}>{me?.user?'Set up my learner profile':'Create my learner profile'}<ArrowUpRight size={17}/></ButtonLink></section>;
 
   return <section className="page-section tutor-page">
-    <PageHeading kicker="THE FACULTY" title={<>Ask the<br/><em>right person.</em></>} description="Nine tutors. Each keeps a specialty, a personality and a voice. Pick one. Your private life never needs to be part of the question."/>
+    <PageHeading kicker="THE FACULTY" title={<>Ask the<br/><em>right person.</em></>} description="Nine tutors. Pick one."/>
     <div className="tutor-personas" role="group" aria-label="Choose your tutor">
       {TUTOR_PERSONAS.map(persona=>{const Icon=ICONS[persona.id];return <button key={persona.id} type="button" className={`tutor-persona ${role===persona.id?'selected':''}`} aria-pressed={role===persona.id} onClick={()=>{setRole(persona.id); if(persona.homeLesson) setTopic({query:requestedLesson, lesson:persona.homeLesson});}}>
         <span className="tutor-persona-icon"><Icon size={23}/></span><span className="tutor-persona-content"><strong>{persona.title}</strong><span className="tutor-persona-role">{persona.shortTitle}</span><span>{persona.specialty}</span><small>{persona.character}</small></span><span className="tutor-persona-selected" aria-hidden="true">{role===persona.id&&<Check size={15}/>}</span>
@@ -205,7 +205,7 @@ function TutorSession({role,lessonId,assessmentId,me,results,onLesson,onAssessme
     <aside className="tutor-settings panel">
       <div className="guide-avatar"><Icon size={25}/></div><h2>{persona.title}</h2><p className="tutor-personality">{persona.shortTitle}</p>
       <span className="mode-badge"><span className="status-dot"/>{demo?'Demo curriculum guide':activeAssessment?'Assessment process only':aiReady?'Ready · course knowledge':'Curriculum guide'}</span>
-      <dl className="tutor-identity"><div><dt>Specialty</dt><dd>{persona.specialty}</dd></div><div><dt>Personality</dt><dd>{persona.personality}</dd></div></dl>
+      <p className="tutor-personality">{persona.specialty}</p>
       <p className="small-text">{persona.voice} A teaching voice, not a clinician.</p>
       {activeAssessment&&<div className="tutor-assessment-notice"><ClipboardCheck size={18}/><p>A marked assessment is open. Every tutor is limited to process guidance until you submit or close it. <Link href={`/assessment/${activeAssessment}`}>Return to assessment.</Link></p></div>}
       {role==='assessment_tutor'?<label className="field">Which submitted assessment?<select value={assessmentId} onChange={event=>onAssessment(event.target.value)}><option value="">Latest attempt / overall progress</option>{results.map(result=><option key={result.assessmentId} value={result.assessmentId}>{ownAssessmentTitle(result.assessmentId)}</option>)}</select></label>:<>

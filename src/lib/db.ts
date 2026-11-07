@@ -171,7 +171,8 @@ async function createPgliteSql(): Promise<Sql> {
     };
     let dataDir: string | undefined;
     if (!process.env.VERCEL) {
-      const candidate = "/workspace/.data/pglite";
+      const configured = process.env.PGLITE_DATA_DIR?.trim();
+      const candidate = configured || "/workspace/.data/pglite";
       try {
         mkdirSync(candidate, { recursive: true });
         dataDir = candidate;

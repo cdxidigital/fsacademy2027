@@ -21,6 +21,7 @@ export function Loading({label='Finding your next chapter…', scene=false}:{lab
  </div>;
 }
 export function ErrorPanel({message,retry}:{message:string;retry?:()=>void}){return <div className="notice error" role="alert"><strong>{retry?"Let’s try that again.":"Before you continue"}</strong><p>{message}</p>{retry&&<button className="button small outline" onClick={retry}>Try again</button>}</div>}
+export function NextStep({message,href,label,title='One step first'}:{message:string;href:string;label:string;title?:string}){return <div className="notice gate" role="status"><Lock size={22} aria-hidden="true"/><div><strong>{title}</strong><p>{message}</p><ButtonLink href={href}>{label}<ArrowRight size={16}/></ButtonLink></div></div>}
 export function Modal({title,children,onClose,closeable=true}:{title:string;children:ReactNode;onClose:()=>void;closeable?:boolean}){
  const ref=useRef<HTMLDivElement>(null);
  useEffect(()=>{const previous=document.activeElement as HTMLElement|null;const old=document.body.style.overflow;document.body.style.overflow='hidden';

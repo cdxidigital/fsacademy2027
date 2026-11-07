@@ -20,13 +20,14 @@ import {
 import { lessonTeaching } from "./teachings";
 import { asCompany, seatsFor, type Company } from "./company";
 import { isTutorRole, TUTOR_PERSONAS, tutorPersona, type TutorRole } from "./tutor-personas";
+import { CHECK_AUD, TUTOR_PACK_CREDITS } from "./offers";
 
 export const POLICY_VERSION = "2026-10-17-v1";
 const DEMO_COOKIE = "fsa_demo";
 const PILOT = true;
 
 export class ApiError extends Error {
-  constructor(public status: number, message: string, public code = "request_failed") {
+  constructor(public status: number, message: string, public code = "request_failed", public extra?: Record<string, unknown>) {
     super(message);
   }
 }
@@ -47,7 +48,7 @@ type Profile = {
   createdAt: string;
   updatedAt: string;
 };
-type Entitlement = { key: string; active: boolean; expiresAt: string | null; sourceId: string };
+type Entitlement = { key: string; active: boolean; expiresAt: string | null; sourceId: string; cancelAtPeriodEnd: boolean };
 
 function json(value: unknown, status = 200, extra?: HeadersInit) {
   const headers = new Headers(extra);
@@ -331,7 +332,7 @@ async function requireProfile(sql: Sql, userId: string) {
 
 async function entitlements(sql: Sql, userId: string) {
   return sql.query<Entitlement>(
-    `select key, active, expires_at as "expiresAt", source_id as "sourceId" from entitlements where user_id = $1`,
+    `select key, active, expires_at as "expiresAt", source_id as "sourceId", cancel_at_period_end as "cancelAtPeriodEnd" from entitlements where user_id = $1`,
     [userId],
   );
 }
@@ -345,14 +346,33 @@ function membership(items: Entitlement[]) {
   return active.some((item) => item.key === "plus") ? "plus" : active.some((item) => item.key === "academy") ? "academy" : "explore";
 }
 
+function currentPlan(items: Entitlement[]) {
+  const active = activeEntitlements(items);
+  return active.find((item) => item.key === "plus" && item.expiresAt) ?? active.find((item) => item.key === "academy" && item.expiresAt) ?? null;
+}
+
 function canAccess(moduleId: string, items: Entitlement[]) {
-  if (PILOT || moduleId === "C01") return true;
+  if (moduleId === "C01") return true;
   return activeEntitlements(items).some((item) => ["academy", "plus", `module:${moduleId}`].includes(item.key));
+}
+
+function assessmentNeedsPayment(assessment: AssessmentRecord) {
+  if (assessment.kind === "lesson_practice" || assessment.kind.endsWith("practice")) return false;
+  if (assessment.moduleId === "C01") return false;
+  return assessment.kind.endsWith("_module") || assessment.kind === "capstone" || assessment.kind === "applied_planning";
+}
+
+function canTakeCheck(assessment: AssessmentRecord, items: Entitlement[]) {
+  if (!assessmentNeedsPayment(assessment)) return true;
+  const keys = new Set(activeEntitlements(items).map((item) => item.key));
+  if (keys.has("academy") || keys.has("plus") || keys.has(`check:${assessment.id}`)) return true;
+  if (assessment.moduleId && keys.has(`module:${assessment.moduleId}`)) return true;
+  return false;
 }
 
 async function requireModule(sql: Sql, userId: string, moduleId: string) {
   if (!canAccess(moduleId, await entitlements(sql, userId))) {
-    throw new ApiError(402, "This module is included with Academy membership or an individual module pass.", "membership_required");
+    throw new ApiError(402, "This chapter opens with Academy, Plus, or a one-time chapter pass.", "membership_required");
   }
 }
 
@@ -415,6 +435,7 @@ async function snapshot(sql: Sql, userId: string) {
     one<{ count: number }>(sql, "select count from tutor_usage where user_id = $1 and bucket = $2", [userId, nowIso().slice(0, 7)]),
   ]);
   const tier = membership(items);
+  const plan = currentPlan(items);
   const demo = isDemoUserId(userId);
   const ready = eligibility({ orientationCompleted: Boolean(profile?.orientationCompletedAt), completedLessonIds: progress.completedLessonIds, passedAssessmentIds: progress.passedAssessmentIds });
   return {
@@ -425,9 +446,9 @@ async function snapshot(sql: Sql, userId: string) {
       tier,
       checkoutAvailable: false,
       hasCustomer: false,
-      subscriptionStatus: null,
-      cancelAtPeriodEnd: false,
-      periodEnd: null,
+      subscriptionStatus: plan ? "active" : null,
+      cancelAtPeriodEnd: Boolean(plan?.cancelAtPeriodEnd),
+      periodEnd: plan?.expiresAt ?? null,
       entitlements: items.map(({ key, expiresAt, active }) => ({ key, expiresAt, active: Boolean(active) })),
     },
     tutor: {
@@ -479,6 +500,12 @@ async function requireAssessment(sql: Sql, userId: string, assessment: Assessmen
   }
   if (required.some((id) => !progress.completedLessonIds.includes(id))) {
     throw new ApiError(403, "Complete the lessons in this module before its assessment.", "prerequisites_required");
+  }
+  if (!isDemoUserId(userId) && !canTakeCheck(assessment, await entitlements(sql, userId))) {
+    throw new ApiError(402, "The lessons are done. This knowledge check is a separate pass.", "payment_required", {
+      offer: { product: `check:${assessment.id}`, label: assessment.title || "Knowledge check", amount: CHECK_AUD },
+      moduleId: assessment.moduleId ?? null,
+    });
   }
   return profile;
 }
@@ -813,6 +840,73 @@ ${sample ? '<div class="stamp">DEMONSTRATION · NOT VALID</div>' : '<p class="ey
 </article><p class="note">Open Print and choose Save as PDF if you want a copy. This page is private.</p></body></html>`;
 }
 
+const PILOT_SOURCE = "pilot-beta";
+
+async function grantPilotKey(sql: Sql, userId: string, key: string) {
+  const stamp = nowIso();
+  await sql.query(
+    `insert into entitlements (user_id, key, source_id, expires_at, active, updated_at)
+     values ($1, $2, $3, null, true, $4)
+     on conflict (user_id, key, source_id) do update set active = true, updated_at = excluded.updated_at`,
+    [userId, key, PILOT_SOURCE, stamp],
+  );
+}
+
+async function openPilotPurchase(sql: Sql, userId: string, body: Record<string, unknown>) {
+  if (isDemoUserId(userId)) throw new ApiError(403, "The demo does not open paid extras.", "demo_limited");
+  const product = textValue(body.product, "Product", 40);
+  if (product === "module") {
+    const moduleId = textValue(body.moduleId, "Module", 12);
+    if (!modules.some((item) => item.id === moduleId)) throw new ApiError(400, "Choose a chapter from the curriculum.", "invalid_input");
+    if (moduleId === "C01") return { granted: true, charged: false, already: true, message: "That chapter is already free. Nothing was charged." };
+    await grantPilotKey(sql, userId, `module:${moduleId}`);
+    return { granted: true, charged: false, message: "This chapter is open on your account. Nothing was charged." };
+  }
+  if (product === "check") {
+    const assessment = getAssessment(textValue(body.assessmentId, "Check", 40));
+    if (!assessmentNeedsPayment(assessment)) return { granted: true, charged: false, already: true, message: "This check is already free. Nothing was charged." };
+    await grantPilotKey(sql, userId, `check:${assessment.id}`);
+    return { granted: true, charged: false, message: "The knowledge check is open on your account. Nothing was charged." };
+  }
+  if (product === "toolkit") {
+    await grantPilotKey(sql, userId, "toolkit");
+    return { granted: true, charged: false, message: "Worksheets are open on your account. Nothing was charged." };
+  }
+  if (product === "tutor_pack") {
+    const prior = await one<{ key: string }>(sql, "select key from entitlements where user_id = $1 and key = 'tutor_pack' and source_id = $2", [userId, PILOT_SOURCE]);
+    if (prior) return { granted: true, charged: false, already: true, message: "A tutor booster is already on this account. Nothing was charged." };
+    await grantPilotKey(sql, userId, "tutor_pack");
+    await sql.query("update profiles set tutor_credits = tutor_credits + $1, updated_at = $2 where user_id = $3", [TUTOR_PACK_CREDITS, nowIso(), userId]);
+    return { granted: true, charged: false, message: "50 tutor replies were added. Nothing was charged." };
+  }
+  const plans: Record<string, { key: "academy" | "plus"; days: number; name: string }> = {
+    academy_monthly: { key: "academy", days: 30, name: "Academy" },
+    academy_yearly: { key: "academy", days: 365, name: "Academy" },
+    plus_monthly: { key: "plus", days: 30, name: "Academy Plus" },
+    plus_yearly: { key: "plus", days: 365, name: "Academy Plus" },
+  };
+  const chosen = plans[product];
+  if (chosen) {
+    const active = activeEntitlements(await entitlements(sql, userId));
+    const plus = active.find((item) => item.key === "plus");
+    const academy = active.find((item) => item.key === "academy");
+    if (chosen.key === "academy" && plus) return { granted: true, charged: false, already: true, message: "Plus already includes Academy. Nothing was charged." };
+    const current = chosen.key === "plus" ? plus : academy;
+    if (current && !current.cancelAtPeriodEnd) return { granted: true, charged: false, already: true, periodEnd: current.expiresAt, message: "This plan is already open on your account. Nothing was charged." };
+    if (current?.cancelAtPeriodEnd) return { granted: true, charged: false, already: true, periodEnd: current.expiresAt, message: "This plan stays open until it ends. Nothing was charged." };
+    const expires = new Date(Date.now() + chosen.days * 24 * 60 * 60 * 1000).toISOString();
+    const stamp = nowIso();
+    await sql.query(
+      `insert into entitlements (user_id, key, source_id, expires_at, active, updated_at, cancel_at_period_end)
+       values ($1, $2, $3, $4, true, $5, false)
+       on conflict (user_id, key, source_id) do update set active = true, expires_at = excluded.expires_at, cancel_at_period_end = false, updated_at = excluded.updated_at`,
+      [userId, chosen.key, PILOT_SOURCE, expires, stamp],
+    );
+    return { granted: true, charged: false, periodEnd: expires, message: `${chosen.name} is open on your account. Nothing was charged.` };
+  }
+  throw new ApiError(503, "Paid checkout is not active in this beta. No payment details are collected, and nothing has been charged.", "checkout_unavailable");
+}
+
 export async function handleAcademyRequest(request: Request): Promise<Response> {
   try {
     const url = new URL(request.url);
@@ -1096,7 +1190,7 @@ export async function handleAcademyRequest(request: Request): Promise<Response> 
       const sql = await db();
       await requireProfile(sql, user.userId);
       const items = await entitlements(sql, user.userId);
-      const toolkitAvailable = PILOT || membership(items) !== "explore" || activeEntitlements(items).some((item) => item.key === "toolkit");
+      const toolkitAvailable = membership(items) !== "explore" || activeEntitlements(items).some((item) => item.key === "toolkit");
       return json({
         toolkitAvailable,
         worksheets: toolkitAvailable ? catalog.worksheets : catalog.worksheets.map(({ id, title }) => ({ id, title, locked: true })),
@@ -1197,16 +1291,45 @@ export async function handleAcademyRequest(request: Request): Promise<Response> 
       return json({ deleted: true, message: "Your Academy learning record has been deleted. Your secure sign-in account is unchanged, so you can return later with an empty profile." });
     }
 
-    if ((path === "/api/billing/checkout" || path === "/api/billing/portal") && method === "POST") {
+    if (path === "/api/billing/cancel" && method === "POST") {
+      await readJson(request, 2000);
+      const user = await requireLearner(request);
+      if (isDemoUserId(user.userId)) throw new ApiError(403, "The demo ends on its own. Nothing was charged.", "demo_limited");
+      const sql = await db();
+      await requireProfile(sql, user.userId);
+      const plans = activeEntitlements(await entitlements(sql, user.userId)).filter((item) => (item.key === "academy" || item.key === "plus") && item.sourceId === PILOT_SOURCE);
+      if (!plans.length) throw new ApiError(400, "There is no plan to cancel.", "no_plan");
+      if (plans.every((item) => item.cancelAtPeriodEnd)) {
+        return json({ cancelled: true, already: true, charged: false, periodEnd: plans[0]?.expiresAt ?? null, message: "Renewal is already off. Nothing was charged." });
+      }
+      await sql.query(
+        "update entitlements set cancel_at_period_end = true, updated_at = $1 where user_id = $2 and source_id = $3 and key in ('academy', 'plus') and active = true",
+        [nowIso(), user.userId, PILOT_SOURCE],
+      );
+      const periodEnd = plans.map((item) => item.expiresAt).filter((value): value is string => Boolean(value)).sort().at(-1) ?? null;
+      return json({ cancelled: true, charged: false, periodEnd, message: "Renewal is off. Access stays until the date on your account. Nothing was charged." });
+    }
+
+    if (path === "/api/billing/portal" && method === "POST") {
       await readJson(request, 2000);
       await requireLearner(request);
       throw new ApiError(503, "Paid checkout is not active in this beta. No payment details are collected, and nothing has been charged.", "checkout_unavailable");
     }
 
+    if (path === "/api/billing/checkout" && method === "POST") {
+      const body = await readJson(request, 2000);
+      const user = await requireLearner(request);
+      const sql = await db();
+      await requireProfile(sql, user.userId);
+      if (!PILOT) throw new ApiError(503, "Paid checkout is not active in this beta. No payment details are collected, and nothing has been charged.", "checkout_unavailable");
+      return json(await openPilotPurchase(sql, user.userId, body));
+    }
+
     if (assessments.length < 1) throw new ApiError(500, "The course library is unavailable.");
     return json({ error: "That Academy route was not found.", code: "not_found" }, 404);
   } catch (error) {
-    if (error instanceof ApiError || error instanceof ContentError) return json({ error: error.message, code: error.code }, error.status);
+    if (error instanceof ApiError) return json({ error: error.message, code: error.code, ...(error.extra ?? {}) }, error.status);
+    if (error instanceof ContentError) return json({ error: error.message, code: error.code }, error.status);
     console.error("Academy request failed", error instanceof Error ? error.name : "UnknownError");
     return json({ error: "This request could not be completed. Please try again.", code: "internal_error" }, 500);
   }

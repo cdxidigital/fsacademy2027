@@ -252,3 +252,216 @@ Node.js v22.23.3
 
   ➜  Local:   http://127.0.0.1:8081/
 2026-10-30T03:35:38.531Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+
+> preview
+> node scripts/with-app-env.mjs vite preview
+
+
+ ╭────────── [Build Info] ─────────────╮
+ │                                     │
+ │  - Build Directory: .vercel/output  │
+ │  - Date: 10/30/2026, 4:20:43 AM     │
+ │  - Nitro Version: 3.0.260610-beta   │
+ │  - Nitro Preset: vercel             │
+ │                                     │
+ ╰─────────────────────────────────────╯
+
+  ➜  Local:   http://127.0.0.1:8081/
+
+> preview
+> node scripts/with-app-env.mjs vite preview
+
+
+ ╭────────── [Build Info] ─────────────╮
+ │                                     │
+ │  - Build Directory: .vercel/output  │
+ │  - Date: 10/30/2026, 4:21:37 AM     │
+ │  - Nitro Version: 3.0.260610-beta   │
+ │  - Nitro Preset: vercel             │
+ │                                     │
+ ╰─────────────────────────────────────╯
+
+  ➜  Local:   http://127.0.0.1:8081/
+2026-10-30T04:21:51.427Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+
+> preview
+> node scripts/with-app-env.mjs vite preview
+
+
+ ╭────────── [Build Info] ─────────────╮
+ │                                     │
+ │  - Build Directory: .vercel/output  │
+ │  - Date: 10/30/2026, 4:56:14 AM     │
+ │  - Nitro Version: 3.0.260610-beta   │
+ │  - Nitro Preset: vercel             │
+ │                                     │
+ ╰─────────────────────────────────────╯
+
+  ➜  Local:   http://127.0.0.1:8081/
+2026-10-30T04:56:25.183Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+
+> preview
+> node scripts/with-app-env.mjs vite preview
+
+
+ ╭────────── [Build Info] ─────────────╮
+ │                                     │
+ │  - Build Directory: .vercel/output  │
+ │  - Date: 10/30/2026, 5:23:18 AM     │
+ │  - Nitro Version: 3.0.260610-beta   │
+ │  - Nitro Preset: vercel             │
+ │                                     │
+ ╰─────────────────────────────────────╯
+
+  ➜  Local:   http://127.0.0.1:8081/
+[db] database bootstrap failed: RuntimeError: Aborted(). Build with -sASSERTIONS for more info.
+    at abort (file:///workspace/.vercel/output/functions/__server.func/_libs/electric-sql__pglite.mjs:9710:12)
+    at __abort_js (file:///workspace/.vercel/output/functions/__server.func/_libs/electric-sql__pglite.mjs:13252:26)
+    at wasm://wasm/0267bb86:wasm-function[13300]:0x698125
+    at wasm://wasm/0267bb86:wasm-function[9913]:0x54d4be
+    at wasm://wasm/0267bb86:wasm-function[1387]:0x103c7b
+    at wasm://wasm/0267bb86:wasm-function[10102]:0x55ccb0
+    at invoke_viiiiii (file:///workspace/.vercel/output/functions/__server.func/_libs/electric-sql__pglite.mjs:14208:25)
+    at wasm://wasm/0267bb86:wasm-function[5822]:0x3e7c17
+    at wasm://wasm/0267bb86:wasm-function[3675]:0x2887d5
+    at Object.callMain (file:///workspace/.vercel/output/functions/__server.func/_libs/electric-sql__pglite.mjs:14444:14)
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+RuntimeError: Aborted(). Build with -sASSERTIONS for more info.
+    at abort (file:///workspace/.vercel/output/functions/__server.func/_libs/electric-sql__pglite.mjs:9710:12)
+    at __abort_js (file:///workspace/.vercel/output/functions/__server.func/_libs/electric-sql__pglite.mjs:13252:26)
+    at wasm://wasm/0267bb86:wasm-function[13300]:0x698125
+    at wasm://wasm/0267bb86:wasm-function[9913]:0x54d4be
+    at wasm://wasm/0267bb86:wasm-function[1387]:0x103c7b
+    at wasm://wasm/0267bb86:wasm-function[10102]:0x55ccb0
+    at invoke_viiiiii (file:///workspace/.vercel/output/functions/__server.func/_libs/electric-sql__pglite.mjs:14208:25)
+    at wasm://wasm/0267bb86:wasm-function[5822]:0x3e7c17
+    at wasm://wasm/0267bb86:wasm-function[3675]:0x2887d5
+    at Object.callMain (file:///workspace/.vercel/output/functions/__server.func/_libs/electric-sql__pglite.mjs:14444:14)
+
+Node.js v22.23.3
+
+> preview
+> node scripts/with-app-env.mjs vite preview
+
+
+ ╭────────── [Build Info] ─────────────╮
+ │                                     │
+ │  - Build Directory: .vercel/output  │
+ │  - Date: 10/30/2026, 5:23:18 AM     │
+ │  - Nitro Version: 3.0.260610-beta   │
+ │  - Nitro Preset: vercel             │
+ │                                     │
+ ╰─────────────────────────────────────╯
+
+  ➜  Local:   http://127.0.0.1:8081/
+[db] database bootstrap failed: RuntimeError: Aborted(). Build with -sASSERTIONS for more info.
+    at abort (file:///workspace/.vercel/output/functions/__server.func/_libs/electric-sql__pglite.mjs:9710:12)
+    at __abort_js (file:///workspace/.vercel/output/functions/__server.func/_libs/electric-sql__pglite.mjs:13252:26)
+    at wasm://wasm/0267bb86:wasm-function[13300]:0x698125
+    at wasm://wasm/0267bb86:wasm-function[9913]:0x54d4be
+    at wasm://wasm/0267bb86:wasm-function[1387]:0x103c7b
+    at wasm://wasm/0267bb86:wasm-function[10102]:0x55ccb0
+    at invoke_viiiiii (file:///workspace/.vercel/output/functions/__server.func/_libs/electric-sql__pglite.mjs:14208:25)
+    at wasm://wasm/0267bb86:wasm-function[5822]:0x3e7c17
+    at wasm://wasm/0267bb86:wasm-function[3675]:0x2887d5
+    at Object.callMain (file:///workspace/.vercel/output/functions/__server.func/_libs/electric-sql__pglite.mjs:14444:14)
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+RuntimeError: Aborted(). Build with -sASSERTIONS for more info.
+    at abort (file:///workspace/.vercel/output/functions/__server.func/_libs/electric-sql__pglite.mjs:9710:12)
+    at __abort_js (file:///workspace/.vercel/output/functions/__server.func/_libs/electric-sql__pglite.mjs:13252:26)
+    at wasm://wasm/0267bb86:wasm-function[13300]:0x698125
+    at wasm://wasm/0267bb86:wasm-function[9913]:0x54d4be
+    at wasm://wasm/0267bb86:wasm-function[1387]:0x103c7b
+    at wasm://wasm/0267bb86:wasm-function[10102]:0x55ccb0
+    at invoke_viiiiii (file:///workspace/.vercel/output/functions/__server.func/_libs/electric-sql__pglite.mjs:14208:25)
+    at wasm://wasm/0267bb86:wasm-function[5822]:0x3e7c17
+    at wasm://wasm/0267bb86:wasm-function[3675]:0x2887d5
+    at Object.callMain (file:///workspace/.vercel/output/functions/__server.func/_libs/electric-sql__pglite.mjs:14444:14)
+
+Node.js v22.23.3
+
+> preview
+> node scripts/with-app-env.mjs vite preview
+
+
+ ╭────────── [Build Info] ─────────────╮
+ │                                     │
+ │  - Build Directory: .vercel/output  │
+ │  - Date: 10/30/2026, 5:24:39 AM     │
+ │  - Nitro Version: 3.0.260610-beta   │
+ │  - Nitro Preset: vercel             │
+ │                                     │
+ ╰─────────────────────────────────────╯
+
+  ➜  Local:   http://127.0.0.1:8081/
+2026-10-30T05:24:45.788Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+
+> preview
+> node scripts/with-app-env.mjs vite preview
+
+
+ ╭────────── [Build Info] ─────────────╮
+ │                                     │
+ │  - Build Directory: .vercel/output  │
+ │  - Date: 10/30/2026, 6:49:28 AM     │
+ │  - Nitro Version: 3.0.260610-beta   │
+ │  - Nitro Preset: vercel             │
+ │                                     │
+ ╰─────────────────────────────────────╯
+
+  ➜  Local:   http://127.0.0.1:8081/
+2026-10-30T06:49:32.146Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+
+> preview
+> node scripts/with-app-env.mjs vite preview
+
+
+ ╭────────── [Build Info] ─────────────╮
+ │                                     │
+ │  - Build Directory: .vercel/output  │
+ │  - Date: 11/7/2026, 12:18:15 AM     │
+ │  - Nitro Version: 3.0.260610-beta   │
+ │  - Nitro Preset: vercel             │
+ │                                     │
+ ╰─────────────────────────────────────╯
+
+  ➜  Local:   http://127.0.0.1:8081/
+2026-11-07T00:18:19.631Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+
+> preview
+> node scripts/with-app-env.mjs vite preview
+
+
+ ╭────────── [Build Info] ─────────────╮
+ │                                     │
+ │  - Build Directory: .vercel/output  │
+ │  - Date: 11/7/2026, 7:36:38 AM      │
+ │  - Nitro Version: 3.0.260610-beta   │
+ │  - Nitro Preset: vercel             │
+ │                                     │
+ ╰─────────────────────────────────────╯
+
+  ➜  Local:   http://127.0.0.1:8081/
+2026-11-07T07:36:54.275Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+
+> preview
+> node scripts/with-app-env.mjs vite preview
+
+
+ ╭────────── [Build Info] ─────────────╮
+ │                                     │
+ │  - Build Directory: .vercel/output  │
+ │  - Date: 11/7/2026, 9:36:59 AM      │
+ │  - Nitro Version: 3.0.260610-beta   │
+ │  - Nitro Preset: vercel             │
+ │                                     │
+ ╰─────────────────────────────────────╯
+
+  ➜  Local:   http://127.0.0.1:8081/
+2026-11-07T09:37:06.953Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.

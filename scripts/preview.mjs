@@ -301,6 +301,7 @@ async function restart() {
     cwd: ROOT,
     detached: true,
     stdio: ["ignore", log, log],
+    env: { ...process.env, PGLITE_DATA_DIR: "/workspace/.data/pglite-preview" },
   });
   child.unref();
   writeFileSync(PID_FILE, `${child.pid}\n`);

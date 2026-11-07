@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "fleshsesh academy — Curiosity. Confidence. Connection.",
+      "hasCanvas": false,
+      "bodyTextLen": 4496,
+      "bodyTextHash": "b4df9cdf8e09d0f64bcbe324d048e5117dfa29058aec8fe687fb40a7b2982dba",
+      "bodyTextPrefix": "Skip to content Home Lessons Questions Prices Quick exit Log in ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/nav/smoke-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "fleshsesh academy — Curiosity. Confidence. Connection.",
+      "hasCanvas": false,
+      "bodyTextLen": 4292,
+      "bodyTextHash": "2b380e7c2789a7fc7a1d7054d059b538d46e89e3010f68a32e2aeeb0f2dcf8df",
+      "bodyTextPrefix": "Skip to content More Home Lessons Questions Prices SEXUALITY · C",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/nav/smoke-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/nav/smoke-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

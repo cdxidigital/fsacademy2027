@@ -5,6 +5,7 @@ import {useEffect, useState, type KeyboardEvent, type ReactNode} from 'react';
 import {ArrowRight, ArrowUpRight, BookOpen, ChevronDown, Download, FileText, HeartHandshake, LifeBuoy, Lock, MessageCircle, Phone, Search, ShieldCheck, Trash2} from 'lucide-react';
 import {ButtonLink, ErrorPanel, Loading, PageHeading, useAcademy} from './ui';
 import {request, type ApiError, type Source, type Worksheet} from '@/lib/academy/types';
+import {TOOLKIT_AUD} from '@/lib/academy/offers';
 
 type ResourceWorksheet = Pick<Worksheet, 'id' | 'title'> & Partial<Pick<Worksheet, 'instructions' | 'prompts'>> & {locked?: boolean};
 type GlossaryEntry = {id: string; term: string; definition: string};
@@ -53,7 +54,7 @@ function downloadBlankWorksheet(worksheet: ResourceWorksheet) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function WorksheetCard({worksheet, available, unlockHref, unlockLabel}: {worksheet: ResourceWorksheet; available: boolean; unlockHref: string; unlockLabel: string}) {
+function WorksheetCard({worksheet, available, unlockHref, unlockLabel, unlockAction}: {worksheet: ResourceWorksheet; available: boolean; unlockHref: string; unlockLabel: string; unlockAction?: () => void}) {
   const [notes, setNotes] = useState('');
   const {toast} = useAcademy();
   const canOpen = available && !worksheet.locked && Array.isArray(worksheet.prompts) && typeof worksheet.instructions === 'string';
@@ -62,7 +63,7 @@ function WorksheetCard({worksheet, available, unlockHref, unlockLabel}: {workshe
       <span className="eyebrow">{worksheet.id} · PRIVATE WORKSHEET</span>
       <h3>{worksheet.title}</h3>
       <p>A guided exercise you can complete with a fictional example.</p>
-      <ButtonLink href={unlockHref} variant="outline" className="small"><Lock size={15} aria-hidden="true"/>{unlockLabel}</ButtonLink>
+      {unlockAction ? <button type="button" className="button small outline" onClick={unlockAction}><Lock size={15} aria-hidden="true"/>{unlockLabel}</button> : <ButtonLink href={unlockHref} variant="outline" className="small"><Lock size={15} aria-hidden="true"/>{unlockLabel}</ButtonLink>}
     </article>;
   }
   return <details className="resource-card panel worksheet-card">
@@ -88,7 +89,7 @@ function WorksheetCard({worksheet, available, unlockHref, unlockLabel}: {workshe
 }
 
 export function Resources() {
-  const {catalog, me, identity, loading: academyLoading, loadError, refresh} = useAcademy();
+  const {catalog, me, identity, loading: academyLoading, loadError, refresh, checkout} = useAcademy();
   const [tab, setTab] = useState<ResourceTab>('worksheets');
   const [query, setQuery] = useState('');
   const [data, setData] = useState<ResourceResponse | null>(null);
@@ -142,7 +143,8 @@ export function Resources() {
   const sources = (data?.sources || catalog?.sources || []).filter(item => `${item.title} ${item.publisher || ''} ${item.id}`.toLocaleLowerCase('en-AU').includes(search));
   const count = tab === 'worksheets' ? worksheets.length : tab === 'glossary' ? glossary.length : sources.length;
   const unlockHref = !learnerKey || accessIssue === 'signin' ? '/signup' : !hasProfile || accessIssue === 'welcome' ? '/onboarding' : '/pricing';
-  const unlockLabel = !learnerKey || accessIssue === 'signin' ? 'Create a learner profile' : !hasProfile || accessIssue === 'welcome' ? 'Complete your welcome' : 'Explore toolkit access';
+  const canBuy = Boolean(hasProfile && !accessIssue);
+  const unlockLabel = !learnerKey || accessIssue === 'signin' ? 'Create a learner profile' : !hasProfile || accessIssue === 'welcome' ? 'Complete your welcome' : `Worksheets · A$${TOOLKIT_AUD}`;
 
   return <section className="page-section resources-page">
     <PageHeading kicker="A LITTLE CLARITY, TO KEEP" title={<>Useful tools.<br/><em>Your own way.</em></>} description="Make space for a thought, find the right word, or follow an idea back to its source." action={<ButtonLink href="/support" variant="outline"><LifeBuoy size={17} aria-hidden="true"/>Find support</ButtonLink>}/>
@@ -159,8 +161,8 @@ export function Resources() {
       {academyLoading && !catalog ? <Loading label="Opening your resource library…"/> : <>
         {tab === 'worksheets' && <>
           {loading && <Loading label="Checking your toolkit access…"/>}
-          {!loading && !data?.toolkitAvailable && <div className="notice"><FileText size={19} aria-hidden="true"/><p>{!learnerKey || accessIssue === 'signin' ? 'Create a learner profile to explore the toolkit. The glossary, source register and support directory are available here without signing in.' : !hasProfile || accessIssue === 'welcome' ? 'Complete your learner welcome to check toolkit access. Definitions and source links are open below.' : 'Worksheets are included with eligible membership or the toolkit. Definitions, source links and urgent support remain open.'}</p></div>}
-          <div className="resource-grid">{worksheets.map(worksheet => <WorksheetCard key={`${learnerKey}-${worksheet.id}`} worksheet={worksheet} available={Boolean(data?.toolkitAvailable)} unlockHref={unlockHref} unlockLabel={unlockLabel}/>)}</div>
+          {!loading && !data?.toolkitAvailable && <div className="notice"><FileText size={19} aria-hidden="true"/><p>{!learnerKey || accessIssue === 'signin' ? 'Create a learner profile to explore the toolkit. The glossary, source register and support directory are available here without signing in.' : !hasProfile || accessIssue === 'welcome' ? 'Complete your learner welcome to check toolkit access. Definitions and source links are open below.' : 'Worksheets are a separate pass. Definitions and sources stay open.'}</p></div>}
+          <div className="resource-grid">{worksheets.map(worksheet => <WorksheetCard key={`${learnerKey}-${worksheet.id}`} worksheet={worksheet} available={Boolean(data?.toolkitAvailable)} unlockHref={unlockHref} unlockLabel={unlockLabel} unlockAction={canBuy ? () => checkout('toolkit', 'Worksheets', TOOLKIT_AUD) : undefined}/>)}</div>
         </>}
         {tab === 'glossary' && <dl className="resource-grid glossary-grid">{glossary.map(entry => <div className="resource-card panel" key={entry.id}><dt className="glossary-term"><strong>{entry.term}</strong></dt><dd>{entry.definition}</dd></div>)}</dl>}
         {tab === 'sources' && <>
@@ -195,7 +197,7 @@ export function Support() {
     <div className="panel prose support-academy">
       <span className="eyebrow">USING YOUR ACADEMY</span><h2>Make learning comfortable.</h2>
       <details><summary>I need to take a break.</summary><p>Pause whenever you choose. Saved lesson progress stays in your account. Private scratchpad notes are unsaved, so clear them before leaving a shared device. Quick exit changes the page; it does not erase browser history or downloads.</p></details>
-      <details><summary>I have a billing or account question.</summary><p>Open your account to review your profile, export your learning record or manage a connected subscription. {demo?'Demo mode cannot access your real billing or account records. Leave the demo to manage your own account.':live?'A connected membership can be managed through the secure billing portal.':'Payment collection is disabled during the beta.'} For an unresolved issue, contact your beta organiser; this preview does not offer a staffed live support inbox.</p><ButtonLink href="/account" variant="outline">Open my account<ArrowRight size={16} aria-hidden="true"/></ButtonLink></details>
+      <details><summary>I have a billing or account question.</summary><p>Open your account to review your profile, export your learning record or manage a connected subscription. {demo?'Demo mode cannot access your real billing or account records. Leave the demo to manage your own account.':live?'A connected membership can be managed through the secure billing portal.':'Plans and passes open from Prices. No card is collected.'} For an unresolved issue, contact your beta organiser; this preview does not offer a staffed live support inbox.</p><ButtonLink href="/account" variant="outline">Open my account<ArrowRight size={16} aria-hidden="true"/></ButtonLink></details>
       <details><summary>A lesson or question does not feel right.</summary><p>You can stop, revisit its source and leave the assessment. No personal disclosure is needed to complete the course. If you raise a concern with your beta organiser, the lesson or question ID and a brief description are enough; do not send intimate images or private histories.</p><ButtonLink href="/resources" variant="outline">Browse learning resources<BookOpen size={16} aria-hidden="true"/></ButtonLink></details>
       <p className="small-text muted">The Academy is an education service. It does not monitor emergencies or provide individual diagnosis, therapy or legal decisions. Service details above were checked on 17 October 2026; use each provider’s site for current information.</p>
     </div>
