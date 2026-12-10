@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "fleshsesh academy — Curiosity. Confidence. Connection.",
+      "hasCanvas": false,
+      "bodyTextLen": 897,
+      "bodyTextHash": "f7288fe13d75e600a97ee1ed237d9162de6b8973ab24948892d99b4d7537acc4",
+      "bodyTextPrefix": "Skip to content Home Lessons Questions Prices Log in Start free ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/beta2-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "fleshsesh academy — Curiosity. Confidence. Connection.",
+      "hasCanvas": false,
+      "bodyTextLen": 875,
+      "bodyTextHash": "25dfb0972dbbfd532fa5ccd1823676722d3757171855de50aa4d9b6ed9b8b7d2",
+      "bodyTextPrefix": "Skip to content Log in More Home Lessons Questions Prices 18+ Cu",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/beta2-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/beta2-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

@@ -5,7 +5,7 @@ import { withPreviewPrefix } from "@/lib/preview-path-prefix";
 import AcademyApp from "./app";
 import { Loading } from "./ui";
 
-const PAGES = new Set(["library", "pricing", "about", "login", "signup", "privacy", "terms", "support", "demo", "resources", "dashboard", "onboarding", "tutor", "progress", "account", "business", "together"]);
+const PAGES = new Set(["library", "pricing", "about", "login", "signup", "privacy", "terms", "support", "demo", "resources", "dashboard", "onboarding", "tutor", "progress", "account", "business", "together", "sign-out"]);
 const DETAILS = new Set(["learn", "courses", "assessment"]);
 const ALIASES = new Set(["sign-in", "signin-with-chatgpt", "sign-up", "signup-alias"]);
 

@@ -29,6 +29,39 @@ function countValue(value:unknown) {const parsed=Number(value);return Number.isF
 function internalLink(url:string) {return /^\/(learn|assessment)\/[A-Za-z0-9-]+$/.test(url)||['/progress','/support','/privacy'].includes(url);}
 function ownResults(value:unknown):OwnResult[] {return Array.isArray(value)?value.filter((item):item is OwnResult=>Boolean(item)&&typeof item==='object'&&typeof item.assessmentId==='string'):[];}
 
+function GuestQuestions() {
+  const {identity, me} = useAcademy();
+  const href = me?.user ? '/onboarding' : '/signup?next=/tutor';
+  const label = me?.user ? 'Finish your learner profile' : 'Join the beta';
+  return <section className="page-section questions-page">
+    <PageHeading kicker="QUESTIONS" title={<>Ask from the lesson.<br/><em>Not from your life.</em></>} description="Nine tutors answer from the written course. They will not ask for a sexual history, and a fictional example is enough. Live replies open once you have a pre-launch beta account."/>
+    <div className="question-grid">
+      {TUTOR_PERSONAS.map(persona => {
+        const Icon = ICONS[persona.id];
+        const sample = persona.prompts[0]?.text;
+        return <article key={persona.id} className="question-card panel">
+          <span className="question-icon"><Icon size={20} aria-hidden="true"/></span>
+          <h2>{persona.shortTitle}</h2>
+          <p>{persona.specialty}</p>
+          {sample && <p className="question-sample">“{sample}”</p>}
+        </article>;
+      })}
+    </div>
+    <div className="questions-join panel">
+      <div>
+        <span className="eyebrow">PRE-LAUNCH BETA</span>
+        <h2>A beta account is how you ask.</h2>
+        <p>No subscription and no card. The account saves your place, and the feedback box is there if a page is unclear.</p>
+      </div>
+      <div className="questions-join-actions">
+        <ButtonLink href={href}>{label}<ArrowUpRight size={17}/></ButtonLink>
+        {!identity && <Link className="text-link" href="/login?next=/tutor">Log in</Link>}
+      </div>
+    </div>
+    <p className="small-text">Tutors teach. They do not diagnose, treat, or replace urgent help. <Link href="/support">Find support.</Link></p>
+  </section>;
+}
+
 export default function Tutor() {
   const {catalog,me,loading,loadError,refresh}=useAcademy();
   const requestedLesson=useSearchParams().get('lesson');
@@ -46,8 +79,8 @@ export default function Tutor() {
   const conversationKey=[identityKey,demoKey,role,role==='assessment_tutor'?assessmentId:lessonId].join(':');
 
   if(loading) return <Loading label="Opening your tutors…"/>;
+  if(!me?.profile) return <GuestQuestions/>;
   if(loadError||!catalog) return <section className="page-section"><ErrorPanel message={loadError||'The course could not load.'} retry={()=>{void refresh();}}/><ButtonLink href="/library">Back to the course library<ArrowUpRight size={17}/></ButtonLink></section>;
-  if(!me?.profile) return <section className="page-section"><PageHeading kicker="YOUR LEARNING TUTORS" title={<>A little space.<br/><em>For your questions.</em></>} description="Set up your adult learner profile to study with the faculty."/><ButtonLink href={me?.user?'/onboarding':'/signup?next=/tutor'}>{me?.user?'Set up my learner profile':'Create my learner profile'}<ArrowUpRight size={17}/></ButtonLink></section>;
 
   return <section className="page-section tutor-page">
     <PageHeading kicker="THE FACULTY" title={<>Ask the<br/><em>right person.</em></>} description="Nine tutors. Pick one."/>

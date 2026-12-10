@@ -1,5 +1,5 @@
 import { o as __toESM } from "../_runtime.mjs";
-import { J as require_react } from "./@tanstack/react-router+[...].mjs";
+import { q as require_react } from "./@tanstack/react-router+[...].mjs";
 //#region node_modules/lucide-react/dist/esm/shared/src/utils.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 /**
@@ -485,46 +485,6 @@ var House = createLucideIcon("house", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var LayoutDashboard = createLucideIcon("layout-dashboard", [
-	["rect", {
-		width: "7",
-		height: "9",
-		x: "3",
-		y: "3",
-		rx: "1",
-		key: "10lvy0"
-	}],
-	["rect", {
-		width: "7",
-		height: "5",
-		x: "14",
-		y: "3",
-		rx: "1",
-		key: "16une8"
-	}],
-	["rect", {
-		width: "7",
-		height: "9",
-		x: "14",
-		y: "12",
-		rx: "1",
-		key: "1hutg5"
-	}],
-	["rect", {
-		width: "7",
-		height: "5",
-		x: "3",
-		y: "16",
-		rx: "1",
-		key: "ldoo1y"
-	}]
-]);
-/**
-* @license lucide-react v0.510.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var LifeBuoy = createLucideIcon("life-buoy", [
 	["circle", {
 		cx: "12",
@@ -626,6 +586,26 @@ var MessageCircle = createLucideIcon("message-circle", [["path", {
 	d: "M7.9 20A9 9 0 1 0 4 16.1L2 22Z",
 	key: "vv11sd"
 }]]);
+/**
+* @license lucide-react v0.510.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var MessageSquarePlus = createLucideIcon("message-square-plus", [
+	["path", {
+		d: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",
+		key: "1lielz"
+	}],
+	["path", {
+		d: "M12 7v6",
+		key: "lw1j43"
+	}],
+	["path", {
+		d: "M9 10h6",
+		key: "9gxzsh"
+	}]
+]);
 /**
 * @license lucide-react v0.510.0 - ISC
 *
@@ -880,21 +860,6 @@ var Trophy = createLucideIcon("trophy", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var UserRound = createLucideIcon("user-round", [["circle", {
-	cx: "12",
-	cy: "8",
-	r: "5",
-	key: "1hypcn"
-}], ["path", {
-	d: "M20 21a8 8 0 0 0-16 0",
-	key: "rfgkzh"
-}]]);
-/**
-* @license lucide-react v0.510.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var Users = createLucideIcon("users", [
 	["path", {
 		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
@@ -929,4 +894,4 @@ var X = createLucideIcon("x", [["path", {
 	key: "d8bk6v"
 }]]);
 //#endregion
-export { Eye as A, ChevronDown as B, Heart as C, GraduationCap as D, Headphones as E, Compass as F, Accessibility as G, BookOpen as H, Clock as I, ClipboardCheck as L, ExternalLink as M, Download as N, Flag as O, CreditCard as P, CircleCheckBig as R, House as S, HeartHandshake as T, ArrowUpRight as U, Check as V, ArrowRight as W, Menu as _, TriangleAlert as a, LifeBuoy as b, Sparkles as c, RotateCcw as d, Play as f, MessageCircle as g, Pause as h, Trophy as i, EyeOff as j, FileText as k, ShieldCheck as l, PersonStanding as m, Users as n, Trash2 as o, Phone as p, UserRound as r, Target as s, X as t, Search as u, LogOut as v, HeartPulse as w, LayoutDashboard as x, Lock as y, ChevronRight as z };
+export { EyeOff as A, Check as B, HeartPulse as C, Flag as D, GraduationCap as E, Clock as F, ArrowUpRight as H, ClipboardCheck as I, CircleCheckBig as L, Download as M, CreditCard as N, FileText as O, Compass as P, ChevronRight as R, Heart as S, Headphones as T, ArrowRight as U, BookOpen as V, Accessibility as W, Menu as _, Trash2 as a, LifeBuoy as b, ShieldCheck as c, Play as d, Phone as f, MessageCircle as g, MessageSquarePlus as h, TriangleAlert as i, ExternalLink as j, Eye as k, Search as l, Pause as m, Users as n, Target as o, PersonStanding as p, Trophy as r, Sparkles as s, X as t, RotateCcw as u, LogOut as v, HeartHandshake as w, House as x, Lock as y, ChevronDown as z };

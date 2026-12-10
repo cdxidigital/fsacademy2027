@@ -195,7 +195,7 @@ export function SecureAccountForm({ mode }: { mode: "login" | "signup" }) {
       )}
       <button className="button primary full" type="submit" disabled={busy}>
         <ShieldCheck size={18} />
-        {busy ? (mode === "signup" ? "Creating your account…" : "Signing you in…") : mode === "login" ? "Sign in" : "Create my free account"}
+        {busy ? (mode === "signup" ? "Creating your account…" : "Signing you in…") : mode === "login" ? "Sign in" : "Create my beta account"}
         <ArrowRight size={17} />
       </button>
       <div className="auth-divider" />
@@ -229,8 +229,7 @@ export function AcademySignOut() {
         onClick={() => {
           setBusy(true);
           setError("");
-          void signOut()
-            .then(() => { window.location.assign(withPreviewPrefix("/")); })
+          void signOut("/login")
             .catch(() => { setBusy(false); setError("Sign-out didn’t finish. Please try again."); });
         }}
       >
@@ -239,5 +238,29 @@ export function AcademySignOut() {
       </button>
       {error && <p className="small-text" role="alert">{error}</p>}
     </div>
+  );
+}
+
+export function LeaveSession({ signedIn }: { signedIn: boolean }) {
+  if (!signedIn) {
+    return (
+      <section className="page-section">
+        <span className="eyebrow">YOUR ACCOUNT</span>
+        <h1>You’re not signed in.</h1>
+        <p>Sign in to return to your lessons. Nothing was removed.</p>
+        <Link href="/login" className="button primary">Log in<ArrowRight size={16} /></Link>
+      </section>
+    );
+  }
+  return (
+    <section className="page-section">
+      <span className="eyebrow">YOUR ACCOUNT</span>
+      <h1>Leave this session?</h1>
+      <p>Signing out keeps your lessons and progress. You can sign in again whenever you like.</p>
+      <div className="secure-providers">
+        <AcademySignOut />
+        <Link href="/" className="button outline">Stay in the Academy</Link>
+      </div>
+    </section>
   );
 }

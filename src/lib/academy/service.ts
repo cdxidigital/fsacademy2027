@@ -20,7 +20,7 @@ import {
 import { lessonTeaching } from "./teachings";
 import { asCompany, seatsFor, type Company } from "./company";
 import { isTutorRole, TUTOR_PERSONAS, tutorPersona, type TutorRole } from "./tutor-personas";
-import { CHECK_AUD, TUTOR_PACK_CREDITS } from "./offers";
+import { CHECK_AUD } from "./offers";
 
 export const POLICY_VERSION = "2026-10-17-v1";
 const DEMO_COOKIE = "fsa_demo";
@@ -133,6 +133,21 @@ async function readJson(request: Request, maxBytes = 16000) {
   }
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new ApiError(400, "The request must be a JSON object.", "invalid_json");
   return parsed as Record<string, unknown>;
+}
+
+const VISIT_ROOTS = new Set(["library", "courses", "learn", "assessment", "tutor", "pricing", "dashboard", "onboarding", "progress", "account", "resources", "business", "together", "about", "support", "privacy", "terms", "demo", "login", "signup", "sign-out"]);
+
+function visitPath(value: unknown) {
+  const raw = textValue(value, "Page", 120);
+  if (!raw.startsWith("/") || raw.startsWith("//") || raw.includes("\\") || raw.includes("..") || /[\s?#]/.test(raw)) {
+    throw new ApiError(400, "That page could not be recorded.", "invalid_input");
+  }
+  const parts = raw.split("/").filter(Boolean);
+  if (parts.length > 2) throw new ApiError(400, "That page could not be recorded.", "invalid_input");
+  if (parts.length === 0) return "/";
+  if (!VISIT_ROOTS.has(parts[0])) throw new ApiError(400, "That page could not be recorded.", "invalid_input");
+  if (parts[1] && !/^[A-Za-z0-9:_-]{1,48}$/.test(parts[1])) throw new ApiError(400, "That page could not be recorded.", "invalid_input");
+  return `/${parts.join("/")}`;
 }
 
 function textValue(value: unknown, name: string, max = 100) {
@@ -842,69 +857,8 @@ ${sample ? '<div class="stamp">DEMONSTRATION · NOT VALID</div>' : '<p class="ey
 
 const PILOT_SOURCE = "pilot-beta";
 
-async function grantPilotKey(sql: Sql, userId: string, key: string) {
-  const stamp = nowIso();
-  await sql.query(
-    `insert into entitlements (user_id, key, source_id, expires_at, active, updated_at)
-     values ($1, $2, $3, null, true, $4)
-     on conflict (user_id, key, source_id) do update set active = true, updated_at = excluded.updated_at`,
-    [userId, key, PILOT_SOURCE, stamp],
-  );
-}
-
-async function openPilotPurchase(sql: Sql, userId: string, body: Record<string, unknown>) {
-  if (isDemoUserId(userId)) throw new ApiError(403, "The demo does not open paid extras.", "demo_limited");
-  const product = textValue(body.product, "Product", 40);
-  if (product === "module") {
-    const moduleId = textValue(body.moduleId, "Module", 12);
-    if (!modules.some((item) => item.id === moduleId)) throw new ApiError(400, "Choose a chapter from the curriculum.", "invalid_input");
-    if (moduleId === "C01") return { granted: true, charged: false, already: true, message: "That chapter is already free. Nothing was charged." };
-    await grantPilotKey(sql, userId, `module:${moduleId}`);
-    return { granted: true, charged: false, message: "This chapter is open on your account. Nothing was charged." };
-  }
-  if (product === "check") {
-    const assessment = getAssessment(textValue(body.assessmentId, "Check", 40));
-    if (!assessmentNeedsPayment(assessment)) return { granted: true, charged: false, already: true, message: "This check is already free. Nothing was charged." };
-    await grantPilotKey(sql, userId, `check:${assessment.id}`);
-    return { granted: true, charged: false, message: "The knowledge check is open on your account. Nothing was charged." };
-  }
-  if (product === "toolkit") {
-    await grantPilotKey(sql, userId, "toolkit");
-    return { granted: true, charged: false, message: "Worksheets are open on your account. Nothing was charged." };
-  }
-  if (product === "tutor_pack") {
-    const prior = await one<{ key: string }>(sql, "select key from entitlements where user_id = $1 and key = 'tutor_pack' and source_id = $2", [userId, PILOT_SOURCE]);
-    if (prior) return { granted: true, charged: false, already: true, message: "A tutor booster is already on this account. Nothing was charged." };
-    await grantPilotKey(sql, userId, "tutor_pack");
-    await sql.query("update profiles set tutor_credits = tutor_credits + $1, updated_at = $2 where user_id = $3", [TUTOR_PACK_CREDITS, nowIso(), userId]);
-    return { granted: true, charged: false, message: "50 tutor replies were added. Nothing was charged." };
-  }
-  const plans: Record<string, { key: "academy" | "plus"; days: number; name: string }> = {
-    academy_monthly: { key: "academy", days: 30, name: "Academy" },
-    academy_yearly: { key: "academy", days: 365, name: "Academy" },
-    plus_monthly: { key: "plus", days: 30, name: "Academy Plus" },
-    plus_yearly: { key: "plus", days: 365, name: "Academy Plus" },
-  };
-  const chosen = plans[product];
-  if (chosen) {
-    const active = activeEntitlements(await entitlements(sql, userId));
-    const plus = active.find((item) => item.key === "plus");
-    const academy = active.find((item) => item.key === "academy");
-    if (chosen.key === "academy" && plus) return { granted: true, charged: false, already: true, message: "Plus already includes Academy. Nothing was charged." };
-    const current = chosen.key === "plus" ? plus : academy;
-    if (current && !current.cancelAtPeriodEnd) return { granted: true, charged: false, already: true, periodEnd: current.expiresAt, message: "This plan is already open on your account. Nothing was charged." };
-    if (current?.cancelAtPeriodEnd) return { granted: true, charged: false, already: true, periodEnd: current.expiresAt, message: "This plan stays open until it ends. Nothing was charged." };
-    const expires = new Date(Date.now() + chosen.days * 24 * 60 * 60 * 1000).toISOString();
-    const stamp = nowIso();
-    await sql.query(
-      `insert into entitlements (user_id, key, source_id, expires_at, active, updated_at, cancel_at_period_end)
-       values ($1, $2, $3, $4, true, $5, false)
-       on conflict (user_id, key, source_id) do update set active = true, expires_at = excluded.expires_at, cancel_at_period_end = false, updated_at = excluded.updated_at`,
-      [userId, chosen.key, PILOT_SOURCE, expires, stamp],
-    );
-    return { granted: true, charged: false, periodEnd: expires, message: `${chosen.name} is open on your account. Nothing was charged.` };
-  }
-  throw new ApiError(503, "Paid checkout is not active in this beta. No payment details are collected, and nothing has been charged.", "checkout_unavailable");
+async function openPilotPurchase(_sql: Sql, _userId: string, _body: Record<string, unknown>) {
+  throw new ApiError(503, "Subscriptions and paid passes are not open in this pre-launch beta. Nothing was charged.", "checkout_unavailable");
 }
 
 export async function handleAcademyRequest(request: Request): Promise<Response> {
@@ -1268,12 +1222,14 @@ export async function handleAcademyRequest(request: Request): Promise<Response> 
       assertReal(user);
       const sql = await db();
       await requireProfile(sql, user.userId);
-      const [record, attempts, usage] = await Promise.all([
+      const [record, attempts, usage, visits, visitSummary] = await Promise.all([
         snapshot(sql, user.userId),
         sql.query("select assessment_id as \"assessmentId\", score, total, passed, critical_passed as \"criticalPassed\", created_at as \"createdAt\" from assessment_attempts where user_id = $1 order by created_at", [user.userId]),
         sql.query("select bucket, count from tutor_usage where user_id = $1", [user.userId]),
+        sql.query("select path, created_at as \"createdAt\" from visit_log where user_id = $1 order by created_at desc limit 200", [user.userId]),
+        one<{ total: string; firstAt: string | null; lastAt: string | null; days: string }>(sql, "select count(*)::text as total, min(created_at) as \"firstAt\", max(created_at) as \"lastAt\", count(distinct created_at::date)::text as days from visit_log where user_id = $1", [user.userId]),
       ]);
-      return json({ exportedAt: nowIso(), user: { userId: user.userId, email: user.email, displayName: user.displayName }, ...record, assessmentAttempts: attempts, tutorUsage: usage, privacyNote: "Passwords, payment cards and tutor message text are not part of this learning record." });
+      return json({ exportedAt: nowIso(), user: { userId: user.userId, email: user.email, displayName: user.displayName }, ...record, assessmentAttempts: attempts, tutorUsage: usage, visits, visitSummary: { total: Number(visitSummary?.total ?? 0), days: Number(visitSummary?.days ?? 0), firstAt: visitSummary?.firstAt ?? null, lastAt: visitSummary?.lastAt ?? null }, privacyNote: "Passwords, payment cards, tutor message text and the words you type are not part of this learning record. Visit notes are the signed-in page and the time only." });
     }
     if (path === "/api/account/delete" && method === "POST") {
       const body = await readJson(request, 2000);
@@ -1284,11 +1240,55 @@ export async function handleAcademyRequest(request: Request): Promise<Response> 
       const demos = await sql.query<{ demoUserId: string }>("select demo_user_id as \"demoUserId\" from demo_sessions where owner_user_id = $1", [user.userId]);
       for (const row of demos) {
         await leaveCircle(sql, row.demoUserId);
+        await sql.query("delete from visit_log where user_id = $1", [row.demoUserId]);
         await sql.query("delete from profiles where user_id = $1", [row.demoUserId]);
       }
       await leaveCircle(sql, user.userId);
+      await sql.query("delete from visit_log where user_id = $1", [user.userId]);
       await sql.query("delete from profiles where user_id = $1", [user.userId]);
       return json({ deleted: true, message: "Your Academy learning record has been deleted. Your secure sign-in account is unchanged, so you can return later with an empty profile." });
+    }
+
+    if (path === "/api/visits" && method === "POST") {
+      const body = await readJson(request, 1000);
+      const page = visitPath(body.path);
+      const account = await sessionAccount(request);
+      if (!account) throw new ApiError(401, "Sign in to continue.", "authentication_required");
+      if (isDemoUserId(account.userId)) return json({ recorded: false });
+      const sql = await db();
+      const recent = await one<{ total: string }>(sql, "select count(*)::text as total from visit_log where user_id = $1 and created_at > now() - interval '1 hour'", [account.userId]);
+      if (Number(recent?.total ?? 0) >= 40) throw new ApiError(429, "Visit notes are paused for a little while.", "rate_limited");
+      const duplicate = await one<{ id: string }>(sql, "select id from visit_log where user_id = $1 and path = $2 and created_at > now() - interval '30 minutes' limit 1", [account.userId, page]);
+      if (duplicate) return json({ recorded: false });
+      await sql.query("insert into visit_log (id, user_id, path, created_at) values ($1, $2, $3, now())", [crypto.randomUUID(), account.userId, page]);
+      return json({ recorded: true });
+    }
+
+    if (path === "/api/feedback" && method === "POST") {
+      const body = await readJson(request, 8000);
+      const page = textValue(body.page, "Page", 180);
+      if (!page.startsWith("/") || page.startsWith("//") || page.includes("\\") || /[\s?#]/.test(page)) {
+        throw new ApiError(400, "That page could not be recorded.", "invalid_input");
+      }
+      const kind = textValue(body.kind, "Kind", 20);
+      if (kind !== "issue" && kind !== "recommendation") throw new ApiError(400, "Choose an issue or a recommendation.", "invalid_input");
+      const comment = textValue(body.comment, "Comment", 2000);
+      if (comment.length < 8) throw new ApiError(400, "Add a few words so we can act on it.", "invalid_input");
+      const account = await sessionAccount(request);
+      const sql = await db();
+      if (account) {
+        const recent = await one<{ total: string }>(
+          sql,
+          "select count(*)::text as total from beta_feedback where user_id = $1 and created_at > now() - interval '1 hour'",
+          [account.userId],
+        );
+        if (Number(recent?.total ?? 0) >= 20) throw new ApiError(429, "That’s enough notes for this hour. Thank you.", "rate_limited");
+      }
+      await sql.query(
+        "insert into beta_feedback (id, user_id, page, kind, comment, created_at) values ($1, $2, $3, $4, $5, $6)",
+        [crypto.randomUUID(), account?.userId ?? null, page, kind, comment, nowIso()],
+      );
+      return json({ received: true });
     }
 
     if (path === "/api/billing/cancel" && method === "POST") {
