@@ -1,0 +1,74 @@
+/* Fluid frame. Loaded last. Keeps the Discovery Club look while the page
+   reflows from a 320px phone through a tablet to a wide desktop, and respects
+   the notch and home indicator when the Academy is installed. */
+
+.academy {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+.academy .site-header {
+  padding-top: var(--safe-top);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+.academy .site-footer { padding-bottom: calc(28px + var(--safe-bottom)); }
+.academy .feedback-dock { left: max(16px, var(--safe-left)); }
+.academy :is(.page-heading h1, .section-heading h2, .reading-surface h1, .discovery-front h1, .discovery-title h2, .onboarding-form h1, .auth-card h1) {
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.academy :is(.reading-layout, .reading-surface, .assessment-form, .question-card, .dashboard-grid, .onboarding-form, .auth-card) {
+  min-width: 0;
+}
+
+@media (min-width: 861px) and (max-width: 1120px) {
+  .academy .main-nav > a { padding-inline: 7px; font-size: 14px; }
+  .academy .header-actions > .button { padding-inline: 12px; font-size: 14px; }
+  .academy .site-header .brand-discovery { width: 118px; }
+}
+
+@media (max-width: 860px) {
+  .academy .header-actions .quick-exit,
+  .academy .site-header .motion-toggle,
+  .academy .site-header .more-button {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+  .academy .feedback-dock {
+    right: max(12px, var(--safe-right));
+    bottom: calc(74px + var(--safe-bottom));
+  }
+  .academy .dock { padding-bottom: var(--safe-bottom); }
+}
+
+@media (max-width: 420px) {
+  .academy .header-inner { flex-wrap: wrap; row-gap: 2px; padding-bottom: 8px; }
+  .academy .header-actions { flex: 1 0 100%; justify-content: flex-end; }
+  .academy .discovery-front { padding-inline: 16px; }
+  .academy .discovery-mode-tabs { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 861px) and (max-width: 1100px) {
+  .academy .about-steps,
+  .academy .question-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .academy .about-concept { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 1440px) {
+  .academy .page-section,
+  .academy .content-section { padding-inline: clamp(42px, 5vw, 88px); }
+}
+
+@media (display-mode: standalone) {
+  .academy { min-height: 100svh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academy .discovery-doors .door,
+  .academy .discovery-answer-progress span { transition: none; }
+}

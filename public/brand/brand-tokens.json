@@ -9,6 +9,27 @@
     "ivory": "#F8F7F7"
   },
   "tagline": "Curiosity. Confidence. Connection.",
-  "pillars": ["Sexuality", "Consent", "Communication", "Wellbeing"],
-  "keywords": ["Inclusive", "Evidence-led", "Judgement-free", "Real conversations"]
+  "pillars": [
+    "Sexuality",
+    "Consent",
+    "Communication",
+    "Wellbeing"
+  ],
+  "keywords": [
+    "Inclusive",
+    "Evidence-led",
+    "Judgement-free",
+    "Real conversations"
+  ],
+  "discoveryClub": {
+    "version": "3.0",
+    "paper": "#FBF2E8",
+    "garnet": "#640D27",
+    "coral": "#FB6B54",
+    "coralText": "#C94335",
+    "peach": "#FFDACB",
+    "gold": "#FFDB89",
+    "darkLearning": "#241019",
+    "note": "Selected Discovery Club visual direction; original brand identity retained above for backward compatibility."
+  }
 }
