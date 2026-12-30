@@ -71,7 +71,7 @@ export function FeedbackBox({ page }: { page: string }) {
           <button className="button primary full" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send feedback'}</button>
         </form>
       )}
-      <button type="button" className="feedback-launcher" aria-expanded={open} onClick={() => { setOpen((value) => !value); setSent(false); }}>
+      <button type="button" className="feedback-launcher" aria-expanded={open} aria-label="Feedback" onClick={() => { setOpen((value) => !value); setSent(false); }}>
         <MessageSquarePlus size={16} aria-hidden="true" />
         Feedback
       </button>

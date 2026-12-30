@@ -64,6 +64,84 @@
   .academy .content-section { padding-inline: clamp(42px, 5vw, 88px); }
 }
 
+/* Feedback sits with the header controls so it never covers a lesson, a price, or a crisis number. */
+.academy .header-actions .feedback-dock {
+  position: static;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  max-width: none;
+  z-index: 60;
+}
+.academy .header-actions .feedback-launcher {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+  font-size: 0;
+  background: transparent;
+  color: var(--discovery-garnet);
+  border: 1px solid #d8b8ab;
+  box-shadow: none;
+}
+.academy .header-actions .feedback-dock.open .feedback-panel {
+  position: fixed;
+  z-index: 70;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+}
+@media (max-width: 860px) {
+  .academy .header-actions .feedback-dock.open .feedback-panel {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Sign-in uses the same cream campus as the rest of the public site. */
+.academy:is(.route-login, .route-signup) {
+  background: var(--discovery-paper);
+  color: var(--discovery-text);
+}
+.academy:is(.route-login, .route-signup) .auth-layout { background: transparent; }
+.academy:is(.route-login, .route-signup) .auth-card {
+  background: #fffaf5;
+  color: #421628;
+  border: 1px solid #e6d3c5;
+}
+.academy:is(.route-login, .route-signup) .auth-card :is(h1, p, label, li, a, small, .small-text, .microcopy) { color: #421628; }
+.academy:is(.route-login, .route-signup) .button.outline { color: #640d27; background: #fff; border-color: #d8b9ab; }
+.academy:is(.route-login, .route-signup) .auth-card h1 em { color: #c94335; }
+.academy:is(.route-login, .route-signup) .auth-card .eyebrow { color: #754957; }
+.academy:is(.route-login, .route-signup) .auth-brand-lockup { display: none; }
+.academy:is(.route-login, .route-signup) .field { color: #754957; }
+.academy:is(.route-login, .route-signup) .field > input,
+.academy:is(.route-login, .route-signup) .password-field input {
+  background: #fff;
+  color: #421628;
+  border: 1px solid #d8b9ab;
+  border-radius: 12px;
+}
+.academy .question-card p,
+.academy .question-sample,
+.academy .questions-join p { color: #5d293a; }
+.academy:is(.route-login, .route-signup) .auth-art h2 em { color: #ffb39a; }
+
+.academy.not-found.route-missing {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  background: #fbf2e8;
+  color: #421628;
+  padding: 12vh 24px 48px;
+}
+.academy.not-found.route-missing h1 { color: #640d27; font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1.05; max-width: 16ch; }
+.academy.not-found.route-missing .missing-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
 @media (display-mode: standalone) {
   .academy { min-height: 100svh; }
 }
@@ -72,3 +150,177 @@
   .academy .discovery-doors .door,
   .academy .discovery-answer-progress span { transition: none; }
 }
+
+/* One campus: cream paper from loading and welcome through orientation and lessons. */
+.academy:is(.route-onboarding,.route-dashboard,.route-learn,.route-account,.route-progress,.route-assessment,.route-tutor,.route-courses,.route-resources) {
+  --bg:#fffaf5;--text:#421628;--muted:#754957;--surface:#fff;--surface2:#fff1e9;--line:#e6d3c5;
+  --accent:#c94335;--accent-dark:#640d27;--gold:#9f502e;
+  background:#fffaf5 !important;
+  background-image:none !important;
+  color:#421628;
+}
+.academy:is(.route-onboarding,.route-dashboard,.route-learn,.route-account,.route-progress,.route-assessment,.route-tutor,.route-courses,.route-resources) .live-sky-page { display:none; }
+.academy:is(.route-onboarding,.route-dashboard,.route-learn,.route-account,.route-progress,.route-assessment) :is(.page-heading h1,.empty-state h1,.empty-state h2,.panel h3) { color:#640d27; }
+.academy:is(.route-onboarding,.route-dashboard,.route-learn,.route-account,.route-progress,.route-assessment) :is(.page-heading p,.empty-state p,.panel p,.notice.gate p,.notice.gate strong,.check-field,.field) { color:#5d293a; }
+.academy:is(.route-onboarding,.route-dashboard,.route-learn,.route-account,.route-progress,.route-assessment) :is(.panel,.notice.gate,.empty-state) {
+  background:#fff;border:1px solid #e6d3c5;border-radius:18px;color:#421628;
+}
+.academy:is(.route-dashboard,.route-learn,.route-account,.route-progress) :is(.field input,.field select,.field textarea) {
+  background:#fff;color:#421628;border-color:#d8b9ab;
+}
+.academy:is(.route-onboarding,.route-dashboard,.route-learn,.route-account,.route-progress,.route-assessment) .button.outline {
+  color:#640d27;border-color:#d8b9ab;background:#fff;
+}
+.academy .orientation-brief { max-width:520px; padding:36px 22px 42px; }
+.academy .orientation-points { list-style:none; margin:8px auto 18px; padding:0; display:grid; gap:8px; text-align:left; max-width:34ch; }
+.academy .orientation-points li { color:#421628; padding-left:14px; border-left:3px solid #e07a62; line-height:1.45; }
+.academy .orientation-brief .orientation-checks { text-align:left; max-width:34ch; margin:0 auto 18px; }
+.academy .orientation-brief .button.full { max-width:34ch; margin-inline:auto; }
+.academy .orientation-brief .text-link { display:inline-flex; margin-top:14px; color:#754957; }
+.academy .loading.loading-scene,
+.academy .loading.loading-frame { color:#421628; background:#fffaf5; border-color:#e6d3c5; }
+.academy .loading-veil { background:linear-gradient(180deg,#fffaf5d6 0%,#fffaf5f2 55%,#fffaf5 100%); }
+.academy .loading-card .eyebrow { color:#c94335; }
+.academy .loading-card p { color:#640d27; }
+.academy .loading-line { background:linear-gradient(90deg,#e07a62,#c94335); }
+
+/* Ink on paper. Light wordmarks and blush type were disappearing on the cream campus. */
+.academy .site-header .brand-discovery {
+  aspect-ratio: auto;
+  overflow: visible;
+  height: auto;
+  width: clamp(148px, 34vw, 196px);
+}
+.academy:is(.route-login, .route-signup) .auth-brand-lockup,
+.academy .auth-brand-lockup {
+  display: block;
+  width: min(220px, 72vw);
+  margin: 0 0 18px;
+  padding: 0;
+}
+.academy .password-toggle { color: #640d27; }
+.academy :is(.route-login, .route-signup, .route-account) .password-field input {
+  background: #fff;
+  color: #421628;
+  border-color: #d8b9ab;
+}
+.academy .notice.error { background: #fff4f2; border-color: #e4b2ae; }
+.academy .notice.error strong { color: #7a1e32; }
+.academy .notice.error :is(p, a) { color: #5d293a; }
+.academy:is(.route-resources,.route-library,.route-courses,.route-tutor,.route-account,.route-progress,.route-dashboard) :is(.tabs button, .filter-tabs button) {
+  color: #5d293a;
+  background: transparent;
+}
+.academy:is(.route-resources,.route-library,.route-courses,.route-tutor,.route-account,.route-progress,.route-dashboard) :is(.tabs button.active, .filter-tabs button.active) {
+  color: #640d27;
+  background: #ffdacb;
+  border-color: #e2ab95;
+}
+.academy:is(.route-resources,.route-library,.route-courses,.route-account) .search-box {
+  background: #fff;
+  border-color: #e6d3c5;
+  color: #421628;
+}
+.academy:is(.route-resources,.route-library,.route-courses,.route-account) .search-box input,
+.academy:is(.route-resources,.route-library,.route-courses,.route-account) .search-box input::placeholder { color: #754957; }
+.academy:is(.route-account,.route-onboarding,.route-dashboard,.route-learn,.route-progress,.route-login,.route-signup) :is(small, .small-text, .microcopy, .field) {
+  color: #5d293a;
+}
+.academy:is(.route-about,.route-pricing,.route-support,.route-privacy,.route-terms,.route-library,.route-home) :is(.page-heading .eyebrow, .section-heading .eyebrow) {
+  color: #6e3144;
+}
+.academy.not-found.route-missing :is(p, .eyebrow) { color: #5d293a; }
+.academy.not-found.route-missing .eyebrow { color: #6e3144; }
+.academy.not-found.route-missing .button.outline {
+  color: #640d27;
+  background: #fff;
+  border-color: #d8b9ab;
+}
+.academy .skip-link { background: #640d27; color: #fffaf5; }
+.academy .offer-row strong { color: #640d27; }
+.academy.route-pricing :is(.price-footer, .pricing-fineprint p, .pricing-fineprint strong, .value-strip > span, .price-card .eyebrow) {
+  color: #5d293a;
+}
+.academy.route-pricing .price { color: #640d27; }
+
+/* Demo, the commercial model, and learning-together were still the night campus. */
+.academy:is(.route-demo, .route-business, .route-together) {
+  --bg: #fffaf5;
+  --text: #421628;
+  --muted: #5d293a;
+  --surface: #fff;
+  --surface2: #fff1e9;
+  --line: #e6d3c5;
+  --accent: #c94335;
+  --accent-dark: #640d27;
+  background: #fffaf5 !important;
+  background-image: none !important;
+  color: #421628;
+}
+.academy:is(.route-demo, .route-business, .route-together) .live-sky-page { display: none; }
+.academy:is(.route-demo, .route-business, .route-together) :is(.page-heading h1, .page-heading p) { color: #421628; }
+.academy:is(.route-demo, .route-business, .route-together) .page-heading h1 { color: #640d27; }
+.academy:is(.route-demo, .route-business, .route-together) .page-heading .eyebrow { color: #6e3144; }
+.academy.route-demo .demo-visual-content,
+.academy.route-demo .demo-visual-content :is(h2, p, span) { color: #fff7ef; }
+.academy.route-demo .demo-visual-content h2 em,
+.academy.route-demo .demo-stat-row strong,
+.academy.route-demo .demo-pass { color: #ffd0c2; }
+.academy.route-demo :is(.demo-start-card, .demo-feature) {
+  background: #fff;
+  color: #421628;
+  border: 1px solid #e6d3c5;
+}
+.academy.route-demo :is(.demo-start-card, .demo-feature) :is(h2, h3, p, .eyebrow, .microcopy) { color: #421628; }
+.academy.route-demo :is(.demo-start-card, .demo-feature) .eyebrow { color: #6e3144; }
+.academy .demo-banner { background: #fff1e9; border-bottom: 1px solid #e6d3c5; color: #421628; }
+.academy .demo-banner-copy strong { color: #640d27; }
+.academy .demo-banner-copy p,
+.academy .demo-banner-copy svg { color: #5d293a; }
+.academy .demo-banner-actions :is(button, a) { color: #640d27; border-color: #d8b9ab; background: #fff; }
+.academy.route-together .learn-with { color: #421628; }
+.academy.route-together .learn-with-error { color: #9a3412; }
+.academy.route-business .business-planner {
+  --bp-peach: #c94335;
+  --bp-text: #421628;
+  --bp-muted: #5d293a;
+  --bp-border: #e6d3c5;
+  color: #421628;
+}
+.academy.route-business .business-planner :is(.panel, .bp-stat, .bp-controls, .bp-income-panel, .bp-ledger-panel, .bp-pricing-panel, .bp-assumptions-panel) {
+  background: #fff;
+  border-color: #e6d3c5;
+  color: #421628;
+}
+.academy.route-business .business-planner :is(h1, h2, h3) { color: #640d27; }
+.academy.route-business .business-planner :is(p, label, dt, dd, th, td, li, small, summary, .bp-hint, .bp-intro, .bp-mode) { color: #5d293a; }
+.academy.route-business .business-planner :is(strong, .bp-eyebrow, .eyebrow) { color: #640d27; }
+.academy.route-business .business-planner :is(.bp-stat-result strong, .bp-ledger-total dt, .bp-ledger-total dd, .bp-break-even-number, .bp-table-label) { color: #c94335; }
+.academy.route-business .business-planner .bp-stat-negative strong { color: #9a3412; }
+.academy.route-business .business-planner .bp-number-wrap { background: #fff; border-color: #d8b9ab; }
+.academy.route-business .business-planner .bp-number-wrap input,
+.academy.route-business .business-planner .bp-number-wrap > span { color: #421628; }
+.academy.route-business .business-planner .bp-presets button,
+.academy.route-business .business-planner .bp-reset {
+  background: #fff;
+  color: #5d293a;
+  border-color: #e6d3c5;
+}
+.academy.route-business .business-planner .bp-presets button[aria-pressed="true"] {
+  color: #640d27;
+  background: #ffdacb;
+  border-color: #e2ab95;
+}
+.academy.route-business .business-planner .bp-range,
+.academy.route-business .business-planner .bp-stacked-bar { background: #f0e0d4; }
+.academy.route-business .business-planner :is(.bp-bar-subscriptions, .bp-dot-subscriptions) { background: #c94335; }
+.academy.route-business .business-planner :is(.bp-bar-modules, .bp-dot-modules) { background: #e07a62; }
+.academy.route-business .business-planner :is(.bp-bar-boosters, .bp-dot-boosters) { background: #9f502e; }
+.academy .reading-surface .discovery-mode-tabs button {
+  background: #fff;
+  color: #640d27;
+  border-color: #e6d3c5;
+}
+.academy .reading-surface .discovery-mode-tabs button small { color: #754957; }
+
+

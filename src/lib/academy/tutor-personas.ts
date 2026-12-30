@@ -171,3 +171,39 @@ export function isTutorRole(value: unknown): value is TutorRole {
 export function tutorPersona(role: TutorRole) {
   return TUTOR_PERSONAS.find((persona) => persona.id === role)!;
 }
+
+const CLASS_TUTORS: Record<string, readonly TutorRole[]> = {
+  C01: ['foundations_tutor', 'practice_coach', 'access_tutor'],
+  C02: ['practice_coach', 'agreements_tutor'],
+  C03: ['bodies_tutor', 'health_tutor'],
+  C04: ['desire_tutor', 'bodies_tutor'],
+  C05: ['health_tutor', 'bodies_tutor'],
+  C06: ['agreements_tutor', 'practice_coach', 'care_tutor'],
+  C07: ['bodies_tutor', 'foundations_tutor', 'desire_tutor'],
+  C08: ['access_tutor', 'bodies_tutor', 'care_tutor'],
+  C09: ['agreements_tutor', 'practice_coach', 'care_tutor'],
+  C10: ['agreements_tutor', 'care_tutor', 'practice_coach'],
+  C11: ['care_tutor', 'health_tutor', 'desire_tutor'],
+  C12: ['practice_coach', 'assessment_tutor', 'care_tutor'],
+  E01: ['desire_tutor', 'bodies_tutor', 'practice_coach'],
+  E02: ['health_tutor', 'bodies_tutor', 'agreements_tutor'],
+  E03: ['agreements_tutor', 'practice_coach'],
+  E04: ['agreements_tutor', 'care_tutor', 'practice_coach'],
+  E05: ['practice_coach', 'agreements_tutor', 'care_tutor'],
+  E06: ['access_tutor', 'bodies_tutor', 'care_tutor'],
+};
+
+export function tutorsForModule(moduleId: string): TutorRole[] {
+  return [...(CLASS_TUTORS[moduleId] ?? ['foundations_tutor', 'practice_coach'])];
+}
+
+export function questionsForTopic(topic: string) {
+  const clean = topic.replace(/\.$/, '').trim();
+  const lead = `${clean.charAt(0).toLowerCase()}${clean.slice(1)}`;
+  return [
+    { text: `Can you ${lead}?`, mode: 'explain' as const },
+    { text: 'Explain this with a fictional example.', mode: 'explain' as const },
+    { text: 'What is easy to get wrong about this?', mode: 'explain' as const },
+    { text: 'Summarise this in a few sentences.', mode: 'recap' as const },
+  ];
+}

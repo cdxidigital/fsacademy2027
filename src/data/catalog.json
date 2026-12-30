@@ -66,70 +66,39 @@
   },
   "orientation": {
     "id": "O01",
-    "title": "Learning on your terms",
-    "durationMinutes": 20,
+    "title": "Before you start",
+    "durationMinutes": 1,
     "content": [
-      "Welcome to Fleshsesh Academy. This course is for adults aged 18 and over who want clear information about bodies, sex, relationships and choice. You do not need a partner, previous experience, a particular identity or an intention to be sexually active. You are welcome to use the material simply to understand yourself and other people better.",
-      "You decide how much to engage with each topic. Read the topic note, choose an available format and pause whenever you want. All activities can use a fictional example. You never need to share a sexual history, trauma, health condition, photograph or private relationship detail to pass. You can skip reflective questions and use the equivalent knowledge task.",
-      "The course uses precise anatomical language where it helps explain health. People use different words for their bodies; respect their preferences in conversation. Identity does not tell you which organs someone has, which activities they enjoy, whether they can become pregnant or how they want to be treated.",
-      "Every lesson contains a short teaching text, a decision scenario, a private exercise and two questions with feedback. There is no time limit. An incorrect answer is an opportunity to revisit the explanation. Completion records understanding of the material and does not certify anyone as a safe partner or qualified practitioner.",
-      "Keep your own privacy in mind. Only write information you are comfortable keeping on the device you are using. A downloaded workbook can be opened by anyone with access to that file. A quick-exit button can move away from a page but cannot erase history, downloads or monitoring software. Use fictional examples whenever that is more comfortable.",
-      "Sexual health and consent information can bring up feelings or questions. You can stop, choose a different topic, contact an appropriate professional or speak to a support service. This curriculum offers education and ways to find help. It does not provide individual diagnosis, emergency monitoring or a legal opinion about a specific event.",
-      "Start with a learning goal that you control: ask a clearer question, understand a body term, make a boundary easier to express or identify a trusted source. You do not have to become more sexually active or adventurous. A clearer no can be as useful an outcome as a clearer yes."
+      "Skip anything. A made-up example is enough.",
+      "This is adult education, not a diagnosis or legal advice.",
+      "If you need help, support is one tap away."
     ],
-    "activity": "Choose a fictional learner and one goal from the list above. Find the consent module, the glossary and a support route. Practise pausing or choosing a text format. You can keep the goal private.",
+    "activity": "",
     "acknowledgements": [
-      "I understand that the Academy is for adults aged 18 and over.",
-      "I know I can use fictional examples and do not have to disclose personal information.",
-      "I know how to pause, find help and return to the course.",
-      "I understand the difference between education and individual clinical or legal advice."
+      "I'm 18 or older. I can pause, skip, or leave."
     ],
     "sections": [
       {
         "id": "O01-P01",
         "type": "paragraph",
-        "text": "Welcome to Fleshsesh Academy. This course is for adults aged 18 and over who want clear information about bodies, sex, relationships and choice. You do not need a partner, previous experience, a particular identity or an intention to be sexually active. You are welcome to use the material simply to understand yourself and other people better.",
+        "text": "Skip anything. A made-up example is enough.",
         "sourceIds": []
       },
       {
         "id": "O01-P02",
         "type": "paragraph",
-        "text": "You decide how much to engage with each topic. Read the topic note, choose an available format and pause whenever you want. All activities can use a fictional example. You never need to share a sexual history, trauma, health condition, photograph or private relationship detail to pass. You can skip reflective questions and use the equivalent knowledge task.",
+        "text": "This is adult education, not a diagnosis or legal advice.",
         "sourceIds": []
       },
       {
         "id": "O01-P03",
         "type": "paragraph",
-        "text": "The course uses precise anatomical language where it helps explain health. People use different words for their bodies; respect their preferences in conversation. Identity does not tell you which organs someone has, which activities they enjoy, whether they can become pregnant or how they want to be treated.",
-        "sourceIds": []
-      },
-      {
-        "id": "O01-P04",
-        "type": "paragraph",
-        "text": "Every lesson contains a short teaching text, a decision scenario, a private exercise and two questions with feedback. There is no time limit. An incorrect answer is an opportunity to revisit the explanation. Completion records understanding of the material and does not certify anyone as a safe partner or qualified practitioner.",
-        "sourceIds": []
-      },
-      {
-        "id": "O01-P05",
-        "type": "paragraph",
-        "text": "Keep your own privacy in mind. Only write information you are comfortable keeping on the device you are using. A downloaded workbook can be opened by anyone with access to that file. A quick-exit button can move away from a page but cannot erase history, downloads or monitoring software. Use fictional examples whenever that is more comfortable.",
-        "sourceIds": []
-      },
-      {
-        "id": "O01-P06",
-        "type": "paragraph",
-        "text": "Sexual health and consent information can bring up feelings or questions. You can stop, choose a different topic, contact an appropriate professional or speak to a support service. This curriculum offers education and ways to find help. It does not provide individual diagnosis, emergency monitoring or a legal opinion about a specific event.",
-        "sourceIds": []
-      },
-      {
-        "id": "O01-P07",
-        "type": "paragraph",
-        "text": "Start with a learning goal that you control: ask a clearer question, understand a body term, make a boundary easier to express or identify a trusted source. You do not have to become more sexually active or adventurous. A clearer no can be as useful an outcome as a clearer yes.",
+        "text": "If you need help, support is one tap away.",
         "sourceIds": []
       }
     ],
     "reflection": {
-      "prompt": "Choose a fictional learner and one goal from the list above. Find the consent module, the glossary and a support route. Practise pausing or choosing a text format. You can keep the goal private.",
+      "prompt": "",
       "optional": true,
       "persistence": "none",
       "fictionalExamplesAllowed": true

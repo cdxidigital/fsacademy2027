@@ -11,9 +11,9 @@ export function Brand({compact=false,glossy=false,discovery=false,href='/'}:{com
 export function ButtonLink({href,children,variant='primary',className=''}:{href:string;children:ReactNode;variant?:string;className?:string}){return <Link href={href} className={`button ${variant} ${className}`}>{children}</Link>}
 export function Loading({label='Finding your next chapter…', scene=false}:{label?:string; scene?:boolean}){
  return <div className={`loading ${scene?'loading-scene':'loading-frame'}`} role="status" aria-live="polite">
-  <div className="loading-film" aria-hidden="true"><img src="/images/night-campus.webp" alt=""/><span className="loading-veil"/></div>
+  <div className="loading-film" aria-hidden="true"><img src="/images/discovery-hero.png" alt=""/><span className="loading-veil"/></div>
   <div className="loading-card">
-   {scene?<img className="loading-mark" src="/brand/wordmark-lockup-light.png" alt="" width={819} height={319}/>:null}
+   {scene?<img className="loading-mark" src="/brand/flat-wordmark-dark.png" alt="" width={819} height={245}/>:null}
    <span className="eyebrow">{scene?'FLESHSESH ACADEMY':'ONE MOMENT'}</span>
    <p>{label}</p>
    <span className="loading-line" aria-hidden="true"/>
