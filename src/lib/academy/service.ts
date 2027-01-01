@@ -25,6 +25,7 @@ import { CHECK_AUD } from "./offers";
 export const POLICY_VERSION = "2026-10-17-v1";
 const DEMO_COOKIE = "fsa_demo";
 const PILOT = true;
+const DESK_KEY = process.env.ACADEMY_DESK_KEY?.trim() || "sesh-desk";
 
 export class ApiError extends Error {
   constructor(public status: number, message: string, public code = "request_failed", public extra?: Record<string, unknown>) {
@@ -861,6 +862,90 @@ async function openPilotPurchase(_sql: Sql, _userId: string, _body: Record<strin
   throw new ApiError(503, "Subscriptions and paid passes are not open in this pre-launch beta. Nothing was charged.", "checkout_unavailable");
 }
 
+async function staffRow(sql: Sql, userId: string) {
+  return one<{ userId: string; email: string }>(sql, "select user_id as \"userId\", email from academy_staff where user_id = $1", [userId]);
+}
+
+async function manageOverview(request: Request) {
+  const account = await sessionAccount(request);
+  if (!account) throw new ApiError(401, "Sign in with your Academy email and password to open the desk.", "authentication_required");
+  const sql = await db();
+  const staff = await staffRow(sql, account.userId);
+  const count = await one<{ total: string }>(sql, "select count(*)::text as total from academy_staff", []);
+  if (!staff) {
+    if (Number(count?.total ?? 0) === 0) return json({ staff: false, claim: true });
+    throw new ApiError(403, "This desk is for academy staff.", "not_staff");
+  }
+  const accounts = await sql.query<{
+    id: string; email: string; name: string; createdAt: string; displayName: string | null; lessons: string;
+  }>(
+    `select u.id, u.email, u.name, u."createdAt" as "createdAt", p.display_name as "displayName",
+      (select count(*)::text from lesson_progress lp where lp.user_id = u.id) as lessons
+     from "user" u
+     left join profiles p on p.user_id = u.id
+     order by u."createdAt" desc
+     limit 200`,
+    [],
+  );
+  const feedback = await sql.query<{
+    id: string; page: string; kind: string; comment: string; createdAt: string; email: string | null;
+  }>(
+    `select f.id, f.page, f.kind, f.comment, f.created_at as "createdAt", u.email
+     from beta_feedback f
+     left join "user" u on u.id = f.user_id
+     order by f.created_at desc
+     limit 80`,
+    [],
+  );
+  const visits = await one<{ total: string }>(sql, "select count(*)::text as total from visit_log where created_at > now() - interval '7 days'", []);
+  const profiles = await one<{ total: string }>(sql, "select count(*)::text as total from profiles where user_id not like 'demo:%'", []);
+  return json({
+    staff: true,
+    you: account.email,
+    counts: {
+      accounts: accounts.length,
+      profiles: Number(profiles?.total ?? 0),
+      feedback: feedback.length,
+      visits7d: Number(visits?.total ?? 0),
+    },
+    accounts: accounts.map((row) => ({
+      email: row.email,
+      name: row.displayName || row.name,
+      joined: row.createdAt,
+      lessons: Number(row.lessons || 0),
+    })),
+    feedback,
+  });
+}
+
+async function manageAction(request: Request, body: Record<string, unknown>) {
+  const account = await sessionAccount(request);
+  if (!account) throw new ApiError(401, "Sign in with your Academy email and password to open the desk.", "authentication_required");
+  const sql = await db();
+  const action = textValue(body.action, "Action", 20);
+  if (action === "claim") {
+    const existing = await one<{ total: string }>(sql, "select count(*)::text as total from academy_staff", []);
+    if (Number(existing?.total ?? 0) > 0) throw new ApiError(403, "The academy desk already has a manager.", "desk_claimed");
+    const key = textValue(body.key, "Desk key", 80);
+    if (key !== DESK_KEY) throw new ApiError(403, "That desk key didn’t match.", "desk_key");
+    await sql.query("insert into academy_staff (user_id, email) values ($1, $2)", [account.userId, account.email]);
+    return json({ claimed: true });
+  }
+  const staff = await staffRow(sql, account.userId);
+  if (!staff) throw new ApiError(403, "This desk is for academy staff.", "not_staff");
+  if (action === "add") {
+    const email = textValue(body.email, "Email", 180).toLowerCase();
+    const person = await one<{ id: string; email: string }>(sql, "select id, email from \"user\" where lower(email) = $1", [email]);
+    if (!person) throw new ApiError(404, "No Academy account uses that email yet.", "unknown_account");
+    await sql.query(
+      "insert into academy_staff (user_id, email) values ($1, $2) on conflict (user_id) do update set email = excluded.email",
+      [person.id, person.email],
+    );
+    return json({ added: person.email });
+  }
+  throw new ApiError(400, "Choose claim or add.", "invalid_input");
+}
+
 export async function handleAcademyRequest(request: Request): Promise<Response> {
   try {
     const url = new URL(request.url);
@@ -1324,6 +1409,9 @@ export async function handleAcademyRequest(request: Request): Promise<Response> 
       if (!PILOT) throw new ApiError(503, "Paid checkout is not active in this beta. No payment details are collected, and nothing has been charged.", "checkout_unavailable");
       return json(await openPilotPurchase(sql, user.userId, body));
     }
+
+    if (path === "/api/manage" && method === "GET") return await manageOverview(request);
+    if (path === "/api/manage" && method === "POST") return await manageAction(request, await readJson(request, 2000));
 
     if (assessments.length < 1) throw new ApiError(500, "The course library is unavailable.");
     return json({ error: "That Academy route was not found.", code: "not_found" }, 404);

@@ -219,8 +219,23 @@ export function gateIdentitySessions() {
               console.error(`${LOG} no request headers on /get-session`);
               return;
             }
-            // Bearer auth (live-preview popup) already carries a session — leave it alone.
-            if (inbound.get("authorization")) return;
+            // Bearer auth (live-preview popup, or an email sign-in) already carries a session.
+            // Keep it, and stop treating an email account as a Grok visit.
+            if (inbound.get("authorization")) {
+              const bearerSession = await getSessionFromCtx(ctx).catch((err) => {
+                console.error(`${LOG} bearer getSessionFromCtx failed`, err);
+                return null;
+              });
+              if (bearerSession?.user) {
+                const bearerAccounts = await ctx.context.internalAdapter
+                  .findAccounts(bearerSession.user.id)
+                  .catch(() => null);
+                if (bearerAccounts?.some((account) => account.providerId === "credential")) {
+                  await writeGateMarkerCookie(ctx, true);
+                }
+              }
+              return;
+            }
             if (!inbound.get(GATE_IDENTITY_HEADER)) {
               await clearGateMarkerIfPresent(ctx, inbound);
               return;
@@ -263,6 +278,12 @@ export function gateIdentitySessions() {
                   )
                 ) {
                   await writeGateMarkerCookie(ctx, false);
+                  return;
+                }
+                // An email-and-password Academy account is the learner's login.
+                // Do not delete it when this preview also carries a Grok identity.
+                if (accounts.some((account) => account.providerId === "credential")) {
+                  await writeGateMarkerCookie(ctx, true);
                   return;
                 }
                 await ctx.context.internalAdapter

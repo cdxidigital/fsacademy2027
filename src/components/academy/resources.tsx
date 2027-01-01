@@ -216,7 +216,7 @@ export function Legal({type}: {type: 'privacy' | 'terms'}) {
       <p className="eyebrow">BETA EDITION · 17 OCTOBER 2026</p>
       {privacy ? <>
         <h2>Your profile and learning record</h2>
-        <p>Sign-in uses this Academy’s own account service. Passwords are hashed and are not stored in the learning database. Google or X sign-in is handled by those providers; the Academy keeps only the verified account id, name and email. You can choose a separate learner display name.</p>
+        <p>Sign-in uses this Academy’s own account service, with an email and a password. Passwords are hashed and are not stored in the learning database. You can choose a separate learner display name.</p>
         <p>The application stores your profile, learning intention, consent acknowledgements, lesson completion, assessment scores and attempts, course access, tutor usage counters and any issued completion record in a Cloudflare-hosted database. These records let you resume learning, check assessments and manage access. Sexual history, intimate photographs and private worksheet answers are not required.</p>
         <h2>Trying the subscribed demo</h2>
         <p>The optional Academy Plus demo uses a temporary, separate learning record. It begins with labelled sample progress, lets you try lessons and checks, and offers a sample certificate marked as not valid. Resetting or leaving the demo does not change your real learning, profile or billing. Payment, real certificate issuance, account export and account deletion are unavailable within the demo.</p>

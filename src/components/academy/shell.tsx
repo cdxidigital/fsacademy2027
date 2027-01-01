@@ -1,11 +1,12 @@
 import { useRouter, useRouterState } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
+import { hasGateSessionMarker } from "@/lib/auth/gate-session-marker";
 import { withPreviewPrefix } from "@/lib/preview-path-prefix";
 import AcademyApp from "./app";
 import { Loading } from "./ui";
 
-const PAGES = new Set(["library", "pricing", "about", "login", "signup", "privacy", "terms", "support", "demo", "resources", "dashboard", "onboarding", "tutor", "progress", "account", "business", "together", "sign-out"]);
+const PAGES = new Set(["library", "pricing", "about", "login", "signup", "privacy", "terms", "support", "demo", "resources", "dashboard", "onboarding", "tutor", "progress", "account", "business", "together", "sign-out", "manage"]);
 const DETAILS = new Set(["learn", "courses", "assessment"]);
 const ALIASES = new Set(["sign-in", "signin-with-chatgpt", "sign-up", "signup-alias", "questions"]);
 
@@ -21,6 +22,7 @@ export function AcademyShell() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const router = useRouter();
   const { user, isPending } = useCurrentUserState();
+  const gateSession = useSyncExternalStore(() => () => {}, hasGateSessionMarker, () => false);
   const head = pathname.split("/").filter(Boolean)[0] ?? "";
 
   useEffect(() => {
@@ -51,6 +53,7 @@ export function AcademyShell() {
     );
   }
 
-  const identity = user ? { name: user.displayName || "Learner", email: user.primaryEmail || "" } : null;
+  const academyUser = user && !gateSession ? user : null;
+  const identity = academyUser ? { name: academyUser.displayName || "Learner", email: academyUser.primaryEmail || "" } : null;
   return <AcademyApp route={pathname || "/"} identity={identity} />;
 }

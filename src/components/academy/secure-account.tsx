@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, Eye, EyeOff, LogOut, ShieldCheck } from "lucide-react";
 import Link from "@/lib/next-compat";
-import { GROK_PROVIDERS, authClient, signIn, signOut } from "@/lib/auth/client";
+import { authClient, getBearerToken, signOut } from "@/lib/auth/client";
 import { hasGateSessionMarker } from "@/lib/auth/gate-session-marker";
 import { post, request } from "@/lib/academy/types";
 import { withPreviewPrefix } from "@/lib/preview-path-prefix";
@@ -198,21 +198,73 @@ export function SecureAccountForm({ mode }: { mode: "login" | "signup" }) {
         {busy ? (mode === "signup" ? "Creating your account…" : "Signing you in…") : mode === "login" ? "Sign in" : "Create my beta account"}
         <ArrowRight size={17} />
       </button>
-      <div className="auth-divider" />
-      <p className="small-text">Or continue with Google or X. The Academy never sees that password.</p>
-      <div className="secure-providers">
-        {GROK_PROVIDERS.map((provider) => (
-          <button key={provider.providerId} type="button" className="button outline full" disabled={busy} onClick={() => { setError(""); setDuplicate(false); void signIn(provider.providerId, { callbackURL: providerNext }).catch(() => setError("That sign-in didn’t finish. Allow pop-ups, then try again.")); }}>
-            Continue with {provider.label}
-          </button>
-        ))}
-      </div>
     </form>
   );
 }
 
 function subscribeCookie() {
   return () => {};
+}
+
+export function PasswordChange() {
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [nextPassword, setNextPassword] = useState("");
+  const [error, setError] = useState("");
+  const [done, setDone] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (busy) return;
+    const weak = signupPasswordProblem(nextPassword, "");
+    if (weak) {
+      setError(weak);
+      return;
+    }
+    if (nextPassword === currentPassword) {
+      setError("Choose a different password.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    setDone("");
+    try {
+      const headers = new Headers({ "content-type": "application/json" });
+      const token = getBearerToken();
+      if (token) headers.set("authorization", `Bearer ${token}`);
+      const response = await fetch(withPreviewPrefix("/api/auth/change-password"), {
+        method: "POST",
+        headers,
+        credentials: "include",
+        body: JSON.stringify({ currentPassword, newPassword: nextPassword, revokeOtherSessions: true }),
+      });
+      const payload = await response.json().catch(() => null) as { message?: string } | null;
+      if (!response.ok) {
+        setError(payload?.message || "That password could not be changed.");
+        return;
+      }
+      setCurrentPassword("");
+      setNextPassword("");
+      setDone("Password updated. Use it the next time you sign in.");
+    } catch {
+      setError("That password could not be changed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form className="panel account-panel" onSubmit={submit}>
+      <span className="eyebrow">SIGN-IN PASSWORD</span>
+      <h3>Change your password.</h3>
+      <p>Academy accounts use an email and a password. This does not change your learner name.</p>
+      <label className="field">Current password<input value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} type="password" autoComplete="current-password" required /></label>
+      <label className="field">New password<input value={nextPassword} onChange={(event) => setNextPassword(event.target.value)} type="password" autoComplete="new-password" minLength={8} required /></label>
+      {error && <p className="notice error" role="alert">{error}</p>}
+      {done && <p className="notice" role="status">{done}</p>}
+      <button className="button outline" type="submit" disabled={busy}>{busy ? "Updating…" : "Update password"}</button>
+    </form>
+  );
 }
 
 export function AcademySignOut() {

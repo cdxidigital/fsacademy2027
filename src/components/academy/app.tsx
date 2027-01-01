@@ -13,6 +13,7 @@ import {Pricing,AuthPage,Account} from './membership';
 import {LeaveSession} from './secure-account';
 import {FeedbackBox} from './feedback';
 import {request,post,resetLearnerExpectation,type Catalog,type Me} from '@/lib/academy/types';
+const Manage=lazy(()=>import('./manage'));
 const Tutor=lazy(()=>import('./tutor'));
 const BusinessPlanner=lazy(()=>import('./business'));
 const Resources=lazy(()=>import('./resources').then(m=>({default:m.Resources})));
@@ -115,6 +116,7 @@ const isApp=['dashboard','learn','assessment','tutor','progress','resources','ac
  else if(segment==='together')page=<TogetherPage/>;
  else if(segment==='tutor')page=<Tutor/>;
  else if(segment==='account')page=<Account/>;
+ else if(segment==='manage')page=<Manage/>;
  else if(segment==='resources')page=<Resources/>;
  else if(segment==='support')page=<Support/>;
  else if(segment==='privacy'||segment==='terms')page=<Legal type={segment}/>;
